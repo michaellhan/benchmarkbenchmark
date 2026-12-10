@@ -142,7 +142,9 @@ def saturation(v: View, j: int, n_boot=200, seed=0):
     pts = frontier_curve(v, j)
     if not pts:
         return out
-    ceiling = 1.0 - float(b.get("label_error", 0) or 0)
+    le = b.get("label_error")
+    le = 0.0 if le is None or pd.isna(le) else float(le)
+    ceiling = 1.0 - le
     ceiling = min(max(ceiling, 0.5), 1.0)
     t = np.array([(pd.Timestamp(x[0]) - pd.Timestamp("2020-01-01")).days / 365.25 for x in pts])
     c = np.array([x[1] for x in pts])

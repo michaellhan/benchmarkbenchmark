@@ -64,7 +64,28 @@ def main():
     mac("bbNSources", str(len(idx.get("sources", {}))))
     mac("bbDataThrough", str(idx.get("data_through", "")))
 
+    # ---- sources table
+    srcs = sorted(idx.get("sources", {}).items(), key=lambda kv: -kv[1])
+    top, rest = srcs[:18], srcs[18:]
+    def src_label(k):
+        return f"Developer reports ({k[7:].capitalize()})" if k.startswith("vendor_") else k.replace("_", " ")
+    lines = [f"{tex_escape(src_label(k))} & {v:,} \\\\" for k, v in top]
+    if rest:
+        lines.append(f"{len(rest)} other sources & {sum(v for _, v in rest):,} \\\\")
+    (REP / "table_sources.tex").write_text("\n".join(lines) + "\n")
+
     pop = "frontier"
+    fb = [(b.get("pops") or {}).get(pop) or {} for b in idx["benchmarks"]]
+    st_ = [p.get("status") for p in fb if p.get("status")]
+    mac("bbNSaturated", str(sum(s_ == "saturated" for s_ in st_)))
+    mac("bbNWithStatus", str(len(st_)))
+    tiers = [p.get("tiers") for p in fb if p.get("tiers") is not None]
+    mac("bbNTwoTier", str(sum(t <= 2 for t in tiers)))
+    mac("bbNWithTiers", str(len(tiers)))
+    gaps = [p.get("vendor_gap") for p in fb if p.get("vendor_gap") is not None]
+    if gaps:
+        mac("bbVendorGap", f"{100 * float(np.median(gaps)):+.1f}".replace("-", "$-$"))
+        mac("bbVendorN", str(len(gaps)))
     rows = []
     for _, r in B.iterrows():
         p = (r["pops"] or {}).get(pop) or {}
@@ -97,7 +118,7 @@ def main():
     if len(T):
         mac("bbNTargets", str(len(T)))
         for col, k in (("zero_shot", "Zero"), ("few_shot_5", "FiveShot"), ("few_shot_10", "TenShot"),
-                       ("baseline_release_date", "BaseDate"), ("baseline_compute", "BaseCompute")):
+                       ("baseline_release_date", "BaseDate"), ("baseline_log_compute", "BaseCompute")):
             if col in T:
                 mac(f"bbFc{k}", f2(T[col].median()))
         if {"few_shot_5", "baseline_release_date"} <= set(T.columns):
@@ -114,15 +135,37 @@ def main():
         ax.axhline(0, color="#888", lw=0.6)
         ax.set_ylabel("Spearman ρ, predicted vs actual")
         ax.set_ylim(-1, 1)
-        ax.legend(loc="lower left", ncol=3, fontsize=7.5)
-        ax.set_title("Forecasting each new benchmark from the benchmarks that existed at its release")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=7.5)
         fig.savefig(REP / "fig_forecast.pdf")
         plt.close(fig)
+
+    # ---- paired comparison per population: zero-shot g vs release-date and compute baselines
+    rng = np.random.default_rng(0)
+    for pp in ("frontier", "open", "all"):
+        Tp = pd.DataFrame(tmp.get(pp, {}).get("targets") or [])
+        if not len(Tp):
+            continue
+        P = pp.capitalize()
+        mac(f"bbFc{P}N", str(len(Tp)))
+        for col, k in (("zero_shot", "Zero"), ("few_shot_10", "TenShot"), ("baseline_release_date", "BaseDate"),
+                       ("baseline_log_compute", "BaseCompute")):
+            if col in Tp:
+                mac(f"bbFc{P}{k}", f2(Tp[col].median()))
+        for base, bk in (("baseline_release_date", "Date"), ("baseline_log_compute", "Compute")):
+            if {"zero_shot", base} <= set(Tp.columns):
+                ok = Tp.dropna(subset=["zero_shot", base])
+                d = (ok["zero_shot"] - ok[base]).values
+                if len(d) >= 5:
+                    bs = np.array([rng.choice(d, len(d)).mean() for _ in range(4000)])
+                    m_ = lambda x: f"{x:+.2f}".replace("-", "$-$")
+                    mac(f"bbFc{P}Vs{bk}", m_(d.mean()))
+                    mac(f"bbFc{P}Vs{bk}CI", f"[{m_(np.percentile(bs, 2.5))}, {m_(np.percentile(bs, 97.5))}]")
+                    mac(f"bbFc{P}Vs{bk}Win", f"{int((d > 0).sum())} of {len(d)}")
 
     # ---- importance table (incremental forward value)
     I = pd.DataFrame(tmp[pop].get("importance") or [])
     if len(I):
-        I = I.sort_values("delta", ascending=False)
+        I = I[I["k"] >= 3].sort_values("delta", ascending=False)
         lines = []
         for _, r in I.head(10).iterrows():
             ci = f"[{f2(r.get('lo'), 3)}, {f2(r.get('hi'), 3)}]" if "lo" in r and pd.notna(r.get("lo")) else ""
@@ -143,7 +186,7 @@ def main():
             ax.annotate(r["name"], (r["uniq"], r["pv"]), fontsize=6.5, xytext=(3, 2), textcoords="offset points", color="#333")
         ax.set_xlabel("Unique signal (share of reliable variance others can't predict)")
         ax.set_ylabel("Forward validity (partial ρ)")
-        ax.legend(fontsize=7, loc="lower right")
+        ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))
         fig.savefig(REP / "fig_map.pdf")
         plt.close(fig)
         mac("bbMapCorr", f2(float(mp[["uniq", "pv"]].corr(method="spearman").iloc[0, 1])))
@@ -151,7 +194,7 @@ def main():
     # ---- component correlations: does design rubric / reliability predict forward validity
     cc = R[["c_predictive", "c_resolution", "c_headroom", "c_reliability", "c_unique", "c_contamination"]].corr(method="spearman")
     (REP / "table_compcorr.tex").write_text("\n".join(
-        " & ".join([k.replace("c_", "").capitalize()] + [f2(cc.loc[k, j]) for j in cc.columns]) + r" \\" for k in cc.index) + "\n")
+        " & ".join([k.replace("c_", "").capitalize()] + [f2(cc.loc[k, j]).replace("-", "$-$") for j in cc.columns]) + r" \\" for k in cc.index) + "\n")
 
     # ---- saturation timelines for well-known benchmarks
     picks = [b for b in ("mmlu", "gsm8k", "humaneval", "gpqa_diamond", "math", "swe_bench_verified", "hle", "arc_agi_2") if (D / "bench" / f"{b}.json").exists()]
@@ -170,8 +213,7 @@ def main():
             ax.step(x, y, where="post", color=col, lw=1.6, label=bj["meta"]["name"])
         ax.set_ylabel("Best score so far")
         ax.set_ylim(0, 1.02)
-        ax.legend(fontsize=7, ncol=4, loc="lower right")
-        ax.set_title("Record scores over time")
+        ax.legend(fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.12))
         fig.savefig(REP / "fig_saturation.pdf")
         plt.close(fig)
 

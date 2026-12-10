@@ -122,6 +122,6 @@ general ability on $b$; the test cannot separate leakage from targeted optimisat
 \subsection{Composite}
 The BB score is a weighted mean of absolute 0--1 anchors: forward validity 0.25, resolution 0.20, headroom 0.15,
 reliability 0.15, unique signal 0.10, contamination resistance 0.15, renormalised over available components
-(at least four, including forward validity or resolution). Composite rankings are unstable to weighting
+(at least four, one of which must be frontier resolution, so a benchmark is ranked only if current leading models have been run on it). Composite rankings are unstable to weighting
 choices~\cite{zhang2024tradeoffs}, so each rank carries a 90\% interval over 2{,}000 draws of Dirichlet($20w$)
 weights and component jitter, and the site lets readers set their own weights.

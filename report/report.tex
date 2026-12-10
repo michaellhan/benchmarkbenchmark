@@ -11,6 +11,7 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \input{generated}
+\makeatletter\let\inputrows\@@input\makeatother
 
 \title{\textbf{BenchmarkBenchmark}: Which AI Benchmarks Predict the Future?\\[0.3em]
 \large Ranking benchmarks by forward validity, frontier resolution, headroom, reliability, unique signal and contamination resistance}
@@ -44,7 +45,7 @@ The contributions are:
 for every value;
 (ii) a temporally honest validation design in which every quantity is recomputed as of past dates, so that no
 future information enters any estimate;
-(iii) eight benchmark properties with uncertainty, computed separately for frontier, open-weights and all models;
+(iii) six scored benchmark properties, plus several reported but unscored ones, all with uncertainty, computed separately for frontier, open-weights and all models;
 (iv) a transparent composite with rank intervals under weight uncertainty; and
 (v) an interactive public site and open data, refreshed weekly.
 

@@ -40,16 +40,21 @@ def findings(data: Path):
     idx = json.loads((data / "index.json").read_text())
     tj = json.loads((data / "temporal.json").read_text())
     cards = []
-    pop = "all"
-    T = [t for t in tj.get(pop, {}).get("targets", []) if t.get("few_shot_5") is not None]
-    if T:
-        import statistics as st
-        fs = st.mean(t["few_shot_5"] for t in T)
-        base = [t["baseline_release_date"] for t in T if t.get("baseline_release_date") is not None]
-        cards.append({"title": "Old benchmarks predict new ones", "value": f"ρ = {fs:.2f}",
-                      "text": f"Average rank correlation when forecasting {len(T)} benchmarks from the ones that existed before them (5 calibration models). "
-                              + (f"Ranking models by release date alone gives ρ = {st.mean(base):.2f}." if base else "")
-                              + " <a href='forecast/'>Details</a>"})
+    import statistics as st
+
+    def med(pop, key):
+        v = [t[key] for t in tj.get(pop, {}).get("targets", []) if t.get(key) is not None]
+        return (st.median(v), len(v)) if v else (None, 0)
+    fz, n = med("frontier", "zero_shot")
+    fd, _ = med("frontier", "baseline_release_date")
+    az, _ = med("all", "zero_shot")
+    ad, _ = med("all", "baseline_release_date")
+    if fz is not None and fd is not None:
+        cards.append({"title": "At the frontier, the calendar beats old benchmarks", "value": f"ρ {fz:.2f} vs {fd:.2f}",
+                      "text": f"Ranking frontier models on each of {n} new benchmarks from their scores on earlier benchmarks, against ranking them by release date (medians). "
+                              + (f"Across all models, earlier benchmarks win: {az:.2f} vs {ad:.2f}. " if az is not None and ad is not None else "")
+                              + "<a href='forecast/'>Details</a>"})
+    pop = "frontier"
     sat = [b for b in idx["benchmarks"] if (b["pops"].get(pop) or {}).get("status") == "saturated"]
     scored = [b for b in idx["benchmarks"] if (b["pops"].get(pop) or {}).get("status")]
     if scored:
@@ -81,6 +86,12 @@ def main():
         if (out / "data").exists():
             shutil.rmtree(out / "data")
         shutil.copytree(data, out / "data")
+    raw = out / "data" / "scores.csv"
+    if raw.exists():  # ship the full score table gzipped (38 MB raw, ~3 MB compressed)
+        import gzip
+        with open(raw, "rb") as f, open(str(raw) + ".gz", "wb") as gf, gzip.GzipFile(fileobj=gf, mode="wb", compresslevel=9, mtime=0, filename="scores.csv") as g:
+            shutil.copyfileobj(f, g)
+        raw.unlink()  # keep the deployed site small; pipeline/run.py --write-only regenerates it
     if (out / "assets").exists():
         shutil.rmtree(out / "assets")
     shutil.copytree(ROOT / "web" / "assets", out / "assets")

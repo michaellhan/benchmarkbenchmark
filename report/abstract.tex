@@ -1,0 +1,21 @@
+\begin{abstract}
+AI benchmarks are used to rank models, but the benchmarks themselves are rarely evaluated. We present
+BenchmarkBenchmark, an open, weekly-updated meta-benchmark that scores \bbNBenchmarks{} AI benchmarks on
+\bbNScores{} scores of \bbNModels{} models from \bbNSources{} sources. Each benchmark is measured on six
+properties: forward validity (whether it ranks models the way benchmarks released later will), frontier
+resolution, headroom, reliability, unique signal, and contamination resistance. All are recomputed as of past
+dates so that no future information leaks into any estimate. Three findings stand out.
+First, most of the apparent predictive power of benchmarks is the shared time trend: among frontier models,
+the median correlation with later benchmarks falls from \bbPVRawMedian{} to \bbPVMedian{} once model release
+date is partialled out.
+Second, in an origin-at-release experiment that forecasts each of \bbFcFrontierN{} new benchmarks from what
+was public on its release day, a frontier model's prior benchmark profile ranks it on the new benchmark
+\emph{worse} than its release date alone (median Spearman $\rho$ \bbFcFrontierZero{} vs \bbFcFrontierBaseDate{};
+paired difference \bbFcFrontierVsDate{}, 95\% CI \bbFcFrontierVsDateCI{}). Across all models, prior
+benchmarks do beat the calendar (\bbFcAllZero{} vs \bbFcAllBaseDate{}).
+Third, the frontier is running out of measurement: \bbNSaturated{} of \bbNWithStatus{} benchmarks with a
+frontier record are within 5\% of their ceiling, and \bbNTwoTier{} of \bbNWithTiers{} split the ten best
+recent models into at most two statistically distinct tiers. The few benchmarks that add forward information
+beyond everything else are mostly long-horizon, agentic or open-ended tasks. Data, code and an interactive
+site are public at \url{https://michael-han.com/bb/}.
+\end{abstract}

@@ -132,6 +132,7 @@ def main():
     ap.add_argument("--no-importance", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "build" / "site" / "data"))
     ap.add_argument("--write-only", action="store_true", help="rewrite outputs from the last run's checkpoint")
+    ap.add_argument("--reuse-forecasts", action="store_true", help="recompute metrics, reuse the checkpoint's forecasts")
     a = ap.parse_args()
     out = Path(a.out)
     (out / "bench").mkdir(parents=True, exist_ok=True)
@@ -189,11 +190,18 @@ def main():
 
     # ---------------------------------------------------------------- temporal forecasting (headline)
     forecasts = {}
+    if a.reuse_forecasts:
+        with open(ckpt, "rb") as f:
+            forecasts = pickle.load(f)[3]
+        log("forecasts reused from checkpoint")
     for pop in POPS:
-        rows = np.flatnonzero(ds.pop_mask(pop))
-        fc, imp = temporal.forecast_all(ds, rows, importance=not a.no_importance)
-        agg = temporal.aggregate_importance(imp)
-        forecasts[pop] = {"targets": fc, "importance": agg}
+        if a.reuse_forecasts:
+            fc, agg = forecasts[pop]["targets"], forecasts[pop]["importance"]
+        else:
+            rows = np.flatnonzero(ds.pop_mask(pop))
+            fc, imp = temporal.forecast_all(ds, rows, importance=not a.no_importance)
+            agg = temporal.aggregate_importance(imp)
+            forecasts[pop] = {"targets": fc, "importance": agg}
         for bi, d in agg.items():
             bid = ds.benches["bench_id"].iloc[bi]
             if bid in current[pop]:

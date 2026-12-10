@@ -254,7 +254,10 @@ Artificial-Analysis-style single scores hide their assumptions, so ours are expo
 | Contamination resistance | 15% | combined evidence score |
 
 The BB score is the weighted mean of the available components (weights renormalized), times 100. It requires
-at least four components, including forward validity or frontier resolution. The anchors are absolute, not
+at least four components, one of which must be frontier resolution: a benchmark is ranked only if enough of the
+current leading models (at least four models in that population released in the past 18 months; resolution is measured on the best ten of them) have been run on it. The score
+rates a benchmark's usefulness for measuring today's models, so a benchmark the field has stopped running (ARC-Easy,
+BoolQ) keeps its profile and metrics but no rank. The anchors are absolute, not
 percentiles, so a score means the same thing at every as-of date and in every population.
 
 **Rank ranges.** Each rank comes with the 90% interval of ranks over 2,000 perturbations. Weights are drawn

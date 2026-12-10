@@ -47,7 +47,9 @@ def components(m: dict):
 
 def score(comp: dict, weights=WEIGHTS):
     have = {k: v for k, v in comp.items() if v is not None}
-    if len(have) < MIN_COMPONENTS or ("predictive" not in have and "resolution" not in have):
+    # A benchmark is ranked only if today's leading models have been run on it (frontier resolution is
+    # measurable): the score rates usefulness for measuring current models, not historical interest.
+    if len(have) < MIN_COMPONENTS or "resolution" not in have:
         return None
     w = sum(weights[k] for k in have)
     return 100.0 * sum(weights[k] * v for k, v in have.items()) / w

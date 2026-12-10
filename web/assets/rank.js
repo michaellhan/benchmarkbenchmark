@@ -12,7 +12,7 @@
   // ---------------- stat strip + findings
   const c = idx.counts;
   document.getElementById("stats").innerHTML = [
-    [c.benchmarks, "benchmarks scored"], [c.models.toLocaleString(), "models"], [c.scores.toLocaleString(), "scores"],
+    [c.benchmarks, "benchmarks tracked"], [c.models.toLocaleString(), "models"], [c.scores.toLocaleString(), "scores"],
     [c.sources, "sources"], [BB.date(idx.data_through), "data through"],
   ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   if (findings && findings.cards) {
@@ -59,7 +59,7 @@
   function score(comp) {
     if (!comp) return null;
     const have = COMPS.filter((cp) => comp[cp.key] != null);
-    if (have.length < 4 || (comp.predictive == null && comp.resolution == null)) return null;
+    if (have.length < 4 || comp.resolution == null) return null;
     const w = have.reduce((a, cp) => a + W[cp.key], 0);
     if (w <= 0) return null;
     return (100 * have.reduce((a, cp) => a + W[cp.key] * comp[cp.key], 0)) / w;

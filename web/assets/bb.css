@@ -82,7 +82,9 @@ footer .in { max-width: 1240px; margin: 0 auto; padding: 18px 24px 40px; display
 .stats { display: flex; gap: 28px; flex-wrap: wrap; margin: 18px 0 26px; }
 .stat .v { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
 .stat .l { color: var(--ink-2); font-size: 13px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 8px 0 28px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px; }
+@media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; }
 .card h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
 .card .big { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }

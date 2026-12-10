@@ -7,7 +7,7 @@ Everything on this site is computed from the files below. They are rebuilt every
 | File | What it holds |
 |---|---|
 | [`benchmark_metrics.csv`](../data/benchmark_metrics.csv) | One row per benchmark × population: BB score, rank, every component, and the raw statistics behind them (forward validity with its sensitivity variants, resolution, saturation fit, unique signal) |
-| [`scores.csv`](../data/scores.csv) | Every score used, one row per (model, benchmark, source): value, scale, standard error, item count, setting, evaluation date, whether the developer reported it, and the URL it came from |
+| [`scores.csv.gz`](../data/scores.csv.gz) | Every score used, one row per (model, benchmark, source): value, scale, standard error, item count, setting, evaluation date, whether the developer reported it, and the URL it came from |
 | [`index.json`](../data/index.json) | Rankings for each population, as used by the front page |
 | [`history.json`](../data/history.json) | The same rankings recomputed as of every half-year since 2021, using only data visible on that date |
 | [`temporal.json`](../data/temporal.json) | Every (predictor, later target) pair with its correlations, and the origin-at-release forecasts |
