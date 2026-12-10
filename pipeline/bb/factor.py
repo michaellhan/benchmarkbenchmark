@@ -120,13 +120,48 @@ def fit(Z, mask, k=2, lam=1.0, seed=0):
     return {"U": U, "V": V, "c": c, "mu": mu, "sd": sd, "k": k, "lam": lam}
 
 
-def general(Z, mask, lam=3.0, seed=0):
-    """General ability g: the one-factor solution (abilities U[:, 0], loadings V[:, 0]).
+def general(Z, mask, lam=3.0, iters=200, tol=1e-7, seed=0):
+    """General ability g: one-factor model Zs[m,b] ~ c[b] + u[m] v[b] with non-negative loadings v >= 0.
 
-    Kept separate from the k-factor model used for prediction: with floor effects and era-blocked
-    missingness, the first axis of a k > 1 solution is not reliably 'ability'.
+    Kept separate from the k-factor model used for prediction. Old and new models are mostly scored on
+    disjoint benchmarks, so an unconstrained one-factor fit can flip the sign of the factor within each
+    era block (it then gave MMLU a negative loading and ranked Pythia-70M above GPT-4). Requiring every
+    loading to be non-negative (all scales are higher-is-better after transform.latent) pins the sign in
+    every block; abilities start from each model's mean residual so no block starts at the wrong sign.
     """
-    return fit(Z, mask, k=1, lam=lam, seed=seed)
+    Zs, mu, sd = standardize(Z, mask)
+    n, p = Zs.shape
+    M = mask.astype(float)
+    cnt = np.maximum(M.sum(0), 1)
+    c = (Zs * M).sum(0) / cnt
+    rc = np.maximum(M.sum(1), 1)
+    u = (((Zs - c) * M).sum(1) / rc)
+    u = u - u[M.sum(1) > 0].mean() if (M.sum(1) > 0).any() else u
+    v = np.ones(p)
+    prev = np.inf
+    for _ in range(iters):
+        # loadings and intercepts: per-benchmark 2x2 ridge solve, then project v onto v >= 0
+        su, suu, s1 = M.T @ u, M.T @ (u * u), M.sum(0)
+        zu, z1 = (Zs * M).T @ u, (Zs * M).sum(0)
+        a11, a12, a22 = suu + lam, su, s1 + lam / 100
+        det = a11 * a22 - a12 * a12
+        v = np.where(det > 1e-12, (a22 * zu - a12 * z1) / np.where(det > 1e-12, det, 1), 0.0)
+        c = np.where(det > 1e-12, (a11 * z1 - a12 * zu) / np.where(det > 1e-12, det, 1), z1 / np.maximum(a22, 1e-12))
+        neg = v < 0
+        v[neg] = 0.0
+        c[neg] = z1[neg] / a22[neg]
+        # abilities
+        u = (((Zs - c) * M) @ v) / (M @ (v * v) + lam)
+        R = (Zs - np.outer(u, v) - c) * M
+        loss = (R ** 2).sum() + lam * ((u ** 2).sum() + (v ** 2).sum())
+        if abs(prev - loss) < tol * max(1.0, prev):
+            break
+        prev = loss
+    obs = M.sum(1) > 0
+    um = u[obs].mean() if obs.any() else 0.0
+    c = c + v * um
+    u = u - um
+    return {"U": u[:, None], "V": v[:, None], "c": c, "mu": mu, "sd": sd, "k": 1, "lam": lam}
 
 
 def predict(model, rows=None, cols=None):

@@ -31,7 +31,7 @@ into past estimates that Kapoor and Narayanan~\cite{kapoor2022leakage} document 
 
 \paragraph{Populations.} All statistics are computed for three populations: \emph{frontier} models (flagged
 top-tier at release by a model registry, or otherwise in the top 10\% of general ability, estimated from
-independent scores only, among models released in the preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
+independent scores from at least two evaluators, among models released in the preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
 models. Correlations between benchmarks depend strongly on the population~\cite{perlitz2024benchbench}; we
 treat the frontier as the default because it is where benchmark choices are made.
 
@@ -51,8 +51,7 @@ ourselves, so resolution is an upper bound for agentic benchmarks.
 \subsection{Low-rank ability model}
 Let $Z$ be the models $\times$ benchmarks matrix of latent scores, mostly missing. Latent-scale columns share
 one global centre and scale; only arbitrary-scale columns are standardised one by one. Standardising every column
-separately would make a benchmark run only on recent strong models look average, and in our data it ranked
-GPT-4o below a 70M-parameter model. We fit $Z_{mb}\approx c_b+\mathbf u_m^\top\mathbf v_b$, with a
+separately would make a benchmark run only on recent strong models look average. We fit $Z_{mb}\approx c_b+\mathbf u_m^\top\mathbf v_b$, with a
 per-benchmark difficulty $c_b$, by alternating ridge least squares,
 \begin{equation}
 \min_{U,V,c}\sum_{(m,b)\in\Omega}\big(Z_{mb}-c_b-\mathbf u_m^\top\mathbf v_b\big)^2+\lambda\big(\lVert U\rVert_F^2+\lVert V\rVert_F^2+\lVert c\rVert^2/100\big),
@@ -60,7 +59,10 @@ per-benchmark difficulty $c_b$, by alternating ridge least squares,
 choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries. Abilities
 are centred and the factors rotated so that the first axis points along the mean loading (the positive
 manifold); without this, the first principal axis of a sparse, era-blocked matrix is an era contrast. The general
-ability $g$ used for the frontier rule, $g$-loadings and zero-shot forecasts is the one-factor fit.
+ability $g$ used for the frontier rule, $g$-loadings and zero-shot forecasts is a separate one-factor fit with
+non-negative loadings, $v_b\ge 0$. Because old and new models are scored on largely disjoint benchmarks, an
+unconstrained one-factor fit can flip sign within an era block; in our data it gave MMLU a negative loading and
+ranked Pythia-70M above GPT-4. The constraint pins the sign in every block.
 
 \subsection{Forward validity}
 For predictor $B$ and each target $T$ released at least 90 days after $B$, let $\rho_{BT}$ be Spearman's

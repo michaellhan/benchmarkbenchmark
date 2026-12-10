@@ -455,16 +455,18 @@ def main():
     g = fit["U"][:, 0]
     rel = pop["release_date"].values
     nobs = mask.sum(1)
+    # scores from at least two independent evaluators, so one leaderboard a fine-tune was tuned on can't decide it
+    nsrc = pop["model_id"].map(pp.groupby("model_id")["source"].nunique()).fillna(0).values
     flag = np.zeros(len(pop), bool)
     for i in range(len(pop)):
-        if nobs[i] < 5:
+        if nobs[i] < 5 or nsrc[i] < 2:
             continue
         win = (rel <= rel[i]) & (rel >= rel[i] - np.timedelta64(365, "D")) & (nobs >= 5)
         if win.sum() >= 10:
             flag[i] = g[i] >= np.quantile(g[win], 0.90)
     # only models from established developers can be frontier by the g rule (third-party fine-tunes of strong
     # open models score well but are not what "frontier" means)
-    flag &= pop["org"].str.lower().apply(lambda o: any(k in o for k in KNOWN_DEV)).values
+    flag &= pop["org"].str.lower().apply(lambda o: any(k in o for k in KNOWN_DEV) and "community" not in o).values
     fr = dict(zip(pop["model_id"], flag))
     models["g_score"] = models["model_id"].map(dict(zip(pop["model_id"], g)))
     # the registry's judgement wins in both directions; the g rule only decides models it has no flag for

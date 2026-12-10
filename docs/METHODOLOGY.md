@@ -47,7 +47,8 @@ everything not visible at the as-of date.
 
 **Frontier.** A model is frontier if a model registry flags it as top-tier at release, or if its general
 ability score (below), fitted on independent scores only, ranks in the top 10% of models released in the 12
-months before it (with at least 5 benchmarks observed and at least 10 models in the window). A registry
+months before it (with at least 5 benchmarks from at least two independent evaluators, and at least 10 models
+in the window). A registry
 judgement, either way, overrides the score rule. Agent scaffolds and other systems built on a model are never
 counted as models.
 
@@ -75,13 +76,20 @@ variance find to be comparable in size (see Run-to-run noise below).
 
 ## The low-rank ability model
 
-Let \(Z\) be the models × benchmarks matrix of standardized latent scores, mostly missing. We fit
+Let \(Z\) be the models × benchmarks matrix of latent scores, mostly missing. We fit
 
-$$ Z_{mb} \approx \mathbf u_m^\top \mathbf v_b, \qquad \min_{U,V} \sum_{(m,b)\ \text{observed}} (Z_{mb} - \mathbf u_m^\top \mathbf v_b)^2 + \lambda\left(\lVert U\rVert^2 + \lVert V\rVert^2\right)$$
+$$ Z_{mb} \approx c_b + \mathbf u_m^\top \mathbf v_b, \qquad \min_{U,V,c} \sum_{(m,b)\ \text{observed}} (Z_{mb} - c_b - \mathbf u_m^\top \mathbf v_b)^2 + \lambda\left(\lVert U\rVert^2 + \lVert V\rVert^2 + \lVert c\rVert^2/100\right)$$
 
-by alternating ridge least squares, choosing the rank \(k \in \{1,\dots,4\}\) and \(\lambda\) by five-fold
-cross-validation over observed entries. Factors are rotated to principal axes. The first axis, \(g\), is the
-general ability factor. A benchmark's *g-loading* is the correlation of its scores with \(g\).
+by alternating ridge least squares, with a difficulty \(c_b\) per benchmark, choosing the rank
+\(k \in \{1,\dots,4\}\) and \(\lambda\) by five-fold cross-validation over observed entries. Abilities are centred
+and the first axis is rotated to point along the average loading.
+
+**General ability \(g\)** is a separate one-factor fit with every loading constrained to be non-negative. Old and
+new models are scored on largely different benchmarks, and an unconstrained one-factor fit can flip its sign
+inside each era block: in our data it gave MMLU a negative loading and ranked Pythia-70M above GPT-4. With the
+constraint, the best models of each year come out on top (Codex and Gopher in 2021, GPT-4 in 2023, o1 in 2024).
+\(g\) drives the frontier rule, zero-shot forecasts and each benchmark's *g-loading*, the correlation of its
+scores with \(g\).
 
 ## Properties
 
