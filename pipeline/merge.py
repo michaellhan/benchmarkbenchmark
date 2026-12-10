@@ -25,6 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 NORM = ROOT / "data" / "normalized"
 META = ROOT / "data" / "meta"
 CLEAN = Path(os.environ.get("BB_CLEAN", ROOT / "data" / "clean"))
+# direction and transform for "other"-scale benchmarks (see transform.latent)
+LOWER_BETTER = {"the_pile", "toxigen", "fleurs", "voxpopuli"}   # bits per byte, % toxic, word error rate
+PCT_LOWER = {"toxigen", "fleurs"}                              # reported both as fractions and as percents
+LOG_SCALE = {"metr_time_horizon", "vending_bench_2"}            # minutes / dollars spanning orders of magnitude
+MIXED_METRIC = {"omnidocbench"}                                  # edit distance and overall score under one name
 MIN_MODELS_BENCH = 8
 
 # Independent evaluators first; within them, the benchmark's own official leaderboard wins (see OFFICIAL).
@@ -357,6 +362,21 @@ def main():
     # majority scale per benchmark; drop minority-scale rows
     maj = sc.groupby("bench_id")["scale"].agg(lambda s: s.value_counts().index[0])
     sc = sc[sc["scale"] == sc["bench_id"].map(maj)]
+    # "other"-scale benchmarks whose raw number is not higher-is-better on a sensible scale. Lower-is-better
+    # error rates reported in mixed units (fraction and percent) are put on one unit first.
+    other = sc["scale"] == "other"
+    for b in PCT_LOWER:
+        m = other & (sc["bench_id"] == b) & (sc["value"] > 1)
+        sc.loc[m, "value"] /= 100
+    sc = sc[~(other & sc["bench_id"].isin(MIXED_METRIC))]
+    maj = maj.copy()
+    for b in LOWER_BETTER:
+        if maj.get(b) == "other":
+            maj[b] = "lower"
+    for b in LOG_SCALE:
+        if maj.get(b) == "other":
+            maj[b] = "log"
+    sc.loc[sc["scale"] == "other", "scale"] = sc["bench_id"].map(maj)
     reg = reg[reg["bench_id"].isin(set(sc["bench_id"]))].copy()
     reg["scale"] = reg["bench_id"].map(maj)
 

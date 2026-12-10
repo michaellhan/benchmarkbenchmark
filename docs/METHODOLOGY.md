@@ -46,7 +46,10 @@ one, and otherwise from the later of the model's and the benchmark's release dat
 everything not visible at the as-of date.
 
 **Frontier.** A model is frontier if a model registry flags it as top-tier at release, or if its general
-ability score (below) ranks in the top 15% of models released in the 12 months before it.
+ability score (below), fitted on independent scores only, ranks in the top 10% of models released in the 12
+months before it (with at least 5 benchmarks observed and at least 10 models in the window). A registry
+judgement, either way, overrides the score rule. Agent scaffolds and other systems built on a model are never
+counted as models.
 
 ## A common scale
 
@@ -57,16 +60,18 @@ $$ y = \operatorname{logit}\!\left(\frac{v - c}{1 - c}\right) \quad \text{for pr
 
 $$ y = \frac{v}{400/\ln 10} \quad \text{for Elo ratings,} $$
 
-and other scales are standardized. The chance correction matters: 25% on four-way multiple choice is no
+and other scales are standardized, after flipping lower-is-better measures (perplexity in bits per byte, word
+error rate, toxicity rate) and taking \(\operatorname{asinh}\) of quantities that span orders of magnitude
+(METR time horizons in minutes, Vending-Bench dollars). The chance correction matters: 25% on four-way multiple choice is no
 ability at all. The logit undoes the compression near 0 and 1, the same choice made by item response theory,
-by observational scaling laws and by the Epoch Capabilities Index. Each benchmark column is then standardized
-over its observed entries.
+by observational scaling laws and by the Epoch Capabilities Index. Latent-scale columns share one global
+centre and scale, so that a benchmark run only on recent strong models is not re-centred to look average;
+only columns on arbitrary scales are standardized one by one.
 
 **Sampling error.** For a proportion \(p\) on \(n\) items the standard error is the Agresti–Coull
 \( \sqrt{\tilde p(1-\tilde p)/(n+4)} \) with \( \tilde p = (pn+2)/(n+4) \), unless the source reports its own.
 This is a lower bound on real error: it ignores prompt and sampling variation, which studies of evaluation
-variance find to be comparable in size. Where we measured run-to-run variation ourselves (below), the
-standard errors are inflated by the observed factor.
+variance find to be comparable in size (see Run-to-run noise below).
 
 ## The low-rank ability model
 
@@ -259,11 +264,13 @@ Every property except the forecasting analysis (which is temporal by constructio
 months from January 2021, using only scores, models and benchmarks visible at that date. The as-of selector
 on the rankings page shows how a benchmark looked at the time, e.g. MMLU in 2022 versus today.
 
-## Our own noise measurement
+## Run-to-run noise
 
-To check the binomial error model, we re-ran a small set of benchmarks several times on a few inexpensive
-models through OpenRouter at default sampling settings, and estimated run-to-run variance beyond binomial
-sampling. Details and the resulting inflation factor are on the [Data](../downloads/) page.
+Standard errors assume binomial sampling over items, which understates run-to-run noise from sampling
+temperature, prompts and agent scaffolds; on SWE-bench Verified a single run can move 2 to 6 points
+(Bjarnason et al., 2026). We did not run our own repeated evaluations, so no inflation factor is applied, and
+resolution for agentic benchmarks should be read as an upper bound. The pipeline accepts a measured inflation
+factor (`data/clean/noise.json`) if one becomes available.
 
 ## Limitations {#limitations}
 
@@ -294,6 +301,7 @@ sampling. Details and the resulting inflation factor are on the [Data](../downlo
 ## References
 
 * Akhtar, M. et al. (2026). [When AI benchmarks plateau: a systematic study of benchmark saturation](https://arxiv.org/abs/2602.16763).
+* Bjarnason, B. H., Silva, A. & Monperrus, M. (2026). [On randomness in agentic evals](https://arxiv.org/abs/2602.07150).
 * Dekoninck, J., Müller, M. N. & Vechev, M. (2024). [ConStat: performance-based contamination detection in large language models](https://arxiv.org/abs/2405.16281).
 * Dominguez-Olmedo, R., Dorner, F. E. & Hardt, M. (2024). [Training on the test task confounds evaluation and emergence](https://arxiv.org/abs/2407.07890).
 * Gema, A. P. et al. (2024). [Are we done with MMLU?](https://arxiv.org/abs/2406.04127)

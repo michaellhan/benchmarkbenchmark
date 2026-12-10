@@ -22,6 +22,25 @@ Third-party evaluations form the core. Numbers reported by model developers are 
 
 When several sources report the same model on the same benchmark, one primary score is chosen by a fixed rule: official benchmark leaderboards first, then independent aggregators (Epoch AI, HELM, LiveBench, Open LLM Leaderboard and others) in a documented priority order, developer reports last; within a source, the canonical setting and then the latest evaluation date. All other numbers stay in `scores.csv` and feed the cross-source agreement statistic.
 
+## Checking developer-reported numbers
+
+Developer-reported scores were transcribed from technical reports, model cards and launch pages, then checked by
+separate verifier agents against the saved source pages, on seeded random samples (value, model, benchmark and
+setting each had to match):
+
+| Files | Rows checked | Wrong | Rate |
+|---|---|---|---|
+| OpenAI + Anthropic | 50 (+6 extra pages) | 3 | 5% |
+| Google, Meta, xAI | 50 | 0 | 0% |
+| 17 open-weight developers (first sample) | 51 | 9 | 18% |
+| Worst file of those (Ai2), second sample | 50 | 5 | 10% |
+
+Errors were mostly systematic (transposed tables, a sub-score recorded as the benchmark, a 0–100 value tagged as a
+fraction), so they were fixed at the parser and every corrected row carries a `verification fix` note. The
+open-weight layer is the least reliable part of the data, which is one reason developer-reported numbers are kept
+out of the frontier rule and out of the default population for most statistics. The per-file reports are in
+`data/raw/vendor_*/`.
+
 ## Entity resolution
 
 Model names are matched across sources through a registry of aliases (dates, version suffixes, provider prefixes and capitalisation are normalised). Community fine-tunes and merges from the Open LLM Leaderboard are kept out of every population, because thousands of near-identical models would swamp the correlations. Benchmarks are matched through registry aliases and a hand-checked mapping file; differently scored variants of one benchmark (for example SWE-bench Full and SWE-bench Verified) are separate benchmarks linked by `version_of`.

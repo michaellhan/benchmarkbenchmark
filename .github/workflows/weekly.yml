@@ -1,0 +1,47 @@
+# Weekly refresh: re-collect the live leaderboards, rebuild every analysis and the site, and publish the built
+# site on the `site` branch. The website repository (michaellhan.github.io) copies that branch into bb/ on its own
+# schedule, so no cross-repository token is needed.
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.12 .venv && uv pip install -p .venv -r requirements.txt
+      - name: Collect live leaderboards
+        run: .venv/bin/python scripts/refresh.py
+      - name: Merge
+        run: .venv/bin/python pipeline/merge.py
+      - name: Analyse
+        run: .venv/bin/python pipeline/run.py --out build/site/data
+      - name: Build site
+        run: .venv/bin/python pipeline/build_site.py
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/normalized data/meta
+          git diff --cached --quiet || { git commit -q -m "data: weekly refresh $(date -u +%F)"; git push -q; }
+      - name: Publish site branch
+        run: |
+          cp report/report.pdf build/site/ 2>/dev/null || true
+          cd build/site
+          git init -q -b site && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "site $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site

@@ -30,6 +30,10 @@ def latent(v, scale, chance):
         out[frac] = np.log(cc / (1 - cc))
     elo = scale == "elo"
     out[elo] = v[elo] / ELO_SCALE
+    low = scale == "lower"
+    out[low] = -v[low]
+    lg = scale == "log"
+    out[lg] = np.arcsinh(v[lg])  # log-like for large values, defined for zero and negative ones
     return out
 
 
@@ -53,4 +57,6 @@ def latent_se(p, se, scale, chance):
     out[frac] = (se * deriv)[frac]
     elo = scale == "elo"
     out[elo] = se[elo] / ELO_SCALE
+    lg = scale == "log"
+    out[lg] = (se / np.sqrt(1 + p * p))[lg]
     return out

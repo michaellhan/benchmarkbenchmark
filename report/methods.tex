@@ -6,11 +6,15 @@ BigCodeBench, EvalPlus, MathArena, ARC Prize, Scale SEAL, BFCL, AlpacaEval, Aren
 $\tau^2$-bench, Terminal-Bench and others (Table~\ref{tab:sources}). A separate, flagged layer of
 developer-reported numbers is transcribed from technical reports and model cards, each with its source URL.
 Developer numbers enter the primary matrix only for (model, benchmark) pairs that no independent evaluator
-covers.
+covers. Verifier agents re-checked seeded random samples of developer rows against the saved sources: 3 of 56
+OpenAI and Anthropic rows were wrong, 0 of 50 Google, Meta and xAI rows, and 9 of 51 rows from 17 open-weight
+developers (5 of 50 in a second sample of the worst file); the errors were systematic and were fixed at the
+parser.
 
 \paragraph{Entity resolution.} Model and benchmark names are matched to canonical identifiers through alias
 tables, then normalisation rules (case, punctuation, date-stamped API snapshots, \texttt{-instruct} and
-\texttt{-chat} suffixes), then a reviewed manual map. Names that cannot be matched with confidence are dropped.
+\texttt{-chat} suffixes), then a reviewed manual map. Names that cannot be matched with confidence are dropped. Agent scaffolds and other systems built on top of a
+model are kept as systems and excluded from every population.
 Community fine-tunes and merges on the Open LLM Leaderboard are excluded from every population: many were
 optimised against that leaderboard, and thousands of near-duplicates would dominate every correlation.
 
@@ -26,8 +30,8 @@ scores, models and benchmarks not visible at the as-of date, which prevents the 
 into past estimates that Kapoor and Narayanan~\cite{kapoor2022leakage} document across ML-based science.
 
 \paragraph{Populations.} All statistics are computed for three populations: \emph{frontier} models (flagged
-top-tier at release by a model registry, or in the top 15\% of general ability among models released in the
-preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
+top-tier at release by a model registry, or otherwise in the top 10\% of general ability, estimated from
+independent scores only, among models released in the preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
 models. Correlations between benchmarks depend strongly on the population~\cite{perlitz2024benchbench}; we
 treat the frontier as the default because it is where benchmark choices are made.
 
@@ -35,20 +39,28 @@ treat the frontier as the default because it is where benchmark choices are made
 
 \subsection{A common scale}
 Proportions $v$ with chance level $c$ are mapped to $y=\operatorname{logit}\big((v-c)/(1-c)\big)$, clipped
-at $\epsilon=0.005$; Elo ratings to $y=v\ln 10/400$; other scales are standardised. The logit undoes the
+at $\epsilon=0.005$; Elo ratings to $y=v\ln 10/400$. Lower-is-better measures (bits per byte, word error rate,
+toxicity) are negated, quantities spanning orders of magnitude (time horizons, dollars) take $\operatorname{asinh}$,
+and other arbitrary scales are standardised. The logit undoes the
 compression of proportions near 0 and 1, as in item response theory and observational scaling
 laws~\cite{ruan2024observational,ho2025rosetta}. Sampling error for a proportion on $n$ items is the
-Agresti--Coull standard error unless the source reports its own, inflated by the run-to-run factor we measure
-in Section~\ref{sec:noise}.
+Agresti--Coull standard error unless the source reports its own. This ignores run-to-run variation, which can
+move a single SWE-bench Verified run by 2--6 points~\cite{bjarnason2026randomness}; we did not measure it
+ourselves, so resolution is an upper bound for agentic benchmarks.
 
 \subsection{Low-rank ability model}
-Let $Z$ be the models $\times$ benchmarks matrix of column-standardised latent scores, mostly missing. We fit
-$Z_{mb}\approx \mathbf u_m^\top\mathbf v_b$ by alternating ridge least squares,
+Let $Z$ be the models $\times$ benchmarks matrix of latent scores, mostly missing. Latent-scale columns share
+one global centre and scale; only arbitrary-scale columns are standardised one by one. Standardising every column
+separately would make a benchmark run only on recent strong models look average, and in our data it ranked
+GPT-4o below a 70M-parameter model. We fit $Z_{mb}\approx c_b+\mathbf u_m^\top\mathbf v_b$, with a
+per-benchmark difficulty $c_b$, by alternating ridge least squares,
 \begin{equation}
-\min_{U,V}\sum_{(m,b)\in\Omega}\big(Z_{mb}-\mathbf u_m^\top\mathbf v_b\big)^2+\lambda\big(\lVert U\rVert_F^2+\lVert V\rVert_F^2\big),
+\min_{U,V,c}\sum_{(m,b)\in\Omega}\big(Z_{mb}-c_b-\mathbf u_m^\top\mathbf v_b\big)^2+\lambda\big(\lVert U\rVert_F^2+\lVert V\rVert_F^2+\lVert c\rVert^2/100\big),
 \end{equation}
-choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries, and
-rotate the factors to principal axes. The first axis is the general factor $g$.
+choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries. Abilities
+are centred and the factors rotated so that the first axis points along the mean loading (the positive
+manifold); without this, the first principal axis of a sparse, era-blocked matrix is an era contrast. The general
+ability $g$ used for the frontier rule, $g$-loadings and zero-shot forecasts is the one-factor fit.
 
 \subsection{Forward validity}
 For predictor $B$ and each target $T$ released at least 90 days after $B$, let $\rho_{BT}$ be Spearman's
