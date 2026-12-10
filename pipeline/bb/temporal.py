@@ -229,23 +229,51 @@ def forecast_target(ds, pop_rows, t, k=2, lam=3.0, drop=None, gap_days=GAP_DAYS,
     return res
 
 
-def forecast_all(ds, pop_rows, k=2, lam=3.0, importance=True, log=print):
-    """Run origin-at-release forecasts for every target; optionally leave-one-predictor-out importance."""
-    out = {}
+_W = {}
+
+
+def _init_worker(ds, pop_rows, k, lam, importance):
+    _W.update(ds=ds, pop_rows=pop_rows, k=k, lam=lam, importance=importance)
+
+
+def _one_target(t):
+    ds, pop_rows, k, lam = _W["ds"], _W["pop_rows"], _W["k"], _W["lam"]
+    base = forecast_target(ds, pop_rows, t, k=k, lam=lam, with_baselines=True)
+    if base is None:
+        return t, None, []
     imp = []
-    for t in range(len(ds.benches)):
-        base = forecast_target(ds, pop_rows, t, k=k, lam=lam, with_baselines=True)
-        if base is None:
-            continue
-        out[t] = base
-        if importance:
-            key = "few_shot_5" if "few_shot_5" in base else "zero_shot"
-            for p in base["predictors"]:
-                r = forecast_target(ds, pop_rows, t, k=k, lam=lam, drop=p)
-                if r is None or key not in r:
-                    continue
-                imp.append({"pred": p, "target": t, "n": base["n"],
-                            "delta": base[key] - r[key], "delta_zero": base["zero_shot"] - r["zero_shot"]})
+    if _W["importance"]:
+        key = "few_shot_5" if "few_shot_5" in base else "zero_shot"
+        for p in base["predictors"]:
+            r = forecast_target(ds, pop_rows, t, k=k, lam=lam, drop=p)
+            if r is None or key not in r:
+                continue
+            imp.append({"pred": p, "target": t, "n": base["n"],
+                        "delta": base[key] - r[key], "delta_zero": base["zero_shot"] - r["zero_shot"]})
+    return t, base, imp
+
+
+def forecast_all(ds, pop_rows, k=2, lam=3.0, importance=True, log=print, workers=None):
+    """Run origin-at-release forecasts for every target; optionally leave-one-predictor-out importance.
+
+    Targets are independent, so they run in a process pool (BB_WORKERS, default 4; keep it at half the cores)."""
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+    workers = int(os.environ.get("BB_WORKERS", 4)) if workers is None else workers
+    targets = range(len(ds.benches))
+    if workers <= 1:
+        _init_worker(ds, pop_rows, k, lam, importance)
+        res = [_one_target(t) for t in targets]
+    else:
+        import multiprocessing as mp
+        with ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"), initializer=_init_worker,
+                                 initargs=(ds, pop_rows, k, lam, importance)) as ex:
+            res = list(ex.map(_one_target, targets, chunksize=1))
+    out, imp = {}, []
+    for t, base, im in res:
+        if base is not None:
+            out[t] = base
+            imp.extend(im)
     return out, pd.DataFrame(imp)
 
 

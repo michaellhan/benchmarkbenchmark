@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import pickle
 import math
 import sys
 import time
@@ -25,6 +26,8 @@ POPS = ["frontier", "open", "all"]
 
 def clean(o):
     """JSON-safe: drop private keys, NaN -> None, numpy -> python, round floats."""
+    if o is pd.NaT:
+        return None
     if isinstance(o, dict):
         return {str(k): clean(v) for k, v in o.items() if not str(k).startswith("_")}
     if isinstance(o, (list, tuple)):
@@ -128,6 +131,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--no-importance", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "build" / "site" / "data"))
+    ap.add_argument("--write-only", action="store_true", help="rewrite outputs from the last run's checkpoint")
     a = ap.parse_args()
     out = Path(a.out)
     (out / "bench").mkdir(parents=True, exist_ok=True)
@@ -143,6 +147,13 @@ def main():
             if (ROOT / "data" / "clean" / "item_reliability.json").exists() else {}
         ce = ROOT / "data" / "clean" / "contamination_evidence.parquet"
         cont_ev = pd.read_parquet(ce) if ce.exists() else None
+    ckpt = ROOT / "build" / ("checkpoint_synthetic.pkl" if a.synthetic else "checkpoint.pkl")
+    if a.write_only:
+        with open(ckpt, "rb") as f:
+            current, history, extras_now, forecasts, snaps, cross = pickle.load(f)
+        write_outputs(ds, out, current, history, extras_now, forecasts, snaps, cross, cont_ev)
+        log("done (from checkpoint)")
+        return
     log(f"dataset: {len(ds.models)} models, {len(ds.benches)} benchmarks, {int((~np.isnan(ds.V)).sum())} primary scores")
 
     cross = {}
@@ -196,6 +207,8 @@ def main():
                     "n_predictors": d["n_predictors"]}
         log(f"forecast {pop}: {len(fc)} targets")
 
+    with open(ckpt, "wb") as f:
+        pickle.dump((current, history, extras_now, forecasts, snaps, cross), f)
     write_outputs(ds, out, current, history, extras_now, forecasts, snaps, cross, cont_ev)
     log("done")
 
