@@ -196,8 +196,8 @@ def forecast_target(ds, pop_rows, t, k=2, lam=3.0, drop=None, gap_days=GAP_DAYS,
     St = np.broadcast_to(b["scale"].values[t], y.shape)
     yl = transform.latent(y, St, np.broadcast_to(b["chance"].fillna(0).values[t], y.shape))
     res = {"n": int(has.sum()), "n_predictors": int(len(preds)), "k": kk}
-    U1, V1, c1 = factor.als(Zs, fit_mask, k=1, lam=lam, seed=seed)
-    g = _project(Zs_all[has] - c1, mask[has], V1, lam)[:, 0]
+    gf = factor.general(Z, fit_mask, lam=lam)  # same standardization as Zs (same inputs)
+    g = _project(Zs_all[has] - gf["c"], mask[has], gf["V"], lam)[:, 0]
     res["zero_shot"] = float(stats.spearmanr(g, y).statistic)
     rng = np.random.default_rng(seed + t)
     for K in K_SHOTS:
