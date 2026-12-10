@@ -1,0 +1,328 @@
+model_raw,org,release_date,open_weights,params_b,active_params_b,training_compute_flop,training_cutoff,is_reasoning,base_or_chat,is_merge_or_finetune,url
+01-ai/yi-34b,01.AI,2023-11-02,1,34,,,,,,,
+01-ai/yi-34b-chat,01.AI,2023-11-23,1,34,,,,,,,
+01-ai/yi-6b,01.AI,2023-11-02,1,6,,,,,,,
+01-ai/yi-large-preview,01.AI,2024-05-12,0,,,,,,,,https://x.com/01AI_Yi/status/1789894091620458667
+AlephAlpha/luminous-base,Aleph Alpha,2022-01-01,0,13,,,,,,,https://docs.aleph-alpha.com/docs/introduction/luminous/
+AlephAlpha/luminous-extended,Aleph Alpha,2022-01-01,0,30,,,,,,,https://docs.aleph-alpha.com/docs/introduction/luminous/
+AlephAlpha/luminous-supreme,Aleph Alpha,2022-01-01,0,70,,,,,,,https://docs.aleph-alpha.com/docs/introduction/luminous/
+HuggingFaceM4/idefics-80b-instruct,HuggingFace,2023-08-22,1,80,,,,,,,https://huggingface.co/blog/idefics
+HuggingFaceM4/idefics-9b-instruct,HuggingFace,2023-08-22,1,9,,,,,,,https://huggingface.co/blog/idefics
+HuggingFaceM4/idefics2-8b,HuggingFace,2024-04-15,1,8,,,,,,,https://huggingface.co/blog/idefics2
+ai21/j1-grande,AI21 Labs,2022-05-03,0,17,,,,,,,https://studio.ai21.com/docs/jurassic1-language-models/
+ai21/j1-grande-v2-beta,AI21 Labs,2022-10-28,0,17,,,,,,,
+ai21/j1-jumbo,AI21 Labs,2021-08-11,0,178,,,,,,,https://studio.ai21.com/docs/jurassic1-language-models/
+ai21/j1-large,AI21 Labs,2021-08-11,0,7.5,,,,,,,https://studio.ai21.com/docs/jurassic1-language-models/
+ai21/j2-grande,AI21 Labs,2023-03-09,0,17,,,,,chat,,https://www.ai21.com/blog/introducing-j2
+ai21/j2-jumbo,AI21 Labs,2023-03-09,0,178,,,,,chat,,https://www.ai21.com/blog/introducing-j2
+ai21/j2-large,AI21 Labs,2023-03-09,0,7.5,,,,,chat,,https://www.ai21.com/blog/introducing-j2
+ai21/jamba-1.5-large,AI21 Labs,2024-08-22,1,399,,,,,chat,,https://www.ai21.com/blog/announcing-jamba-model-family
+ai21/jamba-1.5-mini,AI21 Labs,2024-08-22,1,51.6,,,,,chat,,https://www.ai21.com/blog/announcing-jamba-model-family
+ai21/jamba-instruct,AI21 Labs,2024-05-02,0,52,,,,,chat,,https://www.ai21.com/blog/announcing-jamba-instruct
+aisingapore/gemma2-9b-cpt-sea-lionv3-instruct,AI Singapore,2024-10-30,1,9.24,,,,,chat,,
+aisingapore/llama3-8b-cpt-sea-lionv2-base,AI Singapore,2024-07-31,1,80.3,,,,,,,
+aisingapore/llama3-8b-cpt-sea-lionv2.1-instruct,AI Singapore,2024-08-21,1,80.3,,,,,chat,,
+aisingapore/llama3.1-8b-cpt-sea-lionv3-instruct,AI Singapore,2024-12-11,1,9.24,,,,,chat,,
+aisingapore/sea-lion-7b-instruct,AI Singapore,2023-02-24,1,7,,,,,chat,,
+allam-ai/allam-7b-instruct-preview,NCAI & SDAIA,2024-07-22,1,7,,,,,chat,,https://arxiv.org/abs/2407.15390v1
+allenai/olmo-1.7-7b,Allen Institute for AI,2024-04-17,1,7,,,,,,,
+allenai/olmo-2-0325-32b-instruct,Allen Institute for AI,2025-03-13,1,32.2,,,,,chat,,https://allenai.org/blog/olmo2-32B
+allenai/olmo-2-1124-13b-instruct,Allen Institute for AI,2024-11-26,1,13.7,,,,,chat,,https://allenai.org/blog/olmo2
+allenai/olmo-2-1124-7b-instruct,Allen Institute for AI,2024-11-26,1,7.3,,,,,chat,,https://allenai.org/blog/olmo2
+allenai/olmo-7b,Allen Institute for AI,2024-02-01,1,7,,,,,,,
+allenai/olmoe-1b-7b-0125-instruct,Allen Institute for AI,2025-03-13,1,32.2,,,,,chat,,https://allenai.org/blog/olmoe-an-open-small-and-state-of-the-art-mixture-of-experts-model-c258432d0514
+amazon/nova-lite-v1:0,Amazon,2024-12-03,0,,,,,,,,
+amazon/nova-micro-v1:0,Amazon,2024-12-03,0,,,,,,,,
+amazon/nova-premier-v1:0,Amazon,2025-04-30,0,,,,,,,,https://www.amazon.science/publications/amazon-nova-premier-technical-report-and-model-card
+amazon/nova-pro-v1:0,Amazon,2024-12-03,0,,,,,,,,
+anthropic/claude-2.0,Anthropic,2023-07-11,0,,,,,,chat,,https://efficient-manatee.files.svdcdn.com/production/images/Model-Card-Claude-2.pdf
+anthropic/claude-2.1,Anthropic,2023-11-21,0,,,,,,chat,,https://efficient-manatee.files.svdcdn.com/production/images/Model-Card-Claude-2.pdf
+anthropic/claude-3-5-haiku-20241022,Anthropic,2024-11-04,0,,,,,,chat,,https://www.anthropic.com/news/3-5-models-and-computer-use
+anthropic/claude-3-5-sonnet-20240620,Anthropic,2024-06-20,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-5-sonnet
+anthropic/claude-3-5-sonnet-20241022,Anthropic,2024-10-22,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-5-sonnet
+anthropic/claude-3-7-sonnet-20250219,Anthropic,2025-02-24,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-7-sonnet
+anthropic/claude-3-haiku-20240307,Anthropic,2024-03-13,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-family
+anthropic/claude-3-opus-20240229,Anthropic,2024-03-04,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-family
+anthropic/claude-3-sonnet-20240229,Anthropic,2024-03-04,0,,,,,,chat,,https://www.anthropic.com/news/claude-3-family
+anthropic/claude-haiku-4-5-20251001,Anthropic,2025-10-15,0,,,,,,chat,,https://www.anthropic.com/news/claude-haiku-4-5
+anthropic/claude-instant-1.2,Anthropic,2023-08-09,0,,,,,,chat,,https://www.anthropic.com/index/introducing-claude
+anthropic/claude-opus-4-20250514,Anthropic,2025-05-14,0,,,,,,chat,,https://www.anthropic.com/news/claude-4
+anthropic/claude-opus-4-20250514-thinking-10k,Anthropic,2025-05-14,0,,,,,,chat,,https://www.anthropic.com/news/claude-4
+anthropic/claude-opus-4-7,Anthropic,2026-04-16,0,,,,,,chat,,https://www.anthropic.com/news/claude-opus-4-7
+anthropic/claude-sonnet-4-20250514,Anthropic,2025-05-14,0,,,,,,chat,,https://www.anthropic.com/news/claude-4
+anthropic/claude-sonnet-4-20250514-thinking-10k,Anthropic,2025-05-14,0,,,,,,chat,,https://www.anthropic.com/news/claude-4
+anthropic/claude-sonnet-4-5-20250929,Anthropic,2025-09-29,0,,,,,,chat,,https://www.anthropic.com/news/claude-sonnet-4-5
+anthropic/claude-sonnet-4-6,Anthropic,2026-02-17,0,,,,,,chat,,https://www.anthropic.com/news/claude-sonnet-4-6
+anthropic/claude-v1.3,Anthropic,2023-03-17,0,52,,,,,chat,,https://arxiv.org/pdf/2204.05862.pdf
+anthropic/stanford-online-all-v4-s3,Anthropic,2021-12-01,0,52,,,,,,,https://arxiv.org/pdf/2204.05862.pdf
+arabicai/llm-s,Arabic.AI,,0,,,,,,chat,,
+arabicai/llm-x,Arabic.AI,,0,,,,,,chat,,
+arabicai/llm-x-2026-06-07,Arabic.AI,,0,,,,,,,,
+cohere/command,Cohere,2023-09-29,0,,,,,,chat,,https://docs.cohere.com/reference/generate
+cohere/command-a-03-2025,Cohere,2025-03-13,1,111,,,,,chat,,https://cohere.com/blog/command-a
+cohere/command-light,Cohere,2023-09-29,0,,,,,,chat,,https://docs.cohere.com/reference/generate
+cohere/command-medium-beta,Cohere,2022-11-08,0,6.1,,,,,chat,,https://docs.cohere.ai/docs/command-beta
+cohere/command-r,Cohere,2024-03-11,1,35,,,,,chat,,
+cohere/command-r-plus,Cohere,2024-04-04,1,104,,,,,chat,,
+cohere/command-xlarge-beta,Cohere,2022-11-08,0,52.4,,,,,chat,,https://docs.cohere.ai/docs/command-beta
+cohere/large-20220720,Cohere,2022-07-20,0,13.1,,,,,,,
+cohere/medium-20220720,Cohere,2022-07-20,0,6.1,,,,,,,
+cohere/medium-20221108,Cohere,2022-11-08,0,6.1,,,,,,,
+cohere/small-20220720,Cohere,2022-07-20,0,0.41,,,,,,,
+cohere/xlarge-20220609,Cohere,2022-06-09,0,52.4,,,,,,,
+cohere/xlarge-20221108,Cohere,2022-11-08,0,52.4,,,,,,,
+damo/seallm-7b-v2,Alibaba DAMO Academy,2024-02-02,1,7,,,,,,,https://damo-nlp-sg.github.io/SeaLLMs/
+damo/seallm-7b-v2.5,Alibaba DAMO Academy,2024-04-12,1,7,,,,,,,https://damo-nlp-sg.github.io/SeaLLMs/
+databricks/dbrx-instruct,Databricks,2024-03-27,1,132,,,,,chat,,https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,DeepSeek,2025-01-20,1,8,,,,,chat,,
+deepseek-ai/deepseek-llm-67b-chat,DeepSeek,2024-01-05,1,67,,,,,chat,,https://arxiv.org/abs/2401.02954
+deepseek-ai/deepseek-r1,DeepSeek,2025-01-20,1,685,,,,,chat,,https://arxiv.org/abs/2501.12948
+deepseek-ai/deepseek-r1-0528,DeepSeek,2025-05-28,1,685,,,,,chat,,https://arxiv.org/abs/2501.12948
+deepseek-ai/deepseek-r1-hide-reasoning,DeepSeek,2025-01-20,1,685,,,,,chat,,https://arxiv.org/abs/2501.12948
+deepseek-ai/deepseek-v3,DeepSeek,2024-12-24,1,685,,,,,chat,,https://github.com/deepseek-ai/DeepSeek-V3/blob/main/DeepSeek_V3.pdf
+deepseek-ai/deepseek-v3.1,DeepSeek,2025-08-21,1,685,,,,,chat,,https://api-docs.deepseek.com/news/news250821
+deepseek-ai/deepseek-v4-pro-thinking-disabled,DeepSeek,2026-04-24,1,862,,,,,chat,,https://api-docs.deepseek.com/news/news260424
+eleutherai/pythia-12b-v0,EleutherAI,2023-02-13,1,11.327,,,,,,,
+eleutherai/pythia-1b-v0,EleutherAI,2023-02-13,1,0.805736,,,,,,,
+eleutherai/pythia-6.9b,EleutherAI,2023-02-13,1,6.44416,,,,,,,
+freedomintelligence/acegpt-v2-32b-chat,FreedomAI,2024-10-20,1,32.5,,,,,chat,,https://arxiv.org/abs/2412.03253
+freedomintelligence/acegpt-v2-70b-chat,FreedomAI,2024-10-20,1,70.6,,,,,chat,,https://arxiv.org/abs/2412.03253
+freedomintelligence/acegpt-v2-8b-chat,FreedomAI,2024-10-20,1,8.03,,,,,chat,,https://arxiv.org/abs/2412.03253
+google/gemini-1.0-pro-001,Google,2023-12-13,0,,,,,,chat,,https://arxiv.org/abs/2312.11805
+google/gemini-1.0-pro-002,Google,2024-04-09,0,,,,,,chat,,https://arxiv.org/abs/2312.11805
+google/gemini-1.0-pro-vision-001,Google,2023-12-13,0,,,,,,,,https://arxiv.org/abs/2312.11805
+google/gemini-1.5-flash-001,Google,2024-05-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-flash-001-safety-block-none,Google,2024-05-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-flash-002,Google,2024-09-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-flash-preview-0514,Google,2024-05-14,0,,,,,,chat,,https://blog.google/technology/developers/gemini-gemma-developer-updates-may-2024/
+google/gemini-1.5-pro-001,Google,2024-05-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-pro-001-safety-block-none,Google,2024-05-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-pro-002,Google,2024-09-24,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-pro-preview-0409,Google,2024-04-10,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-1.5-pro-preview-0514,Google,2024-05-14,0,,,,,,chat,,https://arxiv.org/abs/2403.05530
+google/gemini-2.0-flash-001,Google,2025-02-01,0,,,,,,chat,,https://storage.googleapis.com/model-cards/documents/gemini-2-flash.pdf
+google/gemini-2.0-flash-exp,Google,2024-12-11,0,,,,,,chat,,https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/#gemini-2-0-flash
+google/gemini-2.0-flash-lite-001,Google,2025-03-25,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.0-flash-lite-preview-02-05,Google,2025-02-05,0,,,,,,chat,,https://storage.googleapis.com/model-cards/documents/gemini-2-flash.pdf
+google/gemini-2.0-pro-exp-02-05,Google,2025-02-05,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-flash-lite,Google,2025-07-22,0,,,,,,chat,,https://blog.google/products/gemini/gemini-2-5-model-family-expands/
+google/gemini-2.5-flash-lite-thinking-disabled,Google,2025-07-22,0,,,,,,chat,,https://blog.google/products/gemini/gemini-2-5-model-family-expands/
+google/gemini-2.5-flash-preview-04-17,Google,2025-04-17,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-flash-preview-05-20,Google,2025-04-17,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-flash-thinking-disabled,Google,2025-06-17,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-pro-exp-03-25,Google,2025-03-25,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-pro-preview-03-25,Google,2025-04-09,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-2.5-pro-preview-05-06,Google,2025-05-06,0,,,,,,chat,,https://ai.google.dev/gemini-api/docs/models/gemini
+google/gemini-3-pro-preview,Google,2025-11-18,0,,,,,,chat,,https://blog.google/products/gemini/gemini-3/
+google/gemma-2-27b,Google,2024-06-27,1,,,,,,,,https://www.kaggle.com/models/google/gemma
+google/gemma-2-27b-it,Google,2024-06-27,1,,,,,,chat,,https://www.kaggle.com/models/google/gemma
+google/gemma-2-9b,Google,2024-06-27,1,,,,,,,,https://www.kaggle.com/models/google/gemma
+google/gemma-2-9b-it,Google,2024-06-27,1,,,,,,chat,,https://www.kaggle.com/models/google/gemma
+google/gemma-2b-it,Google,2024-02-21,1,,,,,,chat,,https://www.kaggle.com/models/google/gemma
+google/gemma-4-31b-it-thinking-disabled,Google,2026-04-02,1,33,,,,,chat,,https://huggingface.co/google/gemma-4-31B-it
+google/gemma-7b,Google,2024-02-21,1,,,,,,,,https://www.kaggle.com/models/google/gemma
+google/paligemma-3b-mix-224,Google,2024-05-12,1,,,,,,,,https://developers.googleblog.com/en/gemma-family-and-toolkit-expansion-io-2024/
+google/paligemma-3b-mix-448,Google,2024-05-12,1,,,,,,,,https://developers.googleblog.com/en/gemma-family-and-toolkit-expansion-io-2024/
+google/text-bison@001,Google,2023-06-07,0,,,,,,,,https://arxiv.org/pdf/2305.10403.pdf
+google/text-unicorn@001,Google,2023-11-30,0,,,,,,,,https://arxiv.org/pdf/2305.10403.pdf
+ibm/granite-3.3-8b-instruct,IBM,2025-04-16,1,8.17,,,,,chat,,https://huggingface.co/ibm-granite/granite-3.3-8b-instruct
+ibm/granite-3.3-8b-instruct-with-guardian,IBM,2025-04-16,1,8.17,,,,,chat,,https://www.ibm.com/granite/docs/models/guardian/
+ibm/granite-4.0-h-small,IBM,,1,32,,,,,chat,,
+ibm/granite-4.0-h-small-with-guardian,IBM,,1,32,,,,,chat,,
+ibm/granite-4.0-micro,IBM,,1,3,,,,,chat,,
+ibm/granite-4.0-micro-with-guardian,IBM,,1,3,,,,,chat,,
+inceptionai/jais-adapted-13b-chat,Inception,2023-08-30,1,13.3,,,,,chat,,https://inceptionai.ai/jaisfamily/index.html
+inceptionai/jais-adapted-70b-chat,Inception,2023-08-30,1,69.5,,,,,chat,,https://inceptionai.ai/jaisfamily/index.html
+inceptionai/jais-adapted-7b-chat,Inception,2023-08-30,1,7,,,,,chat,,https://inceptionai.ai/jaisfamily/index.html
+inceptionai/jais-family-30b-16k-chat,Inception,2023-08-30,1,30.8,,,,,chat,,https://inceptionai.ai/jaisfamily/index.html
+lmsys/vicuna-13b-v1.3,LMSYS,2023-06-22,1,13,,,,,chat,,
+lmsys/vicuna-7b-v1.3,LMSYS,2023-06-22,1,7,,,,,chat,,
+local/incept-arabic-1,Incept Labs,,0,,,,,,,,
+marin-community/marin-8b-instruct,Marin Community,2025-05-15,1,8.03,,,,,chat,,
+meta/llama-13b,Meta,2023-02-24,1,13,,,,,,,
+meta/llama-2-13b,Meta,2023-07-18,1,13,,,,,,,
+meta/llama-2-70b,Meta,2023-07-18,1,70,,,,,,,
+meta/llama-2-7b,Meta,2023-07-18,1,7,,,,,,,
+meta/llama-3-70b,Meta,2024-04-18,1,70,,,,,,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3-70b-chat,Meta,2024-04-18,1,70,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3-8b,Meta,2024-04-18,1,8,,,,,,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3-8b-chat,Meta,2024-04-18,1,8,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3-8b-instruct-turbo,Meta,2024-07-18,1,8,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-405b-instruct,Meta,2024-07-23,1,405,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-405b-instruct-turbo,Meta,2024-07-23,1,405,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-70b-instruct,Meta,2024-07-23,1,70,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-70b-instruct-turbo,Meta,2024-07-23,1,70,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-8b-instruct,Meta,2024-07-23,1,8,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.1-8b-instruct-turbo,Meta,2024-07-23,1,8,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.2-11b-vision-instruct-turbo,Meta,2024-09-25,1,10.7,,,,,chat,,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+meta/llama-3.2-3b-instruct-turbo,Meta,2024-09-25,1,3.21,,,,,chat,,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+meta/llama-3.2-90b-vision-instruct-turbo,Meta,2024-09-25,1,88.6,,,,,chat,,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+meta/llama-3.3-70b-instruct,Meta,2024-12-06,1,70,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-3.3-70b-instruct-turbo,Meta,2024-12-06,1,70,,,,,chat,,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+meta/llama-30b,Meta,2023-02-24,1,30,,,,,,,
+meta/llama-4-maverick-17b-128e-instruct,Meta,2025-04-05,1,402,,,,,chat,,https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+meta/llama-4-maverick-17b-128e-instruct-fp8,Meta,2025-04-05,1,402,,,,,chat,,https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+meta/llama-4-scout-17b-16e-instruct,Meta,2025-04-05,1,109,,,,,chat,,https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+meta/llama-65b,Meta,2023-02-24,1,65,,,,,,,
+meta/llama-7b,Meta,2023-02-24,1,7,,,,,,,
+microsoft/TNLGv2_530B,Microsoft/NVIDIA,2022-01-28,0,530,,,,,,,https://arxiv.org/pdf/2201.11990.pdf
+microsoft/TNLGv2_7B,Microsoft/NVIDIA,2022-01-28,0,6.7,,,,,,,https://arxiv.org/pdf/2201.11990.pdf
+microsoft/phi-2,Microsoft,2023-10-05,1,13,,,,,,,
+microsoft/phi-3-medium-4k-instruct,Microsoft,2024-05-21,1,14,,,,,chat,,https://arxiv.org/abs/2404.14219
+microsoft/phi-3-small-8k-instruct,Microsoft,2024-05-21,1,7,,,,,chat,,https://arxiv.org/abs/2404.14219
+mistralai/mistral-7b-instruct-v0.1,Mistral AI,2023-09-27,1,7.3,,,,,chat,,https://mistral.ai/news/announcing-mistral-7b/
+mistralai/mistral-7b-instruct-v0.3,Mistral AI,2024-05-22,1,7.3,,,,,chat,,https://mistral.ai/news/la-plateforme/
+mistralai/mistral-7b-v0.1,Mistral AI,2023-09-27,1,7.3,,,,,,,
+mistralai/mistral-large-2402,Mistral AI,2023-02-26,0,,,,,,chat,,https://mistral.ai/news/mistral-large/
+mistralai/mistral-large-2407,Mistral AI,2023-07-24,1,123,,,,,chat,,https://mistral.ai/news/mistral-large-2407/
+mistralai/mistral-large-2411,Mistral AI,2024-11-18,1,123,,,,,chat,,https://mistral.ai/news/pixtral-large/
+mistralai/mistral-large-2512,Mistral AI,2025-12-02,1,675,,,,,chat,,https://docs.mistral.ai/models/mistral-large-3-25-12
+mistralai/mistral-medium-2312,Mistral AI,2023-12-11,0,,,,,,chat,,
+mistralai/mistral-small-2402,Mistral AI,2023-02-26,0,,,,,,chat,,https://mistral.ai/news/mistral-large/
+mistralai/mistral-small-2501,Mistral AI,2025-01-30,1,23.6,,,,,chat,,https://mistral.ai/news/mistral-small-3/
+mistralai/mistral-small-2503,Mistral AI,2025-03-17,1,23.6,,,,,chat,,https://mistral.ai/news/mistral-small-3-1
+mistralai/mixtral-8x22b,Mistral AI,2024-04-10,1,176,,,,,,,https://mistral.ai/news/mixtral-8x22b/
+mistralai/mixtral-8x22b-instruct-v0.1,Mistral AI,2024-04-10,1,176,,,,,chat,,https://mistral.ai/news/mixtral-8x22b/
+mistralai/mixtral-8x7b-32kseqlen,Mistral AI,2023-12-08,1,46.7,,,,,,,https://mistral.ai/news/mixtral-of-experts/
+mistralai/mixtral-8x7b-instruct-v0.1,Mistral AI,2023-12-11,1,46.7,,,,,chat,,https://mistral.ai/news/mixtral-of-experts/
+mistralai/open-mistral-nemo-2407,Mistral AI,2024-07-18,1,,,,,,chat,,https://mistral.ai/news/mistral-nemo/
+mistralai/pixtral-12b-2409,Mistral AI,2024-09-17,1,,,,,,chat,,https://mistral.ai/news/pixtral-12b/
+moonshotai/kimi-k2-instruct,Moonshot AI,2024-07-14,1,1029.17,,,,,chat,,https://moonshotai.github.io/Kimi-K2/
+mosaicml/mpt-30b,MosaicML,2023-06-22,1,30,,,,,,,
+mosaicml/mpt-instruct-30b,MosaicML,2023-06-22,1,30,,,,,,,
+nectec/OpenThaiLLM-Prebuilt-7B,nectec,2024-10-28,1,7.62,,,,,,,
+nectec/Pathumma-llm-text-1.0.0,nectec,2024-10-28,1,7.62,,,,,chat,,https://medium.com/nectec/pathummallm-v-1-0-0-release-6a098ddfe276
+openai/ada,OpenAI,2020-05-28,0,0.35,,,,,,,https://arxiv.org/pdf/2005.14165.pdf
+openai/babbage,OpenAI,2020-05-28,0,1.3,,,,,,,https://arxiv.org/pdf/2005.14165.pdf
+openai/code-cushman-001,OpenAI,2021-07-01,0,12,,,,,,,https://arxiv.org/pdf/2107.03374.pdf
+openai/code-davinci-002,OpenAI,2021-07-01,0,,,,,,,,https://beta.openai.com/docs/models/codex
+openai/curie,OpenAI,2020-05-28,0,6.7,,,,,,,https://arxiv.org/pdf/2005.14165.pdf
+openai/davinci,OpenAI,2020-05-28,0,175,,,,,,,https://arxiv.org/pdf/2005.14165.pdf
+openai/gpt-3.5-turbo-0125,OpenAI,2023-06-13,0,,,,,,chat,,
+openai/gpt-3.5-turbo-0301,OpenAI,2023-03-01,0,,,,,,chat,,
+openai/gpt-3.5-turbo-0613,OpenAI,2023-06-13,0,,,,,,chat,,
+openai/gpt-3.5-turbo-1106,OpenAI,2024-01-25,0,,,,,,chat,,
+openai/gpt-4-0314,OpenAI,2023-03-14,0,,,,,,chat,,
+openai/gpt-4-0613,OpenAI,2023-06-13,0,,,,,,chat,,
+openai/gpt-4-1106-preview,OpenAI,2023-11-06,0,,,,,,chat,,
+openai/gpt-4-1106-vision-preview,OpenAI,2023-11-06,0,,,,,,,,https://openai.com/research/gpt-4v-system-card
+openai/gpt-4-turbo-2024-04-09,OpenAI,2024-04-09,0,,,,,,chat,,
+openai/gpt-4.1-2025-04-14,OpenAI,2025-04-14,0,,,,,,chat,,https://openai.com/index/gpt-4-1/
+openai/gpt-4.1-mini-2025-04-14,OpenAI,2025-04-14,0,,,,,,chat,,https://openai.com/index/gpt-4-1/
+openai/gpt-4.1-nano-2025-04-14,OpenAI,2025-04-14,0,,,,,,chat,,https://openai.com/index/gpt-4-1/
+openai/gpt-4.5-preview-2025-02-27,OpenAI,2025-02-27,0,,,,,,chat,,https://openai.com/index/introducing-gpt-4-5/
+openai/gpt-4o-2024-05-13,OpenAI,2024-04-09,0,,,,,,chat,,https://openai.com/index/hello-gpt-4o/
+openai/gpt-4o-2024-08-06,OpenAI,2024-08-06,0,,,,,,chat,,https://openai.com/index/introducing-structured-outputs-in-the-api/
+openai/gpt-4o-2024-11-20,OpenAI,2024-11-20,0,,,,,,chat,,https://openai.com/index/introducing-structured-outputs-in-the-api/
+openai/gpt-4o-audio-preview-2024-10-01,OpenAI,2024-10-01,0,,,,,,chat,,https://platform.openai.com/docs/guides/audio
+openai/gpt-4o-audio-preview-2024-12-17,OpenAI,2024-12-17,0,,,,,,chat,,https://platform.openai.com/docs/guides/audio
+openai/gpt-4o-mini-2024-07-18,OpenAI,2024-07-18,0,,,,,,chat,,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+openai/gpt-4o-mini-audio-preview-2024-12-17,OpenAI,2024-12-17,0,,,,,,chat,,https://platform.openai.com/docs/guides/audio
+openai/gpt-4o-mini-transcribe_gpt-4o-2024-11-20,OpenAI,2025-03-20,0,,,,,,,,
+openai/gpt-4o-transcribe_gpt-4o-2024-11-20,OpenAI,2025-03-20,0,,,,,,,,
+openai/gpt-5-2025-08-07,OpenAI,2025-08-07,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-for-developers/
+openai/gpt-5-mini-2025-08-07,OpenAI,2025-08-07,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-for-developers/
+openai/gpt-5-nano-2025-08-07,OpenAI,2025-08-07,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-for-developers/
+openai/gpt-5.1-2025-11-13,OpenAI,2025-11-13,0,,,,,,chat,,https://openai.com/index/gpt-5-1-for-developers/
+openai/gpt-5.4-2026-03-05,OpenAI,2026-03-05,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-4/
+openai/gpt-5.4-mini-2026-03-17,OpenAI,2026-03-17,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+openai/gpt-5.4-nano-2026-03-17,OpenAI,2026-03-17,0,,,,,,chat,,https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+openai/gpt-oss-120b,OpenAI,2025-08-05,1,,,,,,chat,,https://openai.com/index/introducing-gpt-oss/
+openai/gpt-oss-20b,OpenAI,2025-08-05,1,,,,,,chat,,https://openai.com/index/introducing-gpt-oss/
+openai/gpt2,OpenAI,2019-02-14,1,1.5,,,,,,,https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+openai/o1-2024-12-17,OpenAI,2024-12-17,0,,,,,,chat,,https://openai.com/index/openai-o1-system-card/
+openai/o1-mini-2024-09-12,OpenAI,2024-09-12,0,,,,,,chat,,https://openai.com/index/openai-o1-system-card/
+openai/o3-2025-04-16,OpenAI,2025-04-16,0,,,,,,chat,,https://openai.com/index/introducing-o3-and-o4-mini/
+openai/o3-2025-04-16-high-reasoning-effort,OpenAI,2025-04-16,0,,,,,,chat,,https://openai.com/index/introducing-o3-and-o4-mini/
+openai/o3-mini-2025-01-31,OpenAI,2025-01-31,0,,,,,,chat,,https://openai.com/index/openai-o3-mini/
+openai/o4-mini-2025-04-16,OpenAI,2025-04-16,0,,,,,,chat,,https://openai.com/index/introducing-o3-and-o4-mini/
+openai/o4-mini-2025-04-16-high-reasoning-effort,OpenAI,2025-04-16,0,,,,,,chat,,https://openai.com/index/introducing-o3-and-o4-mini/
+openai/text-ada-001,OpenAI,2022-01-27,0,0.35,,,,,,,https://beta.openai.com/docs/model-index-for-researchers
+openai/text-babbage-001,OpenAI,2022-01-27,0,1.3,,,,,,,https://beta.openai.com/docs/model-index-for-researchers
+openai/text-curie-001,OpenAI,2022-01-27,0,6.7,,,,,,,https://beta.openai.com/docs/model-index-for-researchers
+openai/text-davinci-002,OpenAI,2022-01-27,0,175,,,,,,,https://beta.openai.com/docs/model-index-for-researchers
+openai/text-davinci-003,OpenAI,2022-11-28,0,175,,,,,chat,,https://beta.openai.com/docs/model-index-for-researchers
+openai/whisper-1_gpt-4o-2024-11-20,OpenAI,2024-11-20,0,,,,,,,,
+openthaigpt/openthaigpt-1.0.0-13b-chat,OpenThaiGPT,2024-04-08,1,13,,,,,chat,,https://openthaigpt.aieat.or.th/openthaigpt-1.0.0-less-than-8-apr-2024-greater-than
+openthaigpt/openthaigpt-1.0.0-7b-chat,OpenThaiGPT,2024-04-08,1,7,,,,,chat,,https://openthaigpt.aieat.or.th/openthaigpt-1.0.0-less-than-8-apr-2024-greater-than
+qwen/openr1-distill-7b-math,teetone,2025-01-01,1,,,,,,,,https://huggingface.co/teetone/OpenR1-Distill-7B-Math
+qwen/openr1-distill-qwen3-1.7b-math,teetone,2025-01-01,1,,,,,,,,https://huggingface.co/teetone/OpenR1-Distill-Qwen3-1.7B-Math
+qwen/qwen-vl-chat,Alibaba Cloud,2023-08-24,1,,,,,,,,https://arxiv.org/abs/2308.12966
+qwen/qwen1.5-110b-chat,Qwen,2024-04-25,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen1.5-110b/
+qwen/qwen1.5-14b,Qwen,2024-02-05,1,,,,,,,,https://qwenlm.github.io/blog/qwen1.5/
+qwen/qwen1.5-32b,Qwen,2024-04-02,1,,,,,,,,https://qwenlm.github.io/blog/qwen1.5-32b/
+qwen/qwen1.5-72b,Qwen,2024-02-05,1,,,,,,,,https://qwenlm.github.io/blog/qwen1.5/
+qwen/qwen1.5-72b-chat,Qwen,2024-02-05,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen1.5/
+qwen/qwen1.5-7b,Qwen,2024-02-05,1,,,,,,,,https://qwenlm.github.io/blog/qwen1.5/
+qwen/qwen1.5-7b-chat,Qwen,2024-02-05,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen1.5/
+qwen/qwen2-72b-instruct,Qwen,2024-06-07,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen2/
+qwen/qwen2-audio-7b-instruct,Alibaba Cloud,2024-07-15,1,,,,,,,,https://arxiv.org/abs/2407.10759
+qwen/qwen2-vl-72b-instruct,Alibaba Group,2024-08-29,1,,,,,,,,https://arxiv.org/abs/2409.12191
+qwen/qwen2-vl-7b-instruct,Alibaba Group,2024-08-29,1,,,,,,,,https://arxiv.org/abs/2409.12191
+qwen/qwen2.5-72b-instruct-turbo,Qwen,2024-09-19,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen2.5/
+qwen/qwen2.5-7b-instruct-turbo,Qwen,2024-09-19,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen2.5/
+qwen/qwen2.5-omni-7b,Alibaba Cloud,2025-03-27,1,,,,,,,,https://arxiv.org/abs/2503.20215
+qwen/qwen2.5-vl-32b-instruct,Alibaba Group,2025-01-26,1,,,,,,,,https://qwenlm.github.io/blog/qwen2.5-vl/
+qwen/qwen2.5-vl-3b-instruct,Alibaba Group,2025-01-26,1,,,,,,,,https://qwenlm.github.io/blog/qwen2.5-vl/
+qwen/qwen2.5-vl-72b-instruct,Alibaba Group,2025-01-26,1,,,,,,,,https://qwenlm.github.io/blog/qwen2.5-vl/
+qwen/qwen2.5-vl-7b-instruct,Alibaba Group,2025-01-26,1,,,,,,,,https://qwenlm.github.io/blog/qwen2.5-vl/
+qwen/qwen3-0.6b,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-0.6B
+qwen/qwen3-0.6b-base,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-0.6B-Base
+qwen/qwen3-1.7b,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-1.7B
+qwen/qwen3-1.7b-base,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-1.7B-Base
+qwen/qwen3-235b-a22b-fp8-tput,Qwen,2025-04-29,1,,,,,,chat,,https://qwenlm.github.io/blog/qwen3/
+qwen/qwen3-235b-a22b-instruct-2507-fp8,Qwen,2025-07-21,1,235,,,,,chat,,
+qwen/qwen3-4b,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-4B
+qwen/qwen3-4b-base,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-4B-Base
+qwen/qwen3-8b,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-8B
+qwen/qwen3-8b-base,Qwen,2025-07-21,1,,,,,,,,https://huggingface.co/Qwen/Qwen3-8B-Base
+qwen/qwen3-next-80b-a3b-instruct,Qwen,2025-09-10,1,81,,,,,chat,,https://qwen.ai/blog?id=4074cca80393150c248e508aa62983f9cb7d27cd&from=research.latest-advancements-list
+qwen/qwen3-next-80b-a3b-thinking,Qwen,2025-07-21,1,81,,,,,chat,,https://qwen.ai/blog?id=4074cca80393150c248e508aa62983f9cb7d27cd&from=research.latest-advancements-list
+qwen/qwen3.5-397b-a17b-thinking-disabled,Qwen,2026-02-15,1,403,,,,,chat,,https://qwen.ai/blog?id=qwen3.5
+qwen/qwen3.5-9b-thinking-disabled,Qwen,2026-03-02,1,10,,,,,chat,,https://qwen.ai/blog?id=qwen3.5
+sail/sailor-14b-chat,SAIL,2024-04-04,1,14,,,,,chat,,https://arxiv.org/abs/2404.03608
+sail/sailor-7b-chat,SAIL,2024-04-04,1,7,,,,,chat,,https://arxiv.org/abs/2404.03608
+sambanova/sambalingo-thai-chat,SambaLingo,2024-04-08,1,7,,,,,chat,,https://arxiv.org/abs/2404.05829
+sambanova/sambalingo-thai-chat-70b,SambaLingo,2024-04-08,1,70,,,,,chat,,https://arxiv.org/abs/2404.05829
+scb10x/llama-3-typhoon-v1.5x-70b-instruct,SCB10X,2024-05-29,1,70,,,,,chat,,https://blog.opentyphoon.ai/typhoon-1-5x-our-experiment-designed-for-application-use-cases-7b85d9e9845c
+scb10x/llama-3-typhoon-v1.5x-8b-instruct,SCB10X,2024-05-29,1,8,,,,,chat,,https://blog.opentyphoon.ai/typhoon-1-5x-our-experiment-designed-for-application-use-cases-7b85d9e9845c
+scb10x/typhoon-7b,SCB10X,2023-12-21,1,7,,,,,,,https://arxiv.org/abs/2312.13951
+scb10x/typhoon-v1.5-72b-instruct,SCB10X,2024-05-08,1,72,,,,,chat,,https://blog.opentyphoon.ai/typhoon-1-5-release-a9364cb8e8d7
+scb10x/typhoon-v1.5-8b-instruct,SCB10X,2024-05-08,1,8,,,,,chat,,https://blog.opentyphoon.ai/typhoon-1-5-release-a9364cb8e8d7
+silma-ai/silma-9b-instruct-v1.0,SILMA AI,2024-08-17,1,9.24,,,,,chat,,https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0
+snowflake/snowflake-arctic-instruct,Snowflake,2024-04-24,1,482,,,,,chat,,
+stanford/alpaca-7b,Stanford,2023-03-13,1,7,,,,,chat,,
+tiiuae/falcon-40b,TII UAE,2023-05-25,1,40,,,,,,,
+tiiuae/falcon-40b-instruct,TII UAE,2023-05-25,1,40,,,,,,,
+tiiuae/falcon-7b,TII UAE,2023-03-15,1,7,,,,,,,
+tiiuae/falcon-7b-instruct,TII UAE,2023-03-15,1,7,,,,,,,
+tiiuae/falcon3-10b-instruct,TII UAE,2024-12-17,1,10.3,,,,,chat,,https://falconllm.tii.ae/falcon3/index.html
+tiiuae/falcon3-7b-instruct,TII UAE,2024-12-17,1,7.46,,,,,chat,,https://falconllm.tii.ae/falcon3/index.html
+together/bloom,BigScience,2022-06-28,1,176,,,,,,,https://arxiv.org/pdf/2211.05100.pdf
+together/glm,Tsinghua,2022-08-04,1,130,,,,,,,https://arxiv.org/pdf/2210.02414.pdf
+together/gpt-j-6b,EleutherAI,2021-06-04,1,6,,,,,,,https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/
+together/gpt-neox-20b,EleutherAI,2022-02-02,1,20,,,,,,,https://arxiv.org/pdf/2204.06745.pdf
+together/opt-175b,Meta,2022-05-02,1,175,,,,,,,https://arxiv.org/pdf/2205.01068.pdf
+together/opt-66b,Meta,2022-05-02,1,66,,,,,,,https://arxiv.org/pdf/2205.01068.pdf
+together/redpajama-incite-base-3b-v1,Together,2023-05-05,1,3,,,,,,,
+together/redpajama-incite-base-7b,Together,2023-05-05,1,7,,,,,,,
+together/redpajama-incite-instruct-3b-v1,Together,2023-05-05,1,3,,,,,,,
+together/redpajama-incite-instruct-7b,Together,2023-05-05,1,7,,,,,,,
+together/t0pp,BigScience,2021-10-15,1,11,,,,,,,https://arxiv.org/pdf/2110.08207.pdf
+together/t5-11b,Google,2019-10-23,1,11,,,,,,,https://arxiv.org/pdf/1910.10683.pdf
+together/ul2,Google,2022-05-10,1,20,,,,,,,https://arxiv.org/pdf/2205.05131.pdf
+together/yalm,Yandex,2022-06-23,1,100,,,,,,,https://github.com/yandex/YaLM-100B
+upstage/solar-pro-241126,Upstage,2024-11-26,0,22,,,,,,,https://www.upstage.ai/blog/press/solar-pro-aws
+writer/palmyra-fin,Writer,2024-07-31,0,,,,,,chat,,https://writer.com/blog/palmyra-med-fin-models/
+writer/palmyra-instruct-30,Writer,2023-02-16,0,30,,,,,,,
+writer/palmyra-med,Writer,2024-07-31,1,,,,,,chat,,
+writer/palmyra-vision-003,Writer,2024-05-24,0,5,,,,,,,
+writer/palmyra-x,Writer,2023-06-11,0,43,,,,,,,https://dev.writer.com/docs/becoming-self-instruct-introducing-early-stopping-criteria-for-minimal-instruct-tuning
+writer/palmyra-x-004,Writer,2024-09-12,0,,,,,,chat,,
+writer/palmyra-x-v2,Writer,2023-12-01,0,33,,,,,,,
+writer/palmyra-x-v3,Writer,2023-12-01,0,72,,,,,,,
+writer/palmyra-x5,Writer,2025-04-28,0,,,,,,chat,,https://writer.com/engineering/long-context-palmyra-x5/
+xai/grok-3-beta,xAI,2025-04-03,0,,,,,,chat,,https://x.ai/news/grok-3
+xai/grok-3-mini-beta,xAI,2025-04-03,0,,,,,,chat,,https://x.ai/news/grok-3
+xai/grok-4-0709,xAI,2025-07-09,0,,,,,,chat,,https://x.ai/news/grok-4
+zai-org/glm-4.5-air-fp8,Z.ai,2025-07-28,1,110,,,,,chat,,https://z.ai/blog/glm-4.5

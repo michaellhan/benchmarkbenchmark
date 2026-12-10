@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Which AI benchmarks are worth trusting?</h1>
+<p class="lede">BenchmarkBenchmark scores the benchmarks, not the models. Each one is measured on whether it predicts results on benchmarks released after it, whether it can still separate today's best models, how much headroom it has left, how reliable and how redundant it is, and how exposed it is to contamination. Every number comes with its uncertainty and its sources.</p>
+<div class="stats" id="stats"></div>
+<div class="cards" id="findings"></div>
+<h2 style="margin-top:8px">Rankings</h2>
+<div class="controls">
+  <div id="pop"></div>
+  <span class="ctl-label">As of</span><select id="asof" aria-label="As-of date"></select>
+  <select id="cat" aria-label="Category"></select>
+  <input type="search" id="q" placeholder="Search benchmarks" aria-label="Search benchmarks">
+  <button class="btn" id="wbtn">Weights</button>
+  <label class="muted" style="font-size:13px"><input type="checkbox" id="showall"> Unscored (<span id="showall-n">0</span>)</label>
+</div>
+<div class="drawer" id="weights"></div>
+<p class="muted" id="popnote" style="font-size:13px;margin:0 0 8px"></p>
+<div class="tablewrap"><table class="rank" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p class="caption">BB score: a weighted average of the six properties on fixed 0–100 scales (default weights in the column order: 25/20/15/15/10/15). Use the weights to see how much the ranking depends on them. The grey numbers next to a score are the 90% range of its rank when the weights and the measurements are perturbed. Definitions are in the <a href="methodology/">methodology</a>.</p>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}assets/rank.js?v={{ ver }}"></script>{% endblock %}

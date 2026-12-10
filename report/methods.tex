@@ -1,0 +1,113 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Sources.} Scores come from independent evaluators: the Epoch AI Benchmarking Hub, the Hugging Face
+Open LLM Leaderboard (v1 and v2), Stanford HELM, LMArena, LiveBench, SWE-bench, LiveCodeBench, Aider,
+BigCodeBench, EvalPlus, MathArena, ARC Prize, Scale SEAL, BFCL, AlpacaEval, Arena-Hard, OSWorld,
+$\tau^2$-bench, Terminal-Bench and others (Table~\ref{tab:sources}). A separate, flagged layer of
+developer-reported numbers is transcribed from technical reports and model cards, each with its source URL.
+Developer numbers enter the primary matrix only for (model, benchmark) pairs that no independent evaluator
+covers.
+
+\paragraph{Entity resolution.} Model and benchmark names are matched to canonical identifiers through alias
+tables, then normalisation rules (case, punctuation, date-stamped API snapshots, \texttt{-instruct} and
+\texttt{-chat} suffixes), then a reviewed manual map. Names that cannot be matched with confidence are dropped.
+Community fine-tunes and merges on the Open LLM Leaderboard are excluded from every population: many were
+optimised against that leaderboard, and thousands of near-duplicates would dominate every correlation.
+
+\paragraph{One primary score per cell.} When several sources report the same (model, benchmark) pair, the
+primary score is taken from an independent evaluator over the developer, from the canonical setting over a
+non-standard one, and from the latest evaluation of that setting. All alternatives are kept for the
+cross-source analyses.
+
+\paragraph{Dates.} A model's release date is its first public availability; a benchmark's is its first
+preprint or public release. A score is \emph{visible} from its evaluation date when the source gives one, and
+otherwise from the later of the model's and the benchmark's release dates. Every as-of computation hides all
+scores, models and benchmarks not visible at the as-of date, which prevents the leakage of future information
+into past estimates that Kapoor and Narayanan~\cite{kapoor2022leakage} document across ML-based science.
+
+\paragraph{Populations.} All statistics are computed for three populations: \emph{frontier} models (flagged
+top-tier at release by a model registry, or in the top 15\% of general ability among models released in the
+preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
+models. Correlations between benchmarks depend strongly on the population~\cite{perlitz2024benchbench}; we
+treat the frontier as the default because it is where benchmark choices are made.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{A common scale}
+Proportions $v$ with chance level $c$ are mapped to $y=\operatorname{logit}\big((v-c)/(1-c)\big)$, clipped
+at $\epsilon=0.005$; Elo ratings to $y=v\ln 10/400$; other scales are standardised. The logit undoes the
+compression of proportions near 0 and 1, as in item response theory and observational scaling
+laws~\cite{ruan2024observational,ho2025rosetta}. Sampling error for a proportion on $n$ items is the
+Agresti--Coull standard error unless the source reports its own, inflated by the run-to-run factor we measure
+in Section~\ref{sec:noise}.
+
+\subsection{Low-rank ability model}
+Let $Z$ be the models $\times$ benchmarks matrix of column-standardised latent scores, mostly missing. We fit
+$Z_{mb}\approx \mathbf u_m^\top\mathbf v_b$ by alternating ridge least squares,
+\begin{equation}
+\min_{U,V}\sum_{(m,b)\in\Omega}\big(Z_{mb}-\mathbf u_m^\top\mathbf v_b\big)^2+\lambda\big(\lVert U\rVert_F^2+\lVert V\rVert_F^2\big),
+\end{equation}
+choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries, and
+rotate the factors to principal axes. The first axis is the general factor $g$.
+
+\subsection{Forward validity}
+For predictor $B$ and each target $T$ released at least 90 days after $B$, let $\rho_{BT}$ be Spearman's
+correlation over the $n_{BT}\ge 8$ models scored on both. Correlations are pooled across targets with a
+DerSimonian--Laird random-effects model on Fisher's $z$,
+\begin{equation}
+\hat\rho_B=\tanh\!\Big(\frac{\sum_T w_T z_T}{\sum_T w_T}\Big),\qquad w_T=\frac{1}{1/(n_{BT}-3)+\hat\tau^2}.
+\end{equation}
+Because newer models are better at almost everything, any two benchmarks correlate partly through model
+release date alone~\cite{krakauer2026g}. The headline estimate is therefore a partial Spearman correlation,
+with the ranks of $B$ and $T$ each residualised on the rank of model release date. We report two sensitivity
+analyses that do not enter the score: \emph{pre-exposure}, restricted to models released before $T$ existed,
+which removes any effect of training on $T$ or on its task~\cite{dominguezolmedo2025testtask}; and
+\emph{reasoning era}, restricted to models released on or after 12 September 2024, which tests for a
+structural break in the correlation structure.
+
+\subsection{Origin-at-release forecasting}
+For each target $T$ we freeze time at its release date $t_T$, take as predictors every benchmark released at
+least 90 days earlier, and fit the low-rank model on predictor scores visible before $t_T$. Each model scored
+on $T$ gets an ability vector by ridge projection onto the frozen loadings. \emph{Zero-shot} forecasts rank
+models by $g$. \emph{Few-shot} forecasts reveal $K\in\{5,10\}$ random models' scores on $T$, fit $T$'s loadings
+by ridge regression, and predict the rest; accuracy is Spearman's $\rho$ on held-out models, averaged over 30
+draws. Baselines rank models by release date and by log training compute. A predictor's \emph{incremental
+forward value} is the drop in few-shot $\rho$ when it is removed, averaged over later targets with a bootstrap
+over targets. A target's \emph{novelty at release} is $1-\rho_{\text{few-shot}}$.
+
+\subsection{Frontier resolution}
+Among the 10 best-scoring models released in the 18 months before the as-of date, a pair is separated when
+$|p_i-p_j|>1.96\sqrt{\mathrm{SE}_i^2+\mathrm{SE}_j^2}$. Resolution is the share of the 45 pairs separated. We also
+count statistically distinct tiers greedily from the top.
+
+\subsection{Headroom and saturation}
+We fit $\operatorname{logit}(s(t)/L)=r(t-t_0)$ to record-setting chance-corrected scores, with ceiling
+$L=1-\hat e$ for literature label-error rate $\hat e$ (e.g.\ 6.5\% for MMLU~\cite{gema2024mmlu}). The saturation
+date is when the fit reaches $0.95L$, with a bootstrap interval over record points; headroom is years to
+saturation capped at five, divided by five.
+
+\subsection{Reliability}
+With per-item results we report split-half reliability over 100 random splits with the Spearman--Brown
+correction, KR-20, and item health (shares of items solved by all models, by none, and with point-biserial
+below 0.1). Otherwise, sampling reliability is $1-\overline{\mathrm{SE}^2}/\operatorname{Var}(p)$, the share of
+between-model variance that is not sampling noise~\cite{heineman2025signal,miller2024errorbars}.
+
+\subsection{Unique signal}
+For benchmark $b$, five-fold cross-validation over its models gives the out-of-sample $R^2_b$ of predicting $b$
+from all other benchmarks via the low-rank model. With noise ceiling $\rho_b$, the unique share of reliable
+variance is $U_b=\max(\rho_b-R^2_b,0)/\rho_b$, left blank when $\rho_b<0.5$.
+
+\subsection{Contamination resistance}
+Three strands are reported separately: a design rubric (private test set 0.4, regular refresh 0.4, canary
+string 0.1, reported contamination analysis 0.1), measured gaps from the literature (original minus clean or
+post-cutoff items~\cite{zhang2024gsm1k,jain2024livecodebench}), and our own post-release overperformance test,
+which compares cross-validated residuals of models trained after $b$'s release with those trained before it,
+in the spirit of ConStat~\cite{dekoninck2024constat}. A positive difference means exposed models beat their
+general ability on $b$; the test cannot separate leakage from targeted optimisation.
+
+\subsection{Composite}
+The BB score is a weighted mean of absolute 0--1 anchors: forward validity 0.25, resolution 0.20, headroom 0.15,
+reliability 0.15, unique signal 0.10, contamination resistance 0.15, renormalised over available components
+(at least four, including forward validity or resolution). Composite rankings are unstable to weighting
+choices~\cite{zhang2024tradeoffs}, so each rank carries a 90\% interval over 2{,}000 draws of Dirichlet($20w$)
+weights and component jitter, and the site lets readers set their own weights.

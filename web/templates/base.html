@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b64be'/%3E%3Cpath d='M8 23V9h6a4 4 0 0 1 0 7h-6m6 0h1a4 4 0 0 1 0 7H8' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ base }}assets/bb.css?v={{ ver }}">
+{% if katex %}<link rel="stylesheet" href="{{ base }}assets/vendor/katex.min.css">{% endif %}
+<script>try{var t=localStorage.getItem("bb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/ph.js?v=20261113-visible" async></script>
+</head>
+<body data-base="{{ base }}" data-ver="{{ ver }}"{% if bench %} data-bench="{{ bench }}"{% endif %}>
+<header class="top"><div class="in">
+  <a class="brand" href="{{ base }}">Benchmark<b>Benchmark</b></a>
+  <nav class="nav">
+    <a href="{{ base }}" class="{{ 'on' if page == 'rank' }}">Rankings</a>
+    <a href="{{ base }}forecast/" class="{{ 'on' if page == 'forecast' }}">Forecasting</a>
+    <a href="{{ base }}map/" class="{{ 'on' if page == 'map' }}">Map</a>
+    <a href="{{ base }}methodology/" class="{{ 'on' if page == 'method' }}">Methodology</a>
+    <a href="{{ base }}downloads/" class="{{ 'on' if page == 'downloads' }}">Data</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="iconbtn" id="theme" title="Light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div></header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer><div class="in">
+  <span>BenchmarkBenchmark · data through {{ data_through }}</span>
+  <a href="{{ base }}report.pdf">Technical report (PDF)</a>
+  <a href="https://github.com/michaellhan/benchmarkbenchmark">Code &amp; data</a>
+  <a href="{{ base }}methodology/#limitations">Limitations</a>
+</div></footer>
+<script src="{{ base }}assets/vendor/d3.min.js"></script>
+<script src="{{ base }}assets/bb.js?v={{ ver }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

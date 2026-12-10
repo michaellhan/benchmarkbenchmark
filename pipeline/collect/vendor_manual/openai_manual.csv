@@ -1,0 +1,411 @@
+source,model_raw,model_org,benchmark_raw,subset,metric,value,scale,stderr,n_items,setting,eval_date,vendor_reported,source_url,notes
+vendor_openai,GPT-4,OpenAI,MMLU,,accuracy,0.864,fraction,,,5-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model
+vendor_openai,GPT-3.5,OpenAI,MMLU,,accuracy,0.7,fraction,,,5-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,GPT-4,OpenAI,HellaSwag,,accuracy,0.953,fraction,,,10-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model
+vendor_openai,GPT-3.5,OpenAI,HellaSwag,,accuracy,0.855,fraction,,,10-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,GPT-4,OpenAI,AI2 Reasoning Challenge (ARC),,accuracy,0.963,fraction,,,25-shot; Challenge set,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model
+vendor_openai,GPT-3.5,OpenAI,AI2 Reasoning Challenge (ARC),,accuracy,0.852,fraction,,,25-shot; Challenge set,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,GPT-4,OpenAI,WinoGrande,,accuracy,0.875,fraction,,,5-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model
+vendor_openai,GPT-3.5,OpenAI,WinoGrande,,accuracy,0.816,fraction,,,5-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,GPT-4,OpenAI,HumanEval,,accuracy,0.67,fraction,,,0-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model
+vendor_openai,GPT-3.5,OpenAI,HumanEval,,accuracy,0.481,fraction,,,0-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,GPT-4,OpenAI,DROP,,f1,0.809,fraction,,,3-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model; F1 score (0-100 in source)
+vendor_openai,GPT-3.5,OpenAI,DROP,,f1,0.641,fraction,,,3-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; F1 score
+vendor_openai,GPT-4,OpenAI,GSM-8K,,accuracy,0.92,fraction,,,5-shot chain-of-thought,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7; text before table says traditional benchmarks were run on the pre-trained base GPT-4 model; part of GSM-8K train set was in GPT-4 pre-training mix (Appendix E)
+vendor_openai,GPT-3.5,OpenAI,GSM-8K,,accuracy,0.571,fraction,,,5-shot,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 2 p.7
+vendor_openai,U-PaLM,Google,MMLU,,accuracy,0.707,fraction,,,5-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA"" column; reported by OpenAI about competitor"
+vendor_openai,Flan-PaLM,Google,MMLU,,accuracy,0.752,fraction,,,5-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""SOTA"" column; reported by OpenAI about competitor"
+vendor_openai,LLaMA,Google,HellaSwag,,accuracy,0.842,fraction,,,few-shot (shots not stated),2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA""; LLaMA (validation set); reported by OpenAI about competitor"
+vendor_openai,PaLM,Google,AI2 Reasoning Challenge (ARC),,accuracy,0.852,fraction,,,8-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA""; reported by OpenAI about competitor"
+vendor_openai,PaLM,Google,WinoGrande,,accuracy,0.851,fraction,,,5-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA"" (also listed as SOTA); reported by OpenAI about competitor"
+vendor_openai,PaLM,Google,HumanEval,,accuracy,0.262,fraction,,,0-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA""; reported by OpenAI about competitor"
+vendor_openai,PaLM,Google,DROP,,f1,0.708,fraction,,,1-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA""; F1; reported by OpenAI about competitor"
+vendor_openai,Minerva,Google,GSM-8K,,accuracy,0.588,fraction,,,8-shot,2023-03-14,0,https://arxiv.org/pdf/2303.08774v6,"Table 2 ""LM SOTA""; reported by OpenAI about competitor"
+vendor_openai,GPT-4,OpenAI,Medical Knowledge Self-Assessment Program,,accuracy,0.75,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4 (no vision),OpenAI,Medical Knowledge Self-Assessment Program,,accuracy,0.75,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-3.5,OpenAI,Medical Knowledge Self-Assessment Program,,accuracy,0.53,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4,OpenAI,Introductory Sommelier (theory knowledge),,accuracy,0.92,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4 (no vision),OpenAI,Introductory Sommelier (theory knowledge),,accuracy,0.92,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-3.5,OpenAI,Introductory Sommelier (theory knowledge),,accuracy,0.8,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4,OpenAI,Certified Sommelier (theory knowledge),,accuracy,0.86,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4 (no vision),OpenAI,Certified Sommelier (theory knowledge),,accuracy,0.86,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-3.5,OpenAI,Certified Sommelier (theory knowledge),,accuracy,0.58,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4,OpenAI,Advanced Sommelier (theory knowledge),,accuracy,0.77,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4 (no vision),OpenAI,Advanced Sommelier (theory knowledge),,accuracy,0.77,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-3.5,OpenAI,Advanced Sommelier (theory knowledge),,accuracy,0.46,fraction,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5
+vendor_openai,GPT-4,OpenAI,Uniform Bar Exam (MBE+MEE+MPT),,exam_score,298,other,,400,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 400
+vendor_openai,GPT-4 (no vision),OpenAI,Uniform Bar Exam (MBE+MEE+MPT),,exam_score,298,other,,400,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 400
+vendor_openai,GPT-3.5,OpenAI,Uniform Bar Exam (MBE+MEE+MPT),,exam_score,213,other,,400,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 400
+vendor_openai,GPT-4,OpenAI,LSAT,,exam_score,163,other,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; scaled score
+vendor_openai,GPT-4 (no vision),OpenAI,LSAT,,exam_score,161,other,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; scaled score
+vendor_openai,GPT-3.5,OpenAI,LSAT,,exam_score,149,other,,,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; scaled score
+vendor_openai,GPT-4,OpenAI,SAT Evidence-Based Reading & Writing,,exam_score,710,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-4 (no vision),OpenAI,SAT Evidence-Based Reading & Writing,,exam_score,710,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-3.5,OpenAI,SAT Evidence-Based Reading & Writing,,exam_score,670,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-4,OpenAI,SAT Math,,exam_score,700,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-4 (no vision),OpenAI,SAT Math,,exam_score,690,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-3.5,OpenAI,SAT Math,,exam_score,590,other,,800,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 800
+vendor_openai,GPT-4,OpenAI,GRE Quantitative,,exam_score,163,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-4 (no vision),OpenAI,GRE Quantitative,,exam_score,157,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-3.5,OpenAI,GRE Quantitative,,exam_score,147,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-4,OpenAI,GRE Verbal,,exam_score,169,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-4 (no vision),OpenAI,GRE Verbal,,exam_score,165,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-3.5,OpenAI,GRE Verbal,,exam_score,154,other,,170,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 170
+vendor_openai,GPT-4,OpenAI,USABO Semifinal Exam 2020,,exam_score,87,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4 (no vision),OpenAI,USABO Semifinal Exam 2020,,exam_score,87,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-3.5,OpenAI,USABO Semifinal Exam 2020,,exam_score,43,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4,OpenAI,USNCO Local Section Exam 2022,,exam_score,36,other,,60,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 60
+vendor_openai,GPT-4 (no vision),OpenAI,USNCO Local Section Exam 2022,,exam_score,38,other,,60,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 60
+vendor_openai,GPT-3.5,OpenAI,USNCO Local Section Exam 2022,,exam_score,24,other,,60,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 60
+vendor_openai,GPT-4,OpenAI,AMC 10,,exam_score,30,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4 (no vision),OpenAI,AMC 10,,exam_score,36,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-3.5,OpenAI,AMC 10,,exam_score,36,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4,OpenAI,AMC 12,,exam_score,60,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4 (no vision),OpenAI,AMC 12,,exam_score,48,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-3.5,OpenAI,AMC 12,,exam_score,30,other,,150,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; points out of 150
+vendor_openai,GPT-4,OpenAI,Leetcode (easy),,exam_score,31,other,,41,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 41
+vendor_openai,GPT-4 (no vision),OpenAI,Leetcode (easy),,exam_score,31,other,,41,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 41
+vendor_openai,GPT-3.5,OpenAI,Leetcode (easy),,exam_score,12,other,,41,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 41
+vendor_openai,GPT-4,OpenAI,Leetcode (medium),,exam_score,21,other,,80,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 80
+vendor_openai,GPT-4 (no vision),OpenAI,Leetcode (medium),,exam_score,21,other,,80,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 80
+vendor_openai,GPT-3.5,OpenAI,Leetcode (medium),,exam_score,8,other,,80,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 80
+vendor_openai,GPT-4,OpenAI,Leetcode (hard),,exam_score,3,other,,45,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 45
+vendor_openai,GPT-4 (no vision),OpenAI,Leetcode (hard),,exam_score,3,other,,45,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 45
+vendor_openai,GPT-3.5,OpenAI,Leetcode (hard),,exam_score,0,other,,45,simulated exam conditions,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5; problems solved out of 45
+vendor_openai,GPT-4,OpenAI,Codeforces Rating,,elo,392,elo,,,simulated contests,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5 (below 5th percentile)
+vendor_openai,GPT-4 (no vision),OpenAI,Codeforces Rating,,elo,392,elo,,,simulated contests,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5 (below 5th percentile)
+vendor_openai,GPT-3.5,OpenAI,Codeforces Rating,,elo,260,elo,,,simulated contests,2023-03-14,1,https://arxiv.org/pdf/2303.08774v6,Table 1 p.5 (below 5th percentile)
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,accuracy,0.762,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,accuracy,0.725,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,accuracy,0.864,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,perplexity,3.0,other,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Zero-Shot""; lower is better"
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,perplexity,3.35,other,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 One-Shot""; lower is better"
+vendor_openai,GPT-3 175B,OpenAI,LAMBADA,,perplexity,1.92,other,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Few-Shot""; lower is better"
+vendor_openai,GPT-3 175B,OpenAI,StoryCloze,,accuracy,0.832,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,StoryCloze,,accuracy,0.847,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,StoryCloze,,accuracy,0.877,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,HellaSwag,,accuracy,0.789,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,HellaSwag,,accuracy,0.781,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,HellaSwag,,accuracy,0.793,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.2 p.12; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,NaturalQS,,accuracy,0.146,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Zero-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,NaturalQS,,accuracy,0.23,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 One-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,NaturalQS,,accuracy,0.299,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Few-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,WebQS,,accuracy,0.144,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Zero-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,WebQS,,accuracy,0.253,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 One-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,WebQS,,accuracy,0.415,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Few-Shot""; closed-book"
+vendor_openai,GPT-3 175B,OpenAI,TriviaQA,,accuracy,0.643,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Zero-Shot""; closed-book; few-shot on wiki split test server"
+vendor_openai,GPT-3 175B,OpenAI,TriviaQA,,accuracy,0.68,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 One-Shot""; closed-book; few-shot on wiki split test server"
+vendor_openai,GPT-3 175B,OpenAI,TriviaQA,,accuracy,0.712,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.3 p.13; source row ""GPT-3 Few-Shot""; closed-book; few-shot on wiki split test server"
+vendor_openai,GPT-3 175B,OpenAI,Winograd (WSC273),,accuracy,0.883,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 Zero-Shot""; asterisk: potential contamination"
+vendor_openai,GPT-3 175B,OpenAI,Winograd (WSC273),,accuracy,0.897,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 One-Shot""; asterisk: potential contamination"
+vendor_openai,GPT-3 175B,OpenAI,Winograd (WSC273),,accuracy,0.886,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 Few-Shot""; asterisk: potential contamination"
+vendor_openai,GPT-3 175B,OpenAI,Winogrande (XL),,accuracy,0.702,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,Winogrande (XL),,accuracy,0.732,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,Winogrande (XL),,accuracy,0.777,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.5 p.16; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,PIQA,,accuracy,0.805,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Zero-Shot""; asterisk: potential contamination; body text states 81.0% zero-shot but table shows 80.5"
+vendor_openai,GPT-3 175B,OpenAI,PIQA,,accuracy,0.805,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 One-Shot""; asterisk: potential contamination; body text states 81.0% zero-shot but table shows 80.5"
+vendor_openai,GPT-3 175B,OpenAI,PIQA,,accuracy,0.828,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Few-Shot""; asterisk: potential contamination; body text states 81.0% zero-shot but table shows 80.5"
+vendor_openai,GPT-3 175B,OpenAI,ARC (Easy),,accuracy,0.688,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,ARC (Easy),,accuracy,0.712,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,ARC (Easy),,accuracy,0.701,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,ARC (Challenge),,accuracy,0.514,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,ARC (Challenge),,accuracy,0.532,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,ARC (Challenge),,accuracy,0.515,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,OpenBookQA,,accuracy,0.576,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,OpenBookQA,,accuracy,0.588,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,OpenBookQA,,accuracy,0.654,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.6 p.17; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,CoQA,,f1,0.815,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,CoQA,,f1,0.84,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,CoQA,,f1,0.85,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,DROP,,f1,0.236,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,DROP,,f1,0.343,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,DROP,,f1,0.365,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,QuAC,,f1,0.415,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,QuAC,,f1,0.433,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,QuAC,,f1,0.443,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,SQuADv2,,f1,0.595,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,SQuADv2,,f1,0.654,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,SQuADv2,,f1,0.698,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot""; F1"
+vendor_openai,GPT-3 175B,OpenAI,RACE-h,,accuracy,0.455,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,RACE-h,,accuracy,0.459,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,RACE-h,,accuracy,0.468,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,RACE-m,,accuracy,0.584,fraction,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Zero-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,RACE-m,,accuracy,0.574,fraction,,,one-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 One-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,RACE-m,,accuracy,0.581,fraction,,,few-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.7 p.18; source row ""GPT-3 Few-Shot"""
+vendor_openai,GPT-3 175B,OpenAI,Penn Treebank (PTB),,perplexity,20.5,other,,,zero-shot,2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,"Table 3.1 p.11; perplexity, lower is better"
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,Average,score,0.718,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,BoolQ,accuracy,0.764,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,CB,accuracy,0.756,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,CB (F1),f1,0.52,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,COPA,accuracy,0.92,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,RTE,accuracy,0.69,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,WiC,accuracy,0.494,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,WSC,accuracy,0.801,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,MultiRC,accuracy,0.305,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,MultiRC (F1a),f1a,0.754,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,ReCoRD,accuracy,0.902,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,GPT-3 175B,OpenAI,SuperGLUE,ReCoRD (F1),f1,0.911,fraction,,,few-shot (32 examples per task),2020-05-28,1,https://arxiv.org/pdf/2005.14165v4,Table 3.8 p.19; test set
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.563,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.804,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.958,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.421,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.8,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.921,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.754,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.879,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2024,,accuracy,0.966,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.612,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.86,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2024,,accuracy,0.96,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.504,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.8,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.925,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.371,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.721,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.917,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.729,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.916,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,AIME 2025,,accuracy,0.979,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.575,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.904,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,AIME 2025,,accuracy,0.987,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.671,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.731,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.801,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.568,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.66,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.715,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.681,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.735,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,GPQA Diamond,,accuracy,0.809,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.58,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.671,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,GPQA Diamond,,accuracy,0.742,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.052,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.086,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.149,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.042,fraction,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.07,fraction,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.109,fraction,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.091,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.113,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HLE,,accuracy,0.19,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.063,fraction,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.088,fraction,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HLE,,accuracy,0.173,fraction,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,MMLU,,accuracy,0.859,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,MMLU,,accuracy,0.88,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,MMLU,,accuracy,0.9,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,MMLU,,accuracy,0.804,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,MMLU,,accuracy,0.84,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,MMLU,,accuracy,0.853,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,SWE-Bench Verified,,accuracy,0.479,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,SWE-Bench Verified,,accuracy,0.526,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,SWE-Bench Verified,,accuracy,0.624,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,SWE-Bench Verified,,accuracy,0.374,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,SWE-Bench Verified,,accuracy,0.532,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,SWE-Bench Verified,,accuracy,0.607,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Retail,,accuracy,0.494,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Retail,,accuracy,0.62,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Retail,,accuracy,0.678,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Retail,,accuracy,0.35,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Retail,,accuracy,0.473,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Retail,,accuracy,0.548,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Airline,,accuracy,0.426,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Airline,,accuracy,0.486,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Tau-Bench Airline,,accuracy,0.492,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Airline,,accuracy,0.32,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Airline,,accuracy,0.426,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Tau-Bench Airline,,accuracy,0.38,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Aider Polyglot,,accuracy,0.24,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Aider Polyglot,,accuracy,0.342,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Aider Polyglot,,accuracy,0.444,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Aider Polyglot,,accuracy,0.166,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Aider Polyglot,,accuracy,0.266,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Aider Polyglot,,accuracy,0.342,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU (Average),,accuracy,0.741,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU (Average),,accuracy,0.793,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU (Average),,accuracy,0.813,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU (Average),,accuracy,0.67,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU (Average),,accuracy,0.735,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU (Average),,accuracy,0.757,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11; MMMLU average over 14 languages
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench,,score,0.53,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench,,score,0.559,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench,,score,0.576,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench,,score,0.404,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench,,score,0.418,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench,,score,0.425,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Hard,,score,0.228,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Hard,,score,0.269,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Hard,,score,0.3,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Hard,,score,0.09,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Hard,,score,0.129,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Hard,,score,0.108,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Consensus,,score,0.906,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Consensus,,score,0.908,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,HealthBench Consensus,,score,0.899,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Consensus,,score,0.849,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Consensus,,score,0.83,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,HealthBench Consensus,,score,0.826,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,1595.0,elo,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,2205.0,elo,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,2463.0,elo,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,1366.0,elo,,,reasoning effort low; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,1998.0,elo,,,reasoning effort medium; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,2230.0,elo,,,reasoning effort high; no tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,1653.0,elo,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,2365.0,elo,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,Codeforces,,elo,2622.0,elo,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,1251.0,elo,,,reasoning effort low; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,2064.0,elo,,,reasoning effort medium; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-20b,OpenAI,Codeforces,,elo,2516.0,elo,,,reasoning effort high; with tools,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 3 p.11
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Arabic,accuracy,0.75,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Arabic,accuracy,0.804,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Arabic,accuracy,0.827,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Arabic,accuracy,0.656,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Arabic,accuracy,0.734,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Arabic,accuracy,0.763,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Arabic,accuracy,0.819,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Arabic,accuracy,0.861,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Arabic,accuracy,0.904,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Bengali,accuracy,0.715,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Bengali,accuracy,0.783,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Bengali,accuracy,0.809,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Bengali,accuracy,0.683,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Bengali,accuracy,0.749,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Bengali,accuracy,0.771,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Bengali,accuracy,0.801,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Bengali,accuracy,0.84,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Bengali,accuracy,0.878,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Chinese,accuracy,0.779,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Chinese,accuracy,0.821,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Chinese,accuracy,0.836,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Chinese,accuracy,0.721,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Chinese,accuracy,0.78,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Chinese,accuracy,0.794,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Chinese,accuracy,0.836,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Chinese,accuracy,0.869,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Chinese,accuracy,0.893,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,French,accuracy,0.796,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,French,accuracy,0.833,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,French,accuracy,0.846,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,French,accuracy,0.732,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,French,accuracy,0.786,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,French,accuracy,0.802,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,French,accuracy,0.837,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,French,accuracy,0.874,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,French,accuracy,0.906,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,German,accuracy,0.786,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,German,accuracy,0.817,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,German,accuracy,0.83,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,German,accuracy,0.714,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,German,accuracy,0.772,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,German,accuracy,0.787,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,German,accuracy,0.808,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,German,accuracy,0.867,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,German,accuracy,0.905,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Hindi,accuracy,0.742,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Hindi,accuracy,0.8,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Hindi,accuracy,0.822,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Hindi,accuracy,0.702,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Hindi,accuracy,0.766,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Hindi,accuracy,0.788,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Hindi,accuracy,0.811,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Hindi,accuracy,0.859,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Hindi,accuracy,0.898,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Indonesian,accuracy,0.783,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Indonesian,accuracy,0.828,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Indonesian,accuracy,0.843,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Indonesian,accuracy,0.712,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Indonesian,accuracy,0.774,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Indonesian,accuracy,0.795,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Indonesian,accuracy,0.828,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Indonesian,accuracy,0.869,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Indonesian,accuracy,0.898,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Italian,accuracy,0.795,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Italian,accuracy,0.837,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Italian,accuracy,0.85,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Italian,accuracy,0.736,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Italian,accuracy,0.79,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Italian,accuracy,0.805,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Italian,accuracy,0.838,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Italian,accuracy,0.877,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Italian,accuracy,0.912,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Japanese,accuracy,0.77,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Japanese,accuracy,0.82,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Japanese,accuracy,0.835,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Japanese,accuracy,0.704,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Japanese,accuracy,0.769,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Japanese,accuracy,0.788,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Japanese,accuracy,0.831,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Japanese,accuracy,0.869,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Japanese,accuracy,0.89,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Korean,accuracy,0.752,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Korean,accuracy,0.809,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Korean,accuracy,0.829,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Korean,accuracy,0.698,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Korean,accuracy,0.757,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Korean,accuracy,0.776,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Korean,accuracy,0.826,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Korean,accuracy,0.867,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Korean,accuracy,0.893,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Portuguese,accuracy,0.8,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Portuguese,accuracy,0.833,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Portuguese,accuracy,0.853,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Portuguese,accuracy,0.733,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Portuguese,accuracy,0.792,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Portuguese,accuracy,0.805,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Portuguese,accuracy,0.841,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Portuguese,accuracy,0.878,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Portuguese,accuracy,0.91,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Spanish,accuracy,0.806,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Spanish,accuracy,0.846,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Spanish,accuracy,0.859,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Spanish,accuracy,0.75,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Spanish,accuracy,0.797,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Spanish,accuracy,0.812,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Spanish,accuracy,0.84,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Spanish,accuracy,0.88,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Spanish,accuracy,0.911,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Swahili,accuracy,0.599,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Swahili,accuracy,0.693,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Swahili,accuracy,0.723,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Swahili,accuracy,0.462,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Swahili,accuracy,0.566,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Swahili,accuracy,0.607,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Swahili,accuracy,0.738,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Swahili,accuracy,0.813,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Swahili,accuracy,0.86,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Yoruba,accuracy,0.497,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Yoruba,accuracy,0.581,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,MMMLU,Yoruba,accuracy,0.624,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Yoruba,accuracy,0.384,fraction,,,reasoning effort low,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Yoruba,accuracy,0.458,fraction,,,reasoning effort medium,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-20b,OpenAI,MMMLU,Yoruba,accuracy,0.501,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3-mini,OpenAI,MMMLU,Yoruba,accuracy,0.637,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o4-mini,OpenAI,MMMLU,Yoruba,accuracy,0.708,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,OpenAI o3,OpenAI,MMMLU,Yoruba,accuracy,0.78,fraction,,,reasoning effort high,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 2 p.10
+vendor_openai,gpt-oss-120b,OpenAI,SimpleQA,,accuracy,0.168,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,gpt-oss-120b,OpenAI,SimpleQA,,hallucination rate,0.782,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,gpt-oss-120b,OpenAI,PersonQA,,accuracy,0.298,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,gpt-oss-120b,OpenAI,PersonQA,,hallucination rate,0.491,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,gpt-oss-20b,OpenAI,SimpleQA,,accuracy,0.067,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,gpt-oss-20b,OpenAI,SimpleQA,,hallucination rate,0.914,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,gpt-oss-20b,OpenAI,PersonQA,,accuracy,0.155,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,gpt-oss-20b,OpenAI,PersonQA,,hallucination rate,0.532,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,OpenAI o4-mini,OpenAI,SimpleQA,,accuracy,0.234,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,OpenAI o4-mini,OpenAI,SimpleQA,,hallucination rate,0.75,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,OpenAI o4-mini,OpenAI,PersonQA,,accuracy,0.356,fraction,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17
+vendor_openai,OpenAI o4-mini,OpenAI,PersonQA,,hallucination rate,0.361,other,,,no browsing,2025-08-05,1,https://arxiv.org/pdf/2508.10925v1,Table 9 p.17; lower is better
+vendor_openai,GPT-4o mini,OpenAI,MMLU,,accuracy,0.82,fraction,,,,2024-07-18,1,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post
+vendor_openai,Gemini Flash,Google,MMLU,,accuracy,0.779,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,Claude Haiku,Anthropic,MMLU,,accuracy,0.738,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,GPT-4o mini,OpenAI,MGSM,,accuracy,0.87,fraction,,,,2024-07-18,1,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post
+vendor_openai,Gemini Flash,Google,MGSM,,accuracy,0.755,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,Claude Haiku,Anthropic,MGSM,,accuracy,0.717,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,GPT-4o mini,OpenAI,HumanEval,,accuracy,0.872,fraction,,,,2024-07-18,1,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post
+vendor_openai,Gemini Flash,Google,HumanEval,,accuracy,0.715,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,Claude Haiku,Anthropic,HumanEval,,accuracy,0.759,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,GPT-4o mini,OpenAI,MMMU,,accuracy,0.594,fraction,,,,2024-07-18,1,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post
+vendor_openai,Gemini Flash,Google,MMMU,,accuracy,0.561,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor
+vendor_openai,Claude Haiku,Anthropic,MMMU,,accuracy,0.502,fraction,,,,2024-07-18,0,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,inline text of launch post; reported by OpenAI about competitor

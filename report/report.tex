@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\input{generated}
+
+\title{\textbf{BenchmarkBenchmark}: Which AI Benchmarks Predict the Future?\\[0.3em]
+\large Ranking benchmarks by forward validity, frontier resolution, headroom, reliability, unique signal and contamination resistance}
+\author{Michael Han\\\small\url{https://michael-han.com/bb/}}
+\date{Data through \bbDataThrough}
+
+\begin{document}
+\maketitle
+
+\input{abstract}
+
+\section{Introduction}
+Benchmarks decide which models get built, funded and deployed, yet they are rarely evaluated themselves.
+Leaderboards rank models; there is no comparable public ranking of the instruments. This report describes
+BenchmarkBenchmark, a continuously updated meta-benchmark that treats each AI benchmark as a measuring
+instrument and asks what psychometrics and forecasting ask of any instrument: does it predict what we care
+about, can it tell the things it measures apart, will it keep doing so, does it give the same answer twice,
+does it measure anything the other instruments do not, and can the thing being measured cheat?
+
+Our central question is temporal. A benchmark is most useful if a model's score on it today tells us how the
+model will fare on the \emph{benchmarks that have not been written yet}, because those encode the capabilities
+the field will care about next. We therefore evaluate every benchmark by its \emph{forward validity}: how well it
+ranks models on benchmarks released at least 90 days later, after removing the shared time trend that makes
+every newer model look better at everything. We complement this with an origin-at-release forecasting
+experiment, in which every new benchmark is predicted using only the benchmarks and scores that were public on
+the day it appeared.
+
+The contributions are:
+(i) a harmonised dataset of \bbNScores{} scores of \bbNModels{} models on \bbNBenchmarks{} benchmarks from
+\bbNSources{} sources, with independent evaluations separated from developer-reported numbers and a source URL
+for every value;
+(ii) a temporally honest validation design in which every quantity is recomputed as of past dates, so that no
+future information enters any estimate;
+(iii) eight benchmark properties with uncertainty, computed separately for frontier, open-weights and all models;
+(iv) a transparent composite with rank intervals under weight uncertainty; and
+(v) an interactive public site and open data, refreshed weekly.
+
+\section{Related work}
+\paragraph{Evaluating benchmarks.} BenchBench~\cite{perlitz2024benchbench} measures agreement between
+benchmarks and shows that agreement depends strongly on the model subset. Benchmark$^2$~\cite{qian2026benchmark2}
+scores benchmarks on cross-benchmark consistency, discriminability and capability alignment. Signal and
+Noise~\cite{heineman2025signal} shows that a benchmark's signal-to-noise ratio predicts whether small-scale
+decisions transfer. BetterBench~\cite{reuel2024betterbench} rates benchmark design against 46 best practices.
+Akhtar et al.~\cite{akhtar2026plateau} study saturation systematically. All of these measure benchmarks
+\emph{concurrently}; none asks whether a benchmark measured before a date predicted benchmarks created after it.
+
+\paragraph{Predicting model performance.} Observational scaling laws~\cite{ruan2024observational} and the
+Rosetta Stone model~\cite{ho2025rosetta} embed models in a low-dimensional capability space and predict held-out
+models; Owen~\cite{owen2024predictable} predicts benchmark performance from compute. Zhang et
+al.~\cite{zhang2025fewer} show that such predictions degrade when extrapolating to stronger models, and
+Krakauer~\cite{krakauer2026g} shows that much of the general factor across benchmarks is a release-date trend.
+We use these tools to evaluate benchmarks rather than models, and adopt their warnings as design constraints.
+
+\paragraph{Statistical practice.} We follow Miller~\cite{miller2024errorbars} on error bars,
+Kapoor and Narayanan~\cite{kapoor2022leakage} on leakage in temporal splits, and
+Dominguez-Olmedo et al.~\cite{dominguezolmedo2025testtask} on training on the test task as a confound.
+
+\input{methods}
+
+\input{results}
+
+\section{Limitations}\label{sec:limitations}
+\textbf{Selection.} Which models are scored on which benchmarks is not random: developers report benchmarks on
+which they look good and new hard benchmarks are run almost only on frontier models. Our correlations use only
+models observed on both benchmarks, and the low-rank model assumes scores are missing at random given ability.
+\textbf{Heterogeneous settings.} Shots, prompts, scaffolds and reasoning budgets vary across sources; this adds
+noise that binomial standard errors do not capture. \textbf{Small populations.} Frontier statistics rest on tens
+of models, and many benchmark pairs share only a handful; nothing is computed below eight shared models.
+\textbf{Circularity.} Judging benchmarks by how well they predict other benchmarks rewards the consensus; using
+later benchmarks as targets reduces but does not remove this. \textbf{Contamination} is hard to measure: our
+overperformance test cannot separate leakage from targeted optimisation, and literature evidence exists for a
+minority of benchmarks. \textbf{Construct validity} is not scored: the properties here are necessary for a good
+benchmark, not sufficient. \textbf{Weights are a choice}, which is why all components are reported and the site
+lets readers set their own.
+
+\section{Conclusion}
+\input{conclusion}
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+\end{document}

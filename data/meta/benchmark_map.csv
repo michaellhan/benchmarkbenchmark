@@ -1,0 +1,143 @@
+source,benchmark_raw,subset,bench_id
+alpacaeval,AlpacaEval 2.0,length-controlled,alpacaeval_2_lc
+alpacaeval,AlpacaEval 2.0,,drop
+arcagi,ARC-AGI-1,v1_Semi_Private,arc_agi_1
+arcagi,ARC-AGI-2,v2_Semi_Private,arc_agi_2
+arcagi,ARC-AGI-3,v3_Semi_Private,arc_agi_3
+arenahard,Arena-Hard-v2.0-Preview,hard prompts,arena_hard_v2
+epoch,ARC AI2,Easy,arc_easy
+seal,MultiChallenge,Large,multichallenge
+seal,MultiChallenge,Small,multichallenge
+vendor_ai2,AE2,,alpacaeval_2_lc
+vendor_ai2,AE 2,,alpacaeval_2_lc
+vendor_ai2,IFE,,ifeval
+vendor_ai2,TruthQA,,truthfulqa
+vendor_ai2,PQA,,popqa
+vendor_ai2,HSwag,,hellaswag
+vendor_ai2,WinoG,,winogrande
+vendor_ai2,ARC-Chall.,,arc_challenge
+vendor_ai2,GSM,,gsm8k
+vendor_ai2,LiveCodeBench v3,,livecodebench
+vendor_ai2,LCB v3,,livecodebench
+vendor_ai2,Dev Benchmarks MMLU,,mmlu
+vendor_ai2,Dev Benchmarks NQ,,naturalquestions
+vendor_ai2,Dev Benchmarks ARC C,,arc_challenge
+vendor_ai2,Dev Benchmarks HSwag,,hellaswag
+vendor_ai2,Dev Benchmarks WinoG,,winogrande
+vendor_ai2,Held-out Evals GSM8K,,gsm8k
+vendor_mistral,WinoG,,winogrande
+vendor_mistral,HellaS,,hellaswag
+vendor_mistral,HumanE,,humaneval
+vendor_mistral,humaneval_instruct_pass@1,,humaneval
+vendor_mistral,TriQA,,triviaqa
+vendor_mistral,CruxE,,cruxeval
+vendor_mistral,mmlu_pro_5shot_cot_instruct,,mmlu_pro
+vendor_mistral,gpqa_main_cot_5shot_instruct,,gpqa_main
+vendor_deepseek,Diamond,,gpqa_diamond
+vendor_deepseek,SWE Pro,,swe_bench_pro
+vendor_deepseek,SWE Multilingual,,swe_bench_multilingual
+vendor_deepseek,HMMT 2026 Feb,,hmmt_feb_2026
+vendor_deepseek,MCPAtlas Public,,mcp_atlas
+vendor_deepseek,MMMLU-non-English,,mmmlu
+vendor_deepseek,BabyVision,,drop
+vendor_deepseek,ARC-Challenge,English,arc_challenge
+vendor_deepseek,ARC-Easy,English,arc_easy
+vendor_deepseek,BBH,English,bbh
+vendor_deepseek,HellaSwag,English,hellaswag
+vendor_deepseek,HumanEval,English,humaneval
+vendor_deepseek,MBPP,English,mbpp
+vendor_deepseek,MATH,English,math
+vendor_deepseek,GSM8K,English,gsm8k
+vendor_deepseek,MMLU,English,mmlu
+vendor_deepseek,NaturalQuestions,English,naturalquestions
+vendor_deepseek,OpenBookQA,English,openbookqa
+vendor_deepseek,PIQA,English,piqa
+vendor_deepseek,TriviaQA,English,triviaqa
+vendor_deepseek,WinoGrande,English,winogrande
+vendor_deepseek,C-Eval,Chinese,c_eval
+vendor_deepseek,CMMLU,Chinese,cmmlu
+vendor_deepseek,CMath,Chinese,cmath
+vendor_deepseek,C3,Chinese,c3
+vendor_deepseek,CLUEWSC,Chinese,clue
+vendor_minimax,BabyVision,,drop
+vendor_minimax,ChartQA relaxed,,chartqa
+vendor_minimax,ChartQA∗relaxed,,chartqa
+vendor_minimax,CharXiv RQ,,charxiv
+vendor_minimax,OlympiadBench full,,olympiadbench
+vendor_minimax,OlympiadBenchfull,,olympiadbench
+vendor_minimax,MMMU-Pro∗full,,mmmu_pro
+vendor_qwen,LiveBench 0831,,livebench
+vendor_qwen,LiveBench 20241125,,livebench
+vendor_qwen,LiveBench 241125,,livebench
+vendor_qwen,LiveCodeBench 2305-2409,,livecodebench
+vendor_qwen,LiveCodeBench v1,,livecodebench
+vendor_qwen,Competitive codingLiveCodeBench v6,,livecodebench
+vendor_qwen,Agentic codingSWE-bench Pro,,swe_bench_pro
+vendor_qwen,Agentic codingDeepSWE 1.1,,deepswe
+vendor_qwen,DeepSWE 1.1,,deepswe
+vendor_qwen,Instruction followingIFBench,,ifbench
+vendor_qwen,Multidisciplinary reasoningHLE,,hle
+vendor_qwen,Scientific reasoningGPQA Diamond,,gpqa_diamond
+vendor_qwen,Repo-level code generationNL2Repo-Bench,,nl2repo
+vendor_qwen,HMMT Nov 25,,hmmt_nov_2025
+vendor_qwen,HMMT Feb 26,,hmmt_feb_2026
+vendor_qwen,CRUX-O,,cruxeval
+vendor_qwen,MMBench EN-DEV-v1.1,,mmbench
+vendor_qwen,AI2D_TEST,,ai2d
+vendor_qwen,AI2D Science diagrams,,ai2d
+vendor_qwen,ChartQA Chart understanding,,chartqa
+vendor_qwen,DocVQA Document understanding,,docvqa
+vendor_qwen,TextVQA Text reading,,textvqa
+vendor_qwen,MMMU College-level problems,,mmmu
+vendor_qwen,MathVista Mathematical reasoning,,mathvista
+vendor_qwen,AlignBench v1.1,,alignbench
+vendor_qwen,WindoGrande,,winogrande
+vendor_qwen,Trurhfulqa,,truthfulqa
+vendor_qwen,TheroemQA,,theoremqa
+vendor_qwen,EN GSM8K,,gsm8k
+vendor_qwen,EN MATH,,math
+vendor_qwen,ZH CMATH,,cmath
+vendor_qwen,TAU2-Telecom,,tau2_bench
+vendor_moonshot,Tau2 telecom,,tau2_bench
+vendor_nvidia,Telecom,,tau2_bench
+vendor_moonshot,HLE-Full,,hle
+vendor_moonshot,MMBench-EN-v1.1,,mmbench
+vendor_moonshot,MMVU-Val,,mmvu
+vendor_moonshot,MLVU-MCQ,,mlvu
+vendor_moonshot,MathVision-Full,,mathvision
+vendor_moonshot,Arena Hard v2.0 Hard Prompt,,arena_hard_v2
+vendor_moonshot,SWE-bench Verified Agentic-Single-Attempt,,swe_bench_verified
+vendor_microsoft,AI2D_TEST,,ai2d
+vendor_microsoft,ChartQA_TEST,,chartqa
+vendor_microsoft,MathVerse_MINI,,mathverse
+vendor_microsoft,ScienceQA Visual (img-test),,scienceqa
+vendor_microsoft,Video MME 16 frames,,video_mme
+vendor_microsoft,IFEval Strict,,ifeval
+vendor_anthropic,AI2D,test,ai2d
+vendor_anthropic,ChartQA,test,chartqa
+vendor_anthropic,DocVQA,test,docvqa
+vendor_anthropic,MMMU,validation,mmmu
+vendor_anthropic,ARC-AGI-2,Verified,arc_agi_2
+vendor_anthropic,FrontierCode v1.1,Main,frontiercode
+vendor_anthropic,FrontierCode v1.1,main set,frontiercode
+vendor_amazon,ChartQA,test,chartqa
+vendor_amazon,DocVQA,test,docvqa
+vendor_amazon,TextVQA,val,textvqa
+vendor_amazon,EgoSchema,test,egoschema
+vendor_amazon,HumanEval,Python,humaneval
+vendor_amazon,BFCL v3,Overall,bfcl
+vendor_xai,Berkeley Function Calling v4,,bfcl
+vendor_xai,DeepSWE 1.1,,deepswe
+vendor_xai,SWE Bench Pro resolve rate,,swe_bench_pro
+vendor_xai,Chatbot Arena (LMSYS) Overall Elo,,chatbot_arena
+vendor_google,AIME 2026 no tools,,aime_2026
+vendor_nvidia,Scale AI Multi-Challenge,,multichallenge
+vendor_nvidia,IFEVAL-Prompt,,ifeval
+vendor_nvidia,WildBench Overall,,wildbench
+vendor_nvidia,Minerva,,minerva_math
+vendor_openai,"OSWorld 2.0, offline set",,osworld_2
+vendor_openai,"MMLU (professionally translated, 0-shot)",English (not translated),mmlu
+vendor_internlm,GAOKAO,,gaokao_bench
+vendor_baichuan,Gaokao,,gaokao_bench
+vendor_yi,Gaokao,,gaokao_bench
+vendor_falcon,popqa,,drop

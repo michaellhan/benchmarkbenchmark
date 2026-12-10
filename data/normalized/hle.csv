@@ -1,0 +1,11 @@
+source,model_raw,model_org,benchmark_raw,subset,metric,value,scale,stderr,n_items,setting,eval_date,vendor_reported,source_url,notes
+hle,Gemini 3 Pro,Google,Humanity's Last Exam,,accuracy,0.383,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 57.2%; lastexam.ai headline table, undated"
+hle,GPT-5,OpenAI,Humanity's Last Exam,,accuracy,0.253,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 50.0%; lastexam.ai headline table, undated"
+hle,Grok 4,xAI,Humanity's Last Exam,,accuracy,0.245,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 56.4%; lastexam.ai headline table, undated"
+hle,Gemini 2.5 Pro,Google,Humanity's Last Exam,,accuracy,0.216,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 72.0%; lastexam.ai headline table, undated"
+hle,GPT-5-mini,OpenAI,Humanity's Last Exam,,accuracy,0.194,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 65.0%; lastexam.ai headline table, undated"
+hle,Claude 4.5 Sonnet,Anthropic,Humanity's Last Exam,,accuracy,0.137,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 65.0%; lastexam.ai headline table, undated"
+hle,Gemini 2.5 Flash,Google,Humanity's Last Exam,,accuracy,0.121,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 80.0%; lastexam.ai headline table, undated"
+hle,DeepSeek-R1,DeepSeek,Humanity's Last Exam,text-only,accuracy,0.085,fraction,,,,,0,https://lastexam.ai/,"calibration error 73.0%; lastexam.ai headline table, undated; not multimodal, text-only subset"
+hle,o1,OpenAI,Humanity's Last Exam,,accuracy,0.08,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 83.0%; lastexam.ai headline table, undated"
+hle,GPT-4o,OpenAI,Humanity's Last Exam,,accuracy,0.027,fraction,,2500,,,0,https://lastexam.ai/,"calibration error 89.0%; lastexam.ai headline table, undated"

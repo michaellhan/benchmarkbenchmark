@@ -1,0 +1,2976 @@
+model_raw,model_id,kind,note
+Avg. Mturker,,drop,human baseline
+Cohere Command beta (52.4B),,drop,mkey merges Cohere Command beta 52.4B and 6.1B (parentheses stripped)
+DreadPoor/test,,drop,"key merges unrelated HF ""test"" repos with a GAIA ""Test"" entry"
+Falcon Instruct,,drop,mkey merges Falcon-Instruct 40B and 7B (parentheses stripped)
+Human Panel,,drop,human baseline
+Pythia (12B),,drop,mkey merges Pythia 12B and 6.9B (parentheses stripped)
+Qwen 2.5,,drop,key mixes Qwen 2.5 14B and 72B instruct
+Stem Grad,,drop,human baseline
+TEST-1,,drop,key merges HF test1 repos with a GAIA TEST-1 entry
+TEST-2,,drop,key merges HF test2 repos with a GAIA TEST-2 entry
+TNLG v2 (530B),,drop,mkey merges TNLG v2 530B and 6.7B (parentheses stripped)
+doas/test5,,drop,HF test5 repos
+nvidia/AceMath-72B-RM,,drop,"reward model, not a generative model"
+nvidia/AceMath-7B-RM,,drop,"reward model, not a generative model"
+A3-Qwen3.5-9B,A3-Qwen3.5-9B,model,
+nvidia/AceInstruct-1.5B,AceInstruct-1.5B,model,
+nvidia/AceInstruct-72B,AceInstruct-72B,model,
+nvidia/AceInstruct-7B,AceInstruct-7B,model,
+nvidia/AceMath-1.5B-Instruct,AceMath-1.5B-Instruct,model,
+nvidia/AceMath-72B-Instruct,AceMath-72B-Instruct,model,
+nvidia/AceMath-7B-Instruct,AceMath-7B-Instruct,model,
+AceMath-RL-Nemotron-7B 🤗,AceMath-RL-Nemotron-7B,model,
+AceReason-Nemotron-1.0-7B,AceReason-Nemotron-1.0-7B,model,
+AceReason-Nemotron-1.1-7B 🤗,AceReason-Nemotron-1.1-7B,model,
+AceReason-Nemotron-14B 🤗,AceReason-Nemotron-14B,model,
+AceReason-Nemotron-7B 🤗,AceReason-Nemotron-7B,model,
+AfterQuery-GPT-OSS-20B,AfterQuery-GPT-OSS-20B,model,
+Agent Flan,Agent-FLAN-7B,model,
+AgentLM-13B,AgentLM-13B,model,
+AgentLM-70B,AgentLM-70B,model,
+AgentLM-7B,AgentLM-7B,model,
+AgentTrek-1.0-32B,AgentTrek-1.0-32B,model,
+airoboros-33b,Airoboros-33B,model,
+airoboros-65b,Airoboros-65B,model,
+Alpaca 13B,Alpaca-13B,model,
+Alpaca-7B,Alpaca-7B,model,
+Amazon Ergo 1.0,Amazon Ergo,model,registry alias Ergo
+Nova Lite,Amazon Nova Lite,model,
+amazon/nova-lite-v1:0,Amazon Nova Lite,model,
+Nova Micro,Amazon Nova Micro,model,
+amazon/nova-micro-v1:0,Amazon Nova Micro,model,
+amazon.nova-premier-v1:0,Amazon Nova Premier,model,
+amazon/nova-premier-v1:0,Amazon Nova Premier,model,
+Nova Pro,Amazon Nova Pro,model,
+amazon/nova-pro-v1:0,Amazon Nova Pro,model,
+Amber 7B (base),Amber-7B,model,
+Anthropic-LM v4-s3 (52B),Anthropic-LM v4-s3 (52B),model,
+anthropic/stanford-online-all-v4-s3,Anthropic-LM v4-s3 (52B),model,HELM id for the same model
+AquilaChat2 34B,AquilaChat2-34B,model,
+Artigenz-Coder-DS-6.7B,Artigenz-Coder-DS-6.7B,model,
+Athene 70B (0725),Athene-70B,model,
+athene-70b-0725,Athene-70B,model,
+Athene-V2-Agent,Athene-V2-Agent,model,
+Athene V2 Chat,Athene-V2-Chat,model,
+AutoCoder,AutoCoder,model,
+AutoCoder-QW-7B,AutoCoder-QW-7B,model,
+AutoCoder-S-6.7B,AutoCoder-S-6.7B,model,
+autoglm-os-9b,AutoGLM-OS-9B,model,
+autoglm-os-9b-20250925,AutoGLM-OS-9B-20250925,model,
+AutoWebGLM,AutoWebGLM,model,
+CohereForAI/aya-23-35B,Aya-23-35B,model,
+CohereForAI/aya-23-8B,Aya-23-8B,model,
+bigscience/bloom-1b7,BLOOM-1.7B,model,
+Bloom-1.1B,BLOOM-1B,model,bloom-1b1 (1.1B)
+bigscience/bloom-1b1,BLOOM-1B,model,bloom-1b1
+bigscience/bloom-7b1,BLOOM-7.1B,model,
+Bloomz-1.7B,BLOOMZ-1.7B,model,
+Bloomz-3B,BLOOMZ-3B,model,
+bigscience/bloomz-560m,BLOOMZ-560M,model,
+bigscience/bloomz-7b1,BLOOMZ-7B1,model,
+bigscience/bloomz-7b1-mt,BLOOMZ-7B1-MT,model,
+Baichuan2-Chat 7B,Baichuan 2-7B,model,registry row lists Baichuan2-7B-Chat as alias
+baichuan-13b-chat,Baichuan-13B-Chat,model,
+Baichuan-M2-32B,Baichuan-M2-32B,model,
+Baichuan2-Chat 13B,Baichuan2-13B-Chat,model,
+Baichuan2-13B-Chat-4bits,Baichuan2-13B-Chat-4bits,model,quantized; kept separate
+Baichuan2-7B-Chat-4bits,Baichuan2-7B-Chat-4bits,model,quantized; kept separate
+Beam 1.0 501B A23B,Beam 1.0,model,501B matches registry params
+Bespoke-Stratos-7B,Bespoke-Stratos-7B,model,
+ChatGLM 6B,ChatGLM-6B,model,
+ChatGLM2-6B-Base,ChatGLM2-6B-Base,model,
+ChatGLM3-6B-Base,ChatGLM3-6B-Base,model,
+ChatGPT3.5,ChatGPT-3.5 (unspecified snapshot),model,Qwen-72B card; snapshot unknown
+ChatGPT4,ChatGPT-4 (unspecified snapshot),model,Qwen card; snapshot unknown
+Chinchilla 70B,Chinchilla,model,
+Chinese-Alpaca-Plus-13B,Chinese-Alpaca-Plus-13B,model,
+Claude-1,Claude,model,lmarena claude-1 = original Claude (v1)
+Claude-v1,Claude,model,claude-v1
+anthropic/claude-v1.3,Claude 1.3,model,
+Claude Haiku,Claude 3 Haiku,model,GPT-4o mini launch post (Jul 2024) competitor row
+Claude-3.5-Sonnet-1022,Claude 3.5 Sonnet October 2024,model,
+Fable 5,Claude Fable 5,model,w/ fallback rows are the registry's claude-fable-5-fallback
+claude-fable-5[1m],Claude Fable 5,model,1M-context setting of the same model
+Fable 5.1,Claude Fable 5.1,model,
+Fable 5.2,Claude Fable 5.2,model,
+Fable,"Claude Fable, version unstated",model,"xAI comparison table names only ""Fable"""
+Haiku 5.5,Claude Haiku 5.5,model,
+Claude-Instant-1,Claude Instant,model,claude-instant-1
+Claude-instant-v1,Claude Instant,model,
+Claude-Opus-4.0 (Think),Claude Opus 4,model,thinking mode
+Claude4 Opus Thinking,Claude Opus 4,model,thinking mode
+Opus 4.6,Claude Opus 4.6,model,
+Opus-4.6 Max,Claude Opus 4.6,model,max effort
+Opus 4.7,Claude Opus 4.7,model,
+Opus 4.8,Claude Opus 4.8,model,
+Opus 5,Claude Opus 5,model,
+Opus-5.0,Claude Opus 5,model,
+claude-opus-5[1m],Claude Opus 5,model,1M-context setting of the same model
+Opus 5.5,Claude Opus 5.5,model,
+Sonnet 4.6,Claude Sonnet 4.6,model,
+Sonnet 5,Claude Sonnet 5,model,
+Sonnet 5.5,Claude Sonnet 5.5,model,
+Code Llama-Instruct 13B,Code Llama-13B,model,registry row is the Instruct model
+codellama/CodeLlama-13b-Instruct-hf,Code Llama-13B,model,
+CodeLlama-13B-Base,Code Llama-13B Base,model,registry Code Llama rows are Instruct
+Code Llama-Instruct 34B,Code Llama-34B,model,registry row is the instruct model
+codellama/CodeLlama-34b-Instruct-hf,Code Llama-34B,model,
+CodeLlama-34B-Base,Code Llama-34B Base,model,
+codellama/CodeLlama-70b-Instruct-hf,Code Llama-70B,model,
+CodeLlama-70B-Base,Code Llama-70B Base,model,
+codellama/CodeLlama-70b-hf,Code Llama-70B Base,model,
+Code Llama-Instruct 7B,Code Llama-7B,model,registry row is the instruct model
+codellama/CodeLlama-7b-Instruct-hf,Code Llama-7B,model,
+CodeLlama-7B-Base,Code Llama-7B Base,model,
+CodeLlama-Base 7B,Code Llama-7B Base,model,
+Code Llama-Python 13B,Code Llama-Python 13B,model,
+codellama/CodeLlama-13b-Python-hf,Code Llama-Python 13B,model,
+Code Llama-Python 34B,Code Llama-Python 34B,model,
+codellama/CodeLlama-34b-Python-hf,Code Llama-Python 34B,model,
+codellama/CodeLlama-70b-Python-hf,Code Llama-Python 70B,model,
+Code Llama-Python 7B,Code Llama-Python 7B,model,
+codellama/CodeLlama-7b-Python-hf,Code Llama-Python 7B,model,
+Code-13B,Code-13B,model,
+Code-290k-6.7B-Instruct,Code-290k-6.7B-Instruct,model,
+Code-33B,Code-33B,model,
+budecosystem/code-millenials-34b,Code-Millenials-34B,model,
+Code-Qwen 14B,Code-Qwen 14B,model,Qwen-1 tech report code model
+Code-Qwen 7B,Code-Qwen 7B,model,
+Code-Qwen-Chat 14B,Code-Qwen-Chat 14B,model,
+Code-Qwen-Chat 7B,Code-Qwen-Chat 7B,model,
+microsoft/CodeGPT-small-py,CodeGPT-small-py,model,
+CodeGeeX2 6B,CodeGeeX2-6B,model,
+CodeGeex4-All-9B,CodeGeeX4-All-9B,model,
+CodeGemma 1.1 7B,CodeGemma 1.1 7B,model,
+google/codegemma-1.1-2b,CodeGemma-1.1-2B,model,
+CodeGemma-2B,CodeGemma-2B,model,
+CodeGemma-7B,CodeGemma-7B,model,
+CodeGemma-7B-Instruct,CodeGemma-7B-it,model,
+CodeGen-16B,CodeGen-16B,model,evalplus; mono/multi unspecified
+Salesforce/codegen-16B-nl,CodeGen-16B-nl,model,
+CodeGen-2B,CodeGen-2B,model,
+CodeGen-6B,CodeGen-6B,model,
+Salesforce/codegen-6B-multi,CodeGen-6B-multi,model,
+Salesforce/codegen-6B-nl,CodeGen-6B-nl,model,
+CodeQwen1.5,CodeQwen1.5-7B,model,evalplus base row; registry bare name = base
+CodeQwen1.5-7B-Chat,CodeQwen1.5-7B-Chat,model,
+CodeQwen1.5-Chat,CodeQwen1.5-7B-Chat,model,
+CodeQwen1.5-Chat 7B,CodeQwen1.5-7B-Chat,model,
+CodeT5+-16B,CodeT5+ 16B,model,
+CodeT5+-2B,CodeT5+ 2B,model,
+CodeT5+-6B,CodeT5+ 6B,model,
+CodeStral 22B 22B,Codestral-22B-v0.1,model,registry Codestral is the 25.01 release
+CodeStral-22B-v0.1,Codestral-22B-v0.1,model,
+Codex-001,Codex-001,model,cushman vs davinci unclear
+cohere/command-light,Cohere Command Light,model,
+cohere/command-xlarge-beta,Cohere Command beta 52.4B,model,
+cohere/command-medium-beta,Cohere Command beta 6.1B,model,
+Cohere large v20220720 (13.1B),Cohere large v20220720,model,
+cohere/large-20220720,Cohere large v20220720,model,
+Cohere medium v20220720 (6.1B),Cohere medium v20220720,model,
+cohere/medium-20220720,Cohere medium v20220720,model,
+Cohere medium v20221108 (6.1B),Cohere medium v20221108,model,
+cohere/medium-20221108,Cohere medium v20221108,model,
+Cohere small v20220720 (410M),Cohere small v20220720,model,
+cohere/small-20220720,Cohere small v20220720,model,
+Cohere xlarge v20220609 (52.4B),Cohere xlarge v20220609,model,
+cohere/xlarge-20220609,Cohere xlarge v20220609,model,
+Cohere xlarge v20221108 (52.4B),Cohere xlarge v20221108,model,
+cohere/xlarge-20221108,Cohere xlarge v20221108,model,
+CohereForAI/c4ai-command-r-v01,Command R 2024-03-11,model,c4ai-command-r-v01
+CohereForAI/c4ai-command-r-plus,Command R+ 04-2024,model,original c4ai-command-r-plus (Apr 2024); registry Command R+ is 08-2024
+Command R+ 104B,Command R+ 04-2024,model,Phi-3 report (Apr 2024)
+command-r-plus-110b,Command R+ 04-2024,model,Qwen1.5-110B card (Apr 2024)
+CohereForAI/c4ai-command-r7b-12-2024,Command R7B,model,
+Command R7B,Command R7B,model,
+C4AI Command R7B Arabic,Command R7B Arabic,model,
+DART-GUI-7B-0924,DART-GUI-7B-0924,model,
+DLER-Llama-Nemotron-8B-Merge,DLER-Llama-Nemotron-8B-Merge,model,
+DR-Tulu2-4B,DR-Tulu2-4B,model,
+DeepCoder-14B-Preview,DeepCoder-14B-Preview,model,
+DeepMiner-Mano-72B,DeepMiner-Mano-72B,model,
+DeepMiner-Mano-7B,DeepMiner-Mano-7B,model,
+https://huggingface.co/agentica-org/DeepSWE-Preview,DeepSWE-Preview,model,
+DS-Coder-1.3B (base),DeepSeek Coder 1.3B,model,registry row covers base+instruct
+DS-Coder-1.3B-Base,DeepSeek Coder 1.3B,model,
+DS-Coder-1.3B-Instruct,DeepSeek Coder 1.3B,model,
+DS-Coder-33B-Base,DeepSeek Coder 33B,model,
+DS-Coder-33B-Instruct,DeepSeek Coder 33B,model,
+DS-Coder-Instruct 33B 33B,DeepSeek Coder 33B,model,
+DeepSeek-Coder-Instruct 33B 33B,DeepSeek Coder 33B,model,
+DS-Coder-6.7B-Base,DeepSeek Coder 6.7B,model,
+DS-Coder-6.7B-Instruct,DeepSeek Coder 6.7B,model,
+DeepSeek-Coder-Base 6.7B,DeepSeek Coder 6.7B,model,
+DeepSeek-Coder-Instruct 6.7B,DeepSeek Coder 6.7B,model,
+DeepSeek 67B,DeepSeek LLM 67B,model,
+DeepSeek 67B Base,DeepSeek LLM 67B,model,registry row covers base and chat
+DeepSeek 67B Chat,DeepSeek LLM 67B,model,registry row covers base+chat
+DeepSeek-LLM-Base 67B,DeepSeek LLM 67B,model,
+DeepSeek-LLM-Chat 67B,DeepSeek LLM 67B,model,
+DeepSeek-V1 (Dense-67B) (base),DeepSeek LLM 67B,model,
+DeepSeek 67B Chat DPO,DeepSeek LLM 67B Chat DPO,model,paper ablation row
+DeepSeek 7B,DeepSeek LLM 7B,model,
+DeepSeek 7B Base,DeepSeek LLM 7B,model,registry row covers base and chat
+DeepSeek 7B Chat,DeepSeek LLM 7B,model,
+DeepSeek Chat 7B,DeepSeek LLM 7B,model,
+DeepSeek LLM 7B Chat + MC,DeepSeek LLM 7B Chat + MC,model,paper ablation
+DeepSeek LLM 7B Chat Stage1,DeepSeek LLM 7B Chat Stage1,model,paper ablation
+DeepSeek LLM 7B Chat Stage2,DeepSeek LLM 7B Chat Stage2,model,paper ablation
+DS-V4.1-Flash,DeepSeek V4.1 Flash,model,
+DeepSeek V4.1 Flash - Provider Adapter (High),DeepSeek V4.1 Flash,model,ARC harness name stripped
+DeepSeek-V4.1-Flash-20260910 (Max),DeepSeek V4.1 Flash,model,2026-09-10 snapshot = launch
+DS-V4.1-Flash-1017,DeepSeek V4.1 Flash 1017,model,
+DeepSeek V4.1 Flash 1017 - Provider Adapter (Max),DeepSeek V4.1 Flash 1017,model,ARC harness name stripped
+DeepSeek-V4.1-Flash-20261017 (Max),DeepSeek V4.1 Flash 1017,model,
+deepseek-chat,DeepSeek-Chat API,model,"moving API alias, model version unstated"
+DeepSeek v1.5 7B,DeepSeek-Coder v1.5 7B,model,Mamba-Codestral card
+DeepSeek-Coder-Base-v1.5 7B,DeepSeek-Coder v1.5 7B Base,model,registry alias deepseek-coder-7b-base-v1.5 on DeepSeek Coder 6.7B looks wrong
+DeepSeek-Coder-7B-instruct-v1.5,DeepSeek-Coder-7B-Instruct-v1.5,model,
+DS-Coder-V2-Base 21/236B,DeepSeek-Coder-V2 236B,model,registry row covers Base+Instruct
+DS-Coder-V2-Instruct 21/236B,DeepSeek-Coder-V2 236B,model,
+DS-Coder-V2-Instruct 236B 21B,DeepSeek-Coder-V2 236B,model,
+DeepSeek-Coder-V2-Instruct 236B 21B,DeepSeek-Coder-V2 236B,model,
+DS-Coder-V2-Lite-Base 2.4/16B,DeepSeek-Coder-V2-Lite-Base,model,
+DS-Coder-V2-Lite-Instruct 16B 2.4B,DeepSeek-Coder-V2-Lite-Instruct,model,
+DS-Coder-V2-Lite-Instruct 2.4/16B,DeepSeek-Coder-V2-Lite-Instruct,model,
+DeepSeek-Coder-V2-Lite-Instruct 16B 2.4B,DeepSeek-Coder-V2-Lite-Instruct,model,
+DeepSeek-R1-671B,DeepSeek-R1,model,
+deepseek-ai/deepseek-r1-hide-reasoning,DeepSeek-R1,model,"same model, reasoning hidden from output"
+DS-R1-0528,DeepSeek-R1 May 2025,model,
+DeepSeek-R1-0528 671B,DeepSeek-R1 May 2025,model,
+R1-Dev1,DeepSeek-R1-Dev1,model,R1 paper intermediate checkpoint
+R1-Dev2,DeepSeek-R1-Dev2,model,
+R1-Dev3,DeepSeek-R1-Dev3,model,
+DeepSeek-R1-Distill-70B,DeepSeek-R1-Distill-Llama-70B,model,only 70B distill
+DeepSeek-R1-Distill-1.5B,DeepSeek-R1-Distill-Qwen-1.5B,model,only 1.5B distill
+DeepSeek-R1-Distill-14B,DeepSeek-R1-Distill-Qwen-14B,model,
+DeepSeek-R1-Distilled-Qwen-14B,DeepSeek-R1-Distill-Qwen-14B,model,
+DeepSeek-R1-Distill-32B,DeepSeek-R1-Distill-Qwen-32B,model,
+DeepSeek-R1-Distilled-Qwen-32B,DeepSeek-R1-Distill-Qwen-32B,model,
+DeepSeek-R1-Distilled-Qwen-7B,DeepSeek-R1-Distill-Qwen-7B,model,
+R1-Zero,DeepSeek-R1-Zero,model,
+DeepSeek-R1-Zero-Qwen-32B,DeepSeek-R1-Zero-Qwen-32B,model,R1 paper experiment
+DeepSeek-V1 Chat (SFT),DeepSeek-V1 Chat (SFT),model,
+DeepSeek-V2 Base,"DeepSeek-V2 MoE-236B, May 2024",model,base; registry alias DeepSeek-V2 (base repo)
+DSV2-Lite,DeepSeek-V2-Lite,model,Moonlight report base comparison
+DeepSeek-V2-Lite,DeepSeek-V2-Lite,model,
+DeepSeek V2 Lite 16B 2.4B,"DeepSeek-V2-Lite, base or chat unstated",model,Phi-mini-MoE card; base/chat unclear
+DeepSeek-V2-Lite 16B Chat (SFT),DeepSeek-V2-Lite-Chat,model,
+DeepSeek-V2-Lite Chat,DeepSeek-V2-Lite-Chat,model,
+DeepSeek Chat V2.5,DeepSeek-V2.5,model,
+DeepSeek V2.5-0905,DeepSeek-V2.5,model,0905 = Sep 2024 release
+DeepSeek-V2.5 +R1 Distill,DeepSeek-V2.5 +R1 Distill,model,R1 paper ablation
+DeepSeek-V2.5 Baseline,DeepSeek-V2.5 Baseline,model,R1 paper ablation
+DeepSeek-V3-Chat,DeepSeek-V3,model,
+V3,DeepSeek-V3,model,R1 paper appendix comparison
+V3-Base,DeepSeek-V3,model,registry row covers DeepSeek-V3-Base
+DeepSeek V3.1-NonThinking,DeepSeek-V3.1,model,non-thinking mode of same weights
+deepseek-v3.1-terminus-thinking,DeepSeek-V3.1-Terminus,model,
+deepseek-v3.2-reasoner,DeepSeek-V3.2,model,
+deepseek-v3.2-thinking,DeepSeek-V3.2,model,
+DeepSeek-V3.2-Base,DeepSeek-V3.2-Base,model,
+DeepSeek-V3.2 Exp-Base,DeepSeek-V3.2-Exp-Base,model,
+DS-V4-Flash,DeepSeek-V4-Flash,model,
+DS-v4-Flash 284B-A13B,DeepSeek-V4-Flash,model,284B-A13B matches
+DeepSeek-V4-Flash Preview (High),DeepSeek-V4-Flash,model,registry alias deepseek-v4-flash-high-preview
+V4-Flash High,DeepSeek-V4-Flash,model,high effort
+V4-Flash Max,DeepSeek-V4-Flash,model,max effort
+V4-Flash Non-Think,DeepSeek-V4-Flash,model,non-thinking mode
+DeepSeek-V4-Flash-Base,DeepSeek-V4-Flash-Base,model,
+DeepSeek-V4-Flash-Vision-Exp,DeepSeek-V4-Flash-Vision-Exp,model,
+DS-V4-Pro,DeepSeek-V4-Pro,model,
+DS-V4-Pro Max,DeepSeek-V4-Pro,model,max effort
+DS-v4-Pro 1.6T-A49B,DeepSeek-V4-Pro,model,1.6T matches
+DeepSeek-V4-Pro Preview (High),DeepSeek-V4-Pro,model,registry alias deepseek-v4-pro-high-preview
+V4-Pro High,DeepSeek-V4-Pro,model,high effort
+V4-Pro Max,DeepSeek-V4-Pro,model,max effort
+V4-Pro Non-Think,DeepSeek-V4-Pro,model,non-thinking mode
+deepseek-v4-pro-thinking,DeepSeek-V4-Pro,model,
+DeepSeek-V4-Pro-Base,DeepSeek-V4-Pro-Base,model,
+DeepSeek-V4.1-Flash-Base,DeepSeek-V4.1-Flash-Base,model,
+DeepSeek-VL2,DeepSeek-VL2,model,
+DeepSeekMath-Base 7B,DeepSeekMath 7B,model,registry row is the base model
+deepseek-ai/deepseek-math-7b-instruct,DeepSeekMath-7B-Instruct,model,registry DeepSeekMath 7B is the base model
+DeepSeekMath-7B-RL,DeepSeekMath-7B-RL,model,
+DeepSeekMoE 142B (Half Activated),DeepSeekMoE 142B (Half Activated),model,
+DeepSeekMoE 145B,DeepSeekMoE 145B,model,
+DeepSeekMoE,DeepSeekMoE 2B (validation),model,DeepSeekMoE paper validation-scale model
+DeepSeekMoE Chat 16B,DeepSeekMoE-16B,model,registry row is the chat model
+DeepSeek-3B-16B,DeepSeekMoE-16B Base,model,OLMoE paper base comparison (3B active/16B)
+DeepSeek-3B-16B 2.9B,DeepSeekMoE-16B Base,model,
+deepseek-ai/deepseek-moe-16b-base,DeepSeekMoE-16B Base,model,
+deita-7b-v1.0,Deita-7B-v1.0,model,
+Devstral 2,Devstral 2 123B,model,Devstral 2 = 123B (Small 2 = 24B)
+devstral-2512,Devstral 2 123B,model,devstral-2512 is the API id of Devstral 2
+devstral-small-2507,Devstral-Small-2507,model,registry Devstral Small is the 2505 snapshot
+microsoft/DialoGPT-large,DialoGPT-large,model,
+microsoft/DialoGPT-medium,DialoGPT-medium,model,
+microsoft/DialoGPT-small,DialoGPT-small,model,
+dola-seed-2.0-preview,Dola-Seed-2.0-Preview,model,
+databricks/dolly-v1-6b,Dolly-v1-6B,model,
+databricks/dolly-v2-3b,Dolly-v2-3B,model,
+databricks/dolly-v2-7b,Dolly-v2-7B,model,
+Dolphin 2.2.1 Mistral 7B,Dolphin-2.2.1-Mistral-7B,model,
+dolphin-2.6-mixtral-8x7b,Dolphin-2.6-Mixtral-8x7B,model,
+Dots3-Note Preview (Max),Dots3-Note Preview,model,
+doubao-1-5-thinking-vision-pro-250428,Doubao-1.5-Thinking-Vision-Pro-250428,model,
+doubao-1-5-thinking-vision-pro-250717,Doubao-1.5-Thinking-Vision-Pro-250717,model,
+Dola Seed 2.0 Pro,Doubao-Seed-2.0 Pro,model,Dola = ByteDance international brand of Doubao
+Dracarys-72B-Instruct,Dracarys-72B-Instruct,model,
+Dracarys-Llama-3.1-70B-Instruct,Dracarys-Llama-3.1-70B-Instruct,model,
+ERNIE-5.0-Preview (1022),ERNIE-5.0-Preview,model,mkey merges dated previews 1022/1203/1220
+LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct,EXAONE 3.0,model,only 7.8B-Instruct released
+LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct,EXAONE 3.5 2.4B,model,only instruct released
+LGAI-EXAONE/EXAONE-3.5-32B-Instruct,EXAONE 3.5 32B,model,only instruct released
+LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct,EXAONE 3.5 7.8B,model,only instruct released
+Ember-1,Ember-1,model,
+EvoCUA,EvoCUA,model,
+EvoCUA-20260105,EvoCUA-20260105,model,"dated release, kept apart from EvoCUA"
+EvoCUA-8B-20260105,EvoCUA-8B-20260105,model,
+Falcon-Mamba-7B,Falcon Mamba,model,falcon-mamba-7b base release
+Falcon 180B Chat,Falcon-180B-Chat,model,
+Falcon-instruct 7B,Falcon-7B-Instruct,model,
+falcon-7b-instruct,Falcon-7B-Instruct,model,registry Falcon-7B is the base model
+Falcon-E-1B-Base 1.8B,Falcon-E-1B-Base,model,
+Falcon-E-1B-Instruct 1.8B,Falcon-E-1B-Instruct,model,
+Falcon-E-3B-Base,Falcon-E-3B-Base,model,
+Falcon-E-3B-Instruct,Falcon-E-3B-Instruct,model,
+Falcon-H1-0.5B,Falcon-H1-0.5B,model,mixed base+instruct rows (mkey drops '(base)')
+Falcon-H1-1.5B,Falcon-H1-1.5B,model,mixed base+instruct rows
+Falcon-H1-1.5B-Deep,Falcon-H1-1.5B-Deep,model,mixed base+instruct rows
+Falcon-H1-34B,Falcon-H1-34B,model,mixed base+instruct rows; not merged with registry Falcon-H1
+Falcon-H1-34B-Instruct,Falcon-H1-34B-Instruct,model,
+Falcon-H1-3B,Falcon-H1-3B,model,mixed base+instruct rows
+Falcon-H1-7B,Falcon-H1-7B,model,mixed base+instruct rows
+Falcon-H1R-7B,Falcon-H1R-7B,model,
+Falcon-rw-1.3B,Falcon-RW-1.3B,model,
+tiiuae/falcon-rw-1b,Falcon-RW-1B,model,
+Falcon3-10B,Falcon3-10B,model,mixed base+instruct rows
+Falcon3-10B-Base,Falcon3-10B-Base,model,
+Falcon3-10B-Instruct,Falcon3-10B-Instruct,model,
+Falcon3-1.6B,Falcon3-1B,model,Falcon3-1B has 1.6B params; mixed base+instruct rows
+Falcon3-1B,Falcon3-1B,model,mixed base+instruct rows
+Falcon-3-1B-Base 1.5B,Falcon3-1B-Base,model,
+Falcon3-1B-Base,Falcon3-1B-Base,model,
+Falcon-3-1B-Instruct 1.5B,Falcon3-1B-Instruct,model,
+Falcon3-1B-Instruct,Falcon3-1B-Instruct,model,
+Falcon3-3B,Falcon3-3B,model,mixed base+instruct rows
+Falcon-3-3B-Base,Falcon3-3B-Base,model,
+Falcon-3-3B-Instruct,Falcon3-3B-Instruct,model,
+Falcon3-7B-Base,Falcon3-7B,model,registry bare name = base
+Falcon3-7B-Instruct,Falcon3-7B-Instruct,model,
+Falcon3-Mamba-7B-Base,Falcon3-Mamba-7B-Base,model,
+Falcon3-Mamba-7B-Instruct,Falcon3-Mamba-7B-Instruct,model,
+FastChat-T5 3B,FastChat-T5-3B,model,
+Flan-PaLM 2,Flan-PaLM 2,model,
+Flan-T5-XXL,Flan-T5 11B,model,XXL = 11B
+google/flan-t5-base,Flan-T5-Base,model,
+google/flan-t5-large,Flan-T5-Large,model,
+google/flan-t5-small,Flan-T5-Small,model,
+Flan-T5-XL (LoRA),Flan-T5-XL,model,
+FrogBoss-32B-2510,FrogBoss-32B-2510,model,
+FrogMini-14B-2510,FrogMini-14B-2510,model,
+GAIRMath-Abel 13B,GAIRMath-Abel-13B,model,
+GAIRMath-Abel 70B,GAIRMath-Abel-70B,model,
+GAIRMath-Abel 7B,GAIRMath-Abel-7B,model,
+GLM-4-9B,GLM-4-9B,model,
+GLM-4-9B-Chat,GLM-4-9B-Chat,model,
+THUDM/glm-4-9b-chat-hf,GLM-4-9B-Chat,model,hf-format copy of the same weights
+THUDM/glm-4-9b-chat-1m,GLM-4-9B-Chat-1M,model,
+THUDM/glm-4-9b-chat-1m-hf,GLM-4-9B-Chat-1M,model,hf-format copy of the same weights
+GLM-4-Air (0605),GLM-4-Air,model,
+GLM-4.1V,GLM-4.1V-Thinking,model,only GLM-4.1V chat release is the Thinking model
+glm-4p5,GLM-4.5,model,
+https://huggingface.co/zai-org/GLM-4.5,GLM-4.5,model,
+glm-4p5-air,GLM-4.5-Air,model,
+GLM-4.5 Air-Base,GLM-4.5-Air-Base,model,
+GLM-4.5 Base,GLM-4.5-Base,model,
+https://huggingface.co/zai-org/GLM-4.6,GLM-4.6,model,
+GLM-4.6V,GLM-4.6V,model,
+GLM-5.1 744B-A40B,GLM-5.1,model,
+GLM-5V-Turbo,GLM-5V-Turbo,model,
+GLaM (Dense) 0.1B,GLaM (Dense) 0.1B,model,
+GLaM (Dense) 1.7B,GLaM (Dense) 1.7B,model,
+GLaM (Dense) 137B,GLaM (Dense) 137B,model,
+GLaM (Dense) 8B,GLaM (Dense) 8B,model,
+GLaM (MoE) 0.1B/64E,GLaM (MoE) 0.1B/64E,model,
+GLaM (MoE) 1.7B/64E,GLaM (MoE) 1.7B/64E,model,
+GLaM (MoE) 64B/64E,GLaM (MoE) 64B/64E,model,
+GLaM (MoE) 8B/64E,GLaM (MoE) 8B/64E,model,
+GPT2-XL-1.5B,GPT-2 1.5B,model,
+gpt2,GPT-2 124M,model,
+openai-community/gpt2-large,GPT-2 774M,model,
+GPT-3,GPT-3 (unspecified),model,mixes PaLM/Chinchilla/RefinedWeb table rows incl. a finetuned+calculator row
+GPT-3.5-Turbo-0314,GPT-3.5 Turbo Mar 2023,model,lmarena label for the March 2023 model (API snapshot 0301)
+GPT-3.5-Turbo version 1106,GPT-3.5 Turbo Nov 2023,model,
+GPT-4-Turbo [04/09],GPT-4 Turbo Apr 2024,model,
+GPT-4T,GPT-4 Turbo Apr 2024,model,GPT-4T in May 2024 launch tables = gpt-4-turbo-2024-04-09
+GPT-4-1106,GPT-4 Turbo Nov 2023,model,
+GPT-4-Turbo version 1106 (Chat),GPT-4 Turbo Nov 2023,model,
+GPT-4-Turbo-1106,GPT-4 Turbo Nov 2023,model,
+GPT-4V-Turbo,GPT-4V-Turbo,model,
+GPT-4o 0513,GPT-4o,model,
+GPT-4o 2024-5-13,GPT-4o,model,
+GPT-4o-0327,GPT-4o Mar 2025,model,
+GPT-4o-1120,GPT-4o Nov 2024,model,
+GPT-4o-mini 2024-7-18,GPT-4o mini,model,
+GPT-5.2 Chat (20260210),GPT-5.2 Chat,model,"chat-latest (Instant) variant, not GPT-5.2 Thinking"
+gpt-5.2-chat-latest-20260210,GPT-5.2 Chat 2026-02-10,model,"dated snapshot of gpt-5.2-chat-latest, kept apart from the moving alias"
+GPT-5.3 Instant,GPT-5.3 Instant,model,
+GPT-5.6 Sol Ultra,GPT-5.6 Sol Ultra,model,
+togethercomputer/GPT-JT-6B-v0,GPT-JT-6B-v0,model,
+togethercomputer/GPT-JT-6B-v1,GPT-JT-6B-v1,model,
+togethercomputer/GPT-JT-Moderation-6B,GPT-JT-Moderation-6B,model,
+gpt-live-1 (high),GPT-Live-1,model,
+gpt-live-1-mini,GPT-Live-1 mini,model,
+EleutherAI/gpt-neo-125m,GPT-Neo-125M,model,
+togethercomputer/GPT-NeoXT-Chat-Base-20B,GPT-NeoXT-Chat-Base-20B,model,
+GPT4All 13B Snoozy,GPT4All-13B-Snoozy,model,
+GUI-Owl-1.5 32B,GUI-Owl-1.5-32B,model,
+gui-owl-7b,GUI-Owl-7B,model,
+Gemini Pro 1.0,Gemini 1.0 Pro,model,
+Gemini-1.0-Pro-002 (FC),Gemini 1.0 Pro 002,model,registry Gemini 1.0 Pro is 001
+Gemini 1.0 Pro V,Gemini 1.0 Pro Vision,model,
+google/gemini-1.0-pro-vision-001,Gemini 1.0 Pro Vision,model,
+Gemini Ultra,Gemini 1.0 Ultra,model,
+Gemini Flash,Gemini 1.5 Flash,model,GPT-4o mini launch post (Jul 2024)
+Gemini-1.5-Flash-Preview-0514 (FC),Gemini 1.5 Flash,model,preview-0514 = registry snapshot 0514
+google/gemini-1.5-flash-001-safety-block-none,Gemini 1.5 Flash,model,"gemini-1.5-flash-001 with safety filters off, same weights"
+Gemini-1.5-Pro-Preview-0514 (FC),Gemini 1.5 Pro May 2024,model,
+google/gemini-1.5-pro-001-safety-block-none,Gemini 1.5 Pro May 2024,model,"gemini-1.5-pro-001 with safety filters off, same weights"
+Gemini Pro 1.5,"Gemini 1.5 Pro, snapshot unstated",model,
+Gemini 2.0,Gemini 2.0 (unspecified),model,Grok 3 post; Pro vs Flash unclear
+Gemini 2.0 Flash Experimental,Gemini 2.0 Flash,model,registry alias gemini-2.0-flash-exp
+Gemini 2.0 Pro Experimental,Gemini 2.0 Pro,model,registry snapshot gemini-2.0-pro-exp-02-05
+Gemini 2.5 Pro Experimental (03-25),Gemini 2.5 Pro Mar 2025,model,
+Gemini 3.0 Pro,Gemini 3 Pro,model,
+Gemini-Nano-3B,Gemini Nano-2,model,Nano-2 = 3.25B
+gemini-1.5-flash-8b-exp-0827,Gemini-1.5-Flash-8B-Exp-0827,model,
+gemini-1.5-flash-8b-exp-0924,Gemini-1.5-Flash-8B-Exp-0924,model,"experimental snapshot, no registry row"
+Gemini-1.5-Pro-Exp-0801,Gemini-1.5-Pro-Exp-0801,model,
+Gemini-1.5-Pro-Exp-0827,Gemini-1.5-Pro-Exp-0827,model,
+Gemini-1.5-Pro-Preview-0409 (FC),Gemini-1.5-Pro-Preview-0409,model,
+Gemini-Exp-1121,Gemini-Exp-1121,model,
+Gemma 1.1 2B IT,Gemma 1.1 2B IT,model,
+Gemma 2 PT 27B,Gemma 2 27B,model,registry covers gemma-2-27b and -it
+gemma-2b-27b,Gemma 2 27B,model,typo for gemma-2-27b in Mistral Small 24B card
+Gemma 2 2B Base,Gemma 2 2B PT,model,registry Gemma 2 2B aliases are IT only
+Gemma 2 PT 2B,Gemma 2 2B PT,model,
+Gemma2-2.6B (base),Gemma 2 2B PT,model,2.6B base
+Gemma2-3B 2.6B,Gemma 2 2B PT,model,"OLMo 2 table base, 2.6B"
+Gemma 2 IT 9B,Gemma 2 9B,model,registry covers gemma-2-9b and -it
+Gemma 2 PT 9B,Gemma 2 9B,model,
+Gemma 9B,Gemma 2 9B,model,Command R7B Arabic card (Feb 2025); only 9B Gemma then
+Gemma-2-9B-Ins,Gemma 2 9B,model,
+Gemma2-9B 9.2B,Gemma 2 9B,model,
+Gemma PT 2B,Gemma 2B,model,registry covers gemma-2b and -it
+Gemma-2B 2.0B,Gemma 2B,model,Qwen2 report; Gemma 1 2B
+Gemma 3 IT 12B,Gemma 3 12B,model,
+Gemma 3 12B Base,Gemma 3 12B PT,model,registry Gemma 3 rows are IT
+Gemma 3 PT 12B,Gemma 3 12B PT,model,
+Gemma 3 IT 1B,Gemma 3 1B,model,
+Gemma 3 PT 1B,Gemma 3 1B PT,model,
+Gemma 3 IT 270M,Gemma 3 270M,model,
+Gemma 3 PT 270M,Gemma 3 270M PT,model,
+Gemma 3 IT 27B,Gemma 3 27B,model,
+Gemma 3 27B PT,Gemma 3 27B PT,model,
+Gemma 3 PT 27B,Gemma 3 27B PT,model,
+Gemma 3 IT 4B,Gemma 3 4B,model,
+Gemma 3 4B Base,Gemma 3 4B PT,model,
+Gemma 3 PT 4B,Gemma 3 4B PT,model,
+Gemma 3n E2B IT,Gemma 3n E2B IT,model,
+Gemma 3n E2B PT,Gemma 3n E2B PT,model,
+Gemma 3n E4B IT,Gemma 3n E4B IT,model,registry 'Gemma 3n' not size-specific; not merged
+Gemma 3n E4B PT,Gemma 3n E4B PT,model,
+Gemma 4 12B Unified,Gemma 4 12B Unified,model,
+Gemma4-E2B-it Q4_K_M,Gemma 4 E2B-it Q4_K_M,model,quantized; kept separate
+Gemma4 E4B-it Q4_K_M,Gemma 4 E4B-it Q4_K_M,model,quantized; kept separate
+Gemma PT 7B,Gemma 7B,model,registry covers gemma-7b and -it
+google/gemma-2-2b-jpn-it,Gemma-2-2B-JPN-IT,model,"Japanese variant, not Gemma 2 2B IT"
+Gemma 2 9B IT SimPO,Gemma-2-9B-it-SimPO,model,
+aisingapore/gemma2-9b-cpt-sea-lionv3-instruct,Gemma2-9B-CPT-SEA-LIONv3-Instruct,model,
+Gopher 280B,Gopher (280B),model,
+Granite 3.0 MoE 3.4B 0.8B,Granite 3.0 MoE 3B,model,3.4B total / 0.8B active (granite-3.0-3b-a800m)
+Granite 3.3 8B Instruct,Granite 3.3 8B Instruct,model,
+ibm-granite/granite-3.0-1b-a400m-base,Granite-3.0-1B-A400M-Base,model,
+ibm-granite/granite-3.0-1b-a400m-instruct,Granite-3.0-1B-A400M-Instruct,model,
+ibm-granite/granite-3.0-2b-base,Granite-3.0-2B-Base,model,registry Granite 3.0 2B is the instruct model
+ibm-granite/granite-3.0-3b-a800m-base,Granite-3.0-3B-A800M-Base,model,
+ibm-granite/granite-3.0-3b-a800m-instruct,Granite-3.0-3B-A800M-Instruct,model,
+ibm-granite/granite-3.0-8b-base,Granite-3.0-8B-Base,model,registry Granite 3.0 8B is the instruct model
+ibm-granite/granite-3.1-1b-a400m-base,Granite-3.1-1B-A400M-Base,model,
+ibm-granite/granite-3.1-1b-a400m-instruct,Granite-3.1-1B-A400M-Instruct,model,
+ibm-granite/granite-3.1-2b-base,Granite-3.1-2B-Base,model,registry Granite 3.1 2B is the instruct model
+ibm-granite/granite-3.1-3b-a800m-base,Granite-3.1-3B-A800M-Base,model,
+ibm-granite/granite-3.1-3b-a800m-instruct,Granite-3.1-3B-A800M-Instruct,model,
+ibm-granite/granite-3.1-8b-base,Granite-3.1-8B-Base,model,registry Granite 3.1 8B is the instruct model
+ibm-granite/granite-7b-base,Granite-7B-Base,model,
+ibm-granite/granite-7b-instruct,Granite-7B-Instruct,model,
+Granite-Code-20B-Base,Granite-Code-20B-Base,model,
+Granite-Code-20B-Instruct,Granite-Code-20B-Instruct,model,
+Granite-Code-34B-Base,Granite-Code-34B-Base,model,
+Granite-Code-34B-Instruct,Granite-Code-34B-Instruct,model,
+Granite-Code-3B-Base,Granite-Code-3B-Base,model,
+Granite-Code-3B-Instruct,Granite-Code-3B-Instruct,model,
+Granite-Code-8B-Base,Granite-Code-8B-Base,model,
+Granite-Code-8B-Instruct,Granite-Code-8B-Instruct,model,
+Grok 4 Fast R,Grok 4 Fast,model,reasoning mode
+grok-4-fast-reasoning,Grok 4 Fast,model,
+"Grok 4.20 Beta (Reasoning, 0309)",Grok 4.20,model,registry snapshot grok-4.20-0309-reasoning
+Grok 4.20 Reasoning,Grok 4.20,model,
+grok-4.20-beta-0309-reasoning,Grok 4.20,model,registry snapshot grok-4.20-0309-reasoning
+Grok 4.20 Beta 1,Grok 4.20 Beta 1,model,earlier beta snapshot
+Grok Beta,Grok Beta,model,grok-beta API (Nov 2024)
+guanaco-13b,Guanaco-13B,model,
+Guanaco 33B,Guanaco-33B,model,
+guanaco-7b,Guanaco-7B,model,
+H2O-Oasst-OpenLLaMA-13B,H2O-Oasst-OpenLLaMA-13B,model,
+Hephaestus-8B-Base,Hephaestus-8B-Base,model,
+Hephaestus-8B-IFT,Hephaestus-8B-IFT,model,
+Nous Hermes 3 405B,Hermes 3 405B,model,
+Hermes-2-Pro-Llama-3-70B,Hermes-2-Pro-Llama-3-70B,model,
+Hierarchical Reasoning Model (HRM),Hierarchical Reasoning Model,model,
+Holo3-35B-A3B,Holo3-35B-A3B,model,
+humpback-llama-65b,Humpback-LLaMA-65B,model,
+humpback-llama2-70b,Humpback-Llama2-70B,model,
+Hunyuan Large Vision,Hunyuan-Large-Vision,model,
+Hunyuan Vision 1.5 Thinking,Hunyuan-Vision-1.5-Thinking,model,
+Hy4 Flash,Hy4 Flash,model,
+nvidia/Hymba-1.5B-Base,Hymba-1.5B-Base,model,
+nvidia/Hymba-1.5B-Instruct,Hymba-1.5B-Instruct,model,
+HuggingFaceM4/idefics-80b-instruct,IDEFICS-80B-Instruct,model,registry IDEFICS-80B is the base release
+HuggingFaceM4/idefics-9b-instruct,IDEFICS-9B-Instruct,model,
+HuggingFaceM4/idefics2-8b,Idefics2,model,idefics2-8b
+BAAI/Infinity-Instruct-3M-0613-Llama3-70B,Infinity-Instruct-3M-0613-Llama3-70B,model,
+BAAI/Infinity-Instruct-3M-0613-Mistral-7B,Infinity-Instruct-3M-0613-Mistral-7B,model,
+BAAI/Infinity-Instruct-3M-0625-Llama3-70B,Infinity-Instruct-3M-0625-Llama3-70B,model,
+BAAI/Infinity-Instruct-3M-0625-Llama3-8B,Infinity-Instruct-3M-0625-Llama3-8B,model,
+BAAI/Infinity-Instruct-3M-0625-Mistral-7B,Infinity-Instruct-3M-0625-Mistral-7B,model,
+BAAI/Infinity-Instruct-3M-0625-Qwen2-7B,Infinity-Instruct-3M-0625-Qwen2-7B,model,
+BAAI/Infinity-Instruct-3M-0625-Yi-1.5-9B,Infinity-Instruct-3M-0625-Yi-1.5-9B,model,
+BAAI/Infinity-Instruct-7M-Gen-Llama3_1-70B,Infinity-Instruct-7M-Gen-Llama3_1-70B,model,
+BAAI/Infinity-Instruct-7M-Gen-Llama3_1-8B,Infinity-Instruct-7M-Gen-Llama3_1-8B,model,
+BAAI/Infinity-Instruct-7M-Gen-mistral-7B,Infinity-Instruct-7M-Gen-mistral-7B,model,
+Inkling Small 2,Inkling 2 Small,model,"same model, words reordered"
+InstructPalmyra (30B),InstructPalmyra (30B),model,
+Intern-S1-mini,Intern-S1-mini,model,
+InternLM-7B-Chat,InternLM-Chat-7B,model,registry internlm-7b is base (separate internlm-chat-20b row)
+InternLM-Chat 7B,InternLM-Chat-7B,model,
+InternLM2-1.8B,InternLM2-1.8B,model,
+InternLM2-Chat-20B,InternLM2-20B,model,registry row covers internlm2-20b and -chat
+InternLM2-7B,InternLM2-7B,model,"enhanced base, distinct from InternLM2-Base-7B"
+InternLM2-20B-Base,InternLM2-Base-20B,model,"InternLM2 has Base, (enhanced) and Chat checkpoints"
+InternLM2-Base-20B,InternLM2-Base-20B,model,
+InternLM2-7B-Base,InternLM2-Base-7B,model,
+InternLM2-Base-7B,InternLM2-Base-7B,model,
+internlm/internlm2-chat-1_8b,InternLM2-Chat-1.8B,model,
+InternLM2-Chat-1.8B-SFT,InternLM2-Chat-1.8B-SFT,model,
+InternLM2-Chat-20B-SFT,InternLM2-Chat-20B-SFT,model,
+InternLM2-Chat-7B,InternLM2-Chat-7B,model,
+InternLM2-Chat-7B-SFT,InternLM2-Chat-7B-SFT,model,
+InternLM2-Math-20B,InternLM2-Math-20B,model,
+InternLM2-Math 7B,InternLM2-Math-7B,model,
+InternLM2-Math-Base-20B,InternLM2-Math-Base-20B,model,
+InternLM2-Math-Base-7B,InternLM2-Math-Base-7B,model,
+Internlm2-math-plus-20B,InternLM2-Math-Plus-20B,model,
+InternLM2-Math-Plus 7B,InternLM2-Math-Plus-7B,model,
+Internlm2-math-plus-mixtral8x7B,InternLM2-Math-Plus-Mixtral8x7B,model,
+InternLM2.5-20B,InternLM2.5,model,registry InternLM2.5 row is the 20B base release
+InternLM2.5-1.8B,InternLM2.5-1.8B,model,
+InternLM2.5-1.8B-Chat,InternLM2.5-1.8B-Chat,model,
+InternLM2.5 20B Chat,InternLM2.5-20B-Chat,model,
+InternLM2.5-7B,InternLM2.5-7B,model,
+InternLM2.5-7B-Chat,InternLM2.5-7B-Chat,model,
+InternLM3-8B-Instruct,InternLM3,model,only internlm3-8b-instruct was released
+InternVL3-78B,InternVL3-78B,model,
+InternVL3.5-8B-Instruct,InternVL3.5-8B,model,
+InverseCoder-CL-13B,InverseCoder-CL-13B,model,
+InverseCoder-CL-7B,InverseCoder-CL-7B,model,
+InverseCoder-DS-6.7B,InverseCoder-DS-6.7B,model,
+J1-Grande v1 (17B),J1-Grande v1 (17B),model,
+ai21/j1-grande,J1-Grande v1 (17B),model,HELM j1-grande = J1-Grande v1
+J1-Grande v2 beta (17B),J1-Grande v2 beta (17B),model,
+J1-Jumbo v1 (178B),J1-Jumbo v1 (178B),model,
+ai21/j1-jumbo,J1-Jumbo v1 (178B),model,
+J1-Large v1 (7.5B),J1-Large v1 (7.5B),model,
+ai21/j1-large,J1-Large v1 (7.5B),model,
+stabilityai/japanese-stablelm-base-gamma-7b,Japanese-StableLM-Base-Gamma-7B,model,
+stabilityai/japanese-stablelm-instruct-gamma-7b,Japanese-StableLM-Instruct-Gamma-7B,model,
+jina-chat,Jina Chat,model,
+Jurassic-2 Grande (17B),Jurassic-2 Grande (17B),model,
+ai21/j2-grande,Jurassic-2 Grande (17B),model,
+ai21/j2-jumbo,Jurassic-2 Jumbo,model,
+Jurassic-2 Large (7.5B),Jurassic-2 Large (7.5B),model,
+ai21/j2-large,Jurassic-2 Large (7.5B),model,
+K2-Instruct-0711,Kimi K2,model,0711 = registry snapshot
+K2 0905,Kimi K2 Sep 2025,model,
+K2-Instruct-0905,Kimi K2 Sep 2025,model,
+K2 Thinking,Kimi K2 Thinking,model,
+kimi-k2.5-instant,Kimi K2.5,model,"instant = non-thinking mode, registry alias Kimi K2.5 (instant)"
+Kimi-K2.6 1T-A32B,Kimi K2.6,model,
+Kimi K2 Base,Kimi-K2-Base,model,
+kimi-vl-a3b,Kimi-VL-A3B,model,Instruct or Thinking not stated
+Kimi-VL-A3B-Instruct,Kimi-VL-A3B-Instruct,model,registry Kimi-VL row ambiguous (dated 2506)
+Kimi-VL-A3B-Thinking,Kimi-VL-A3B-Thinking,model,
+Kimi-VL-Thinking-A3B,Kimi-VL-A3B-Thinking,model,
+Kimi-VL-A3B-Thinking-2506,Kimi-VL-A3B-Thinking-2506,model,
+Koala 13B,Koala-13B,model,
+KwaiCoder-23B-A4B-v1,KwaiCoder-23B-A4B-v1,model,
+LLaMA-1 RFT 13B,LLaMA-1 RFT 13B,model,
+LLaMA-1 RFT 7B,LLaMA-1 RFT 7B,model,
+Llama 1 13B,LLaMA-13B,model,
+togethercomputer/LLaMA-2-7B-32K,LLaMA-2-7B-32K,model,"Together long-context continued pretraining, not Llama 2 7B"
+Salesforce/LLaMA-3-8B-SFR-Iterative-DPO-R,LLaMA-3-8B-SFR-Iterative-DPO-R,model,
+LLaMA 1 33B,LLaMA-33B,model,
+huggingface/llama-30b,LLaMA-33B,model,huggyllama/llama-30b is the 32.5B LLaMA-1 model
+Llama 1 65B,LLaMA-65B,model,
+Llama 1 7B,LLaMA-7B,model,
+TencentARC/LLaMA-Pro-8B,LLaMA-Pro-8B,model,
+TencentARC/LLaMA-Pro-8B-Instruct,LLaMA-Pro-8B-Instruct,model,
+LLaMA2 SFT 7B,LLaMA2 SFT 7B,model,
+LLaVA-OV2-8B,LLaVA-OneVision-2-8B,model,
+LaMDA 137B,LaMDA,model,
+Lemur-chat-70b,Lemur-Chat-70B,model,
+Ling-flash base-2.0,Ling-flash-base-2.0,model,
+Lingma SWE-GPT 72b (v0918),Lingma SWE-GPT 72B,model,key mixes v0918 and v0925
+Lingma SWE-GPT 7b (v0918),Lingma SWE-GPT 7B,model,key mixes v0918 and v0925
+LLAMA 2-CHAT 13B (8-shot),Llama 2-13B,model,registry covers base+chat
+LLAMA 2-CHAT 70B (8-shot),Llama 2-70B,model,
+LLAMA 2-CHAT 7B (8-shot),Llama 2-7B,model,
+Llama2-7B 6.7B,Llama 2-7B,model,
+Llama 2-Chat 34B,Llama 2-Chat 34B,model,unreleased paper model; registry Llama 2-34B is base
+Llama 3 400B,Llama 3 400B (early snapshot),model,"Claude 3.5 Sonnet table, pre-release checkpoint"
+Llama-3-70B-Base,Llama 3-70B,model,registry aliases include Meta-Llama-3-70B (base)
+Llama3-Instruct 70B 70B,Llama 3-70B,model,
+Llama3-chat-70b,Llama 3-70B,model,registry row covers base and instruct
+Llama-3-8B-Base,Llama 3-8B,model,registry aliases include Meta-Llama-3-8B (base)
+Llama-3-8B-Ins,Llama 3-8B,model,
+Llama3-chat-8b,Llama 3-8B,model,registry row covers base and instruct
+Llama 3-V 405B,Llama 3-V 405B,model,
+Llama 3-V 70B,Llama 3-V 70B,model,
+Llama 3-V 8B,Llama 3-V 8B,model,
+Llama 3.1 1B,Llama 3.1 1B (OLMo 2 card),model,"OLMo 2 1B cards; really Llama 3.2 1B, mixed base+SFT tables"
+Llama 3.1 8B Base,Llama 3.1 8B Base,model,registry Llama 3.1-8B aliases are Instruct only
+Llama3.1-8B 8.0B,Llama 3.1 8B Base,model,OLMo 2 base-model comparison
+Meta-Llama-3.1-8B,Llama 3.1 8B Base,model,Falcon base tables
+LLaMA-3.1 405B Base,Llama 3.1-405B,model,registry aliases include base Llama-3.1-405B
+Llama 3 405B,Llama 3.1-405B,model,Llama 3 Herd paper / Qwen2.5 / Grok tables: '405B' is Llama 3.1 (no Llama 3 405B exists)
+Meta-Llama-3.1-405B-Instruct-Turbo,Llama 3.1-405B,model,Together instruct-turbo (registry has meta/llama-3.1-405b-instruct-turbo alias)
+Meta-Llama-3.1-70B-Instruct-Turbo,Llama 3.1-70B,model,
+Llama-3.1-8B-Ins,Llama 3.1-8B,model,
+Meta-Llama-3.1-8B-Instruct-Turbo,Llama 3.1-8B,model,
+Llama3.2-11B-Inst.,Llama 3.2 11B,model,
+meta/llama-3.2-11b-vision-instruct-turbo,Llama 3.2 11B,model,
+Llama 3.2 1B bf16 (instruct),Llama 3.2 1B,model,
+Llama-3.2-1B 1.24B,Llama 3.2 1B Base,model,Falcon-E base-model card
+Llama 3.2 1B QLoRA (instruct),Llama 3.2 1B QLoRA,model,
+Llama 3.2 1B Spin Quant (instruct),Llama 3.2 1B SpinQuant,model,
+Llama 3.2 1B Vanilla PTQ (instruct),Llama 3.2 1B Vanilla PTQ,model,
+LLaMA 3.2 3B 3.2B 3.2B,Llama 3.2 3B,model,Phi table compares instruct models
+Llama 3.2 3B bf16 (instruct),Llama 3.2 3B,model,
+Llama-3.2-3B-Ins,Llama 3.2 3B,model,
+Llama 3.2 3B Base,Llama 3.2 3B Base,model,registry Llama 3.2 3B aliases are Instruct only
+Llama 3.2 3B QLoRA (instruct),Llama 3.2 3B QLoRA,model,
+Llama 3.2 3B Spin Quant (instruct),Llama 3.2 3B SpinQuant,model,
+Llama 3.2 3B Vanilla PTQ (instruct),Llama 3.2 3B Vanilla PTQ,model,
+meta/llama-3.2-90b-vision-instruct-turbo,Llama 3.2 90B,model,
+llama4-maverick-17b-instruct,Llama 4 Maverick,model,
+llama4-maverick-instruct-basic,Llama 4 Maverick,model,Fireworks serving id
+Llama4-Maverick 400B Base,Llama 4 Maverick Base,model,
+Llama4-Maverick-Base,Llama 4 Maverick Base,model,
+Llama-3\_1-Nemotron Nano(8B) V1,Llama Nemotron Nano 8B,model,
+Llama-Nemotron-Nano-v1 (8B),Llama Nemotron Nano 8B,model,
+togethercomputer/Llama-2-7B-32K-Instruct,Llama-2-7B-32K-Instruct,model,
+llama-2-chat-7b-evol70k-neft,Llama-2-Chat-7B-Evol70k-NEFT,model,
+Llama-3-70B-Synthia-v3.5,Llama-3-70B-Synthia-v3.5,model,
+nvidia/Llama-3.1-Minitron-4B-Depth-Base,Llama-3.1-Minitron-4B-Depth-Base,model,registry Llama-3.1-Minitron-4B does not say depth or width
+Llama-3.1-Nemotron-70B-Instruct-HF,Llama-3.1-Nemotron-70B-Instruct,model,
+Nemotron Llama 3.1 70B,Llama-3.1-Nemotron-70B-Instruct,model,
+Llama-3.1-Nemotron-70B-Reward,Llama-3.1-Nemotron-70B-Reward,model,
+Llama-3.1-Nemotron-Nano-8B-v1,Llama-3.1-Nemotron-Nano-8B-v1,model,
+allenai/Llama-3.1-Tulu-3-8B-RM,Llama-3.1-Tulu-3-8B-RM,model,
+Llama 2 70B SteerLM Chat,Llama2-70B-SteerLM-Chat,model,
+nvidia/Llama3-ChatQA-1.5-70B,Llama3-ChatQA-1.5-70B,model,
+nvidia/Llama3-ChatQA-1.5-8B,Llama3-ChatQA-1.5-8B,model,
+Llama3-SWE-RL-70B,Llama3-SWE-RL-70B,model,
+aisingapore/llama3.1-8b-cpt-sea-lionv3-instruct,Llama3.1-8B-CPT-SEA-LIONv3-Instruct,model,
+Llama3.2-1.2B,Llama3.2-1.2B (Falcon-H1 paper),model,mixed base+instruct rows
+AlephAlpha/luminous-base,Luminous Base,model,
+AlephAlpha/luminous-extended,Luminous Extended,model,
+AlephAlpha/luminous-supreme,Luminous Supreme,model,
+MCTS-Refine-7B,MCTS-Refine-7B,model,
+mosaicml/mpt-instruct-30b,MPT-30B,model,registry aliases include mpt-30b-instruct
+MPT-instruct 7B,MPT-7B,model,registry aliases include mpt-7b-instruct
+Magicoder-S-CL-7B,Magicoder-S-CL-7B,model,
+Magicoder-S-DS-6.7B,Magicoder-S-DS-6.7B,model,
+Magistral Medium 1.0,Magistral Medium 1.1,model,registry row snapshot magistral-medium-2506 is actually Magistral Medium 1.0
+Magistral Small,Magistral Small 1.0,model,all rows are magistral-small-2506
+SFT + RL (Magistral Small),Magistral Small SFT+RL ablation,model,
+marin-community/marin-8b-instruct,Marin-8B-Instruct,model,
+Math-Qwen-Chat 14B,Math-Qwen-Chat 14B,model,
+Math-Qwen-Chat 7B,Math-Qwen-Chat 7B,model,
+MT-NLG 530B,Megatron-Turing NLG 530B,model,
+ibm/merlinite-7b,Merlinite-7B,model,
+MetaMath-Llemma-34B,MetaMath-Llemma-34B,model,
+TencentARC/MetaMath-Mistral-Pro,MetaMath-Mistral-Pro,model,
+MiMo-7B-RL,MiMo-7B-RL,model,
+MiMo-Embodied-7B,MiMo-Embodied-7B,model,
+Minerva 540B,Minerva (540B),model,
+Minerva 62B,Minerva 62B,model,
+MiniCPM,MiniCPM,model,
+MiniCPM-2,MiniCPM-2,model,
+MiniCPM-2B 2.4B,MiniCPM-2B,model,
+MiniCPM3-4B,MiniCPM3-4B,model,
+minimax-2.1,MiniMax-M2.1,model,
+minimax-2.5,MiniMax-M2.5,model,
+MiniMax M2.7 Highspeed,MiniMax-M2.7,model,highspeed endpoint serves the same weights faster
+MiniMax-2.7 230B-A10B,MiniMax-M2.7,model,230B-A10B matches
+MiniMax M3.1 Flash,MiniMax-M3.1-Flash,model,
+MiniMax M3.1 Flash high,MiniMax-M3.1-Flash,model,
+MiniMax-M4,MiniMax-M4,model,
+Mistral-3B,Ministral 3B,model,Phi tables 'Mistral-3B' = ministral-3b-2410
+Mistral-8B-2410,Ministral 8B,model,
+Ministral 3B Base,Ministral-3B-Base-2410,model,
+Ministral 8B Base,Ministral-8B-Base-2410,model,
+nvidia/Minitron-4B-Base,Minitron 4B,model,registry row is the base release
+nvidia/Minitron-8B-Base,Minitron 8B,model,registry row is the base release
+Mistral 7B Base,Mistral 7B,model,unversioned base row in Ministral card -> unversioned registry row
+Mistral-7B 7.3B,Mistral 7B,model,unversioned
+Mistral-Large2 Instruct,Mistral Large 2,model,
+Mistral Large 4 high,Mistral Large 4,model,
+Mistral Nemo 12B (base),Mistral NeMo,model,registry covers Base and Instruct 2407
+Mistral-Nemo-12B-Ins-2407,Mistral NeMo,model,
+Mistral-Nemo-12B-Instruct,Mistral NeMo,model,
+Mistral-Nemo-12B-instruct-2407,Mistral NeMo,model,
+Mistral Small 24B,Mistral Small 24B (OLMo 2 tables),model,mixed base+instruct rows
+Small 3.1 24B Instruct,Mistral Small 3.1,model,
+Small 3.2 24B Instruct,Mistral Small 3.2,model,
+Mistral-Small-Instruct-2409,Mistral Small v24.09,model,
+Mistral 7B Instruct,Mistral-7B-Instruct (unspecified version),model,
+Mistral-Large-3 675B-Base-2512,Mistral-Large-3-675B-Base-2512,model,
+nvidia/Mistral-NeMo-Minitron-8B-Base,Mistral-NeMo-Minitron-8B-Base,model,
+Mistral-NeMo-Minitron-8B-Instruct,Mistral-NeMo-Minitron-8B-Instruct,model,
+TencentARC/Mistral_Pro_8B_v0.1,Mistral-Pro-8B-v0.1,model,
+Mistral-Small-24B-Base,Mistral-Small-24B-Base-2501,model,
+mistralai/Mistral-Small-24B-Base-2501,Mistral-Small-24B-Base-2501,model,
+Small 3.1 24B Base,Mistral-Small-3.1-24B-Base-2503,model,
+MistralHermes-CodePro-7B-v1,MistralHermes-CodePro-7B-v1,model,
+Mistral 8x22B Instruct v0.1,Mixtral 8x22B,model,
+Mixtral 8x22B Inst.,Mixtral 8x22B,model,registry covers base+instruct
+Mixtral-8x22B-Base,Mixtral 8x22B,model,
+Mixtral,Mixtral 8x7B,model,both rows are 8x7B
+Mixtral 8x7B 13B,Mixtral 8x7B,model,
+Mixtral 8x7B Chat,Mixtral 8x7B,model,
+Mixtral 8x7B-Instruct,Mixtral 8x7B,model,
+mistralai/mixtral-8x7b-32kseqlen,Mixtral 8x7B,model,original 32k-seqlen release of Mixtral 8x7B base
+mistral-community/mixtral-8x22B-v0.3,Mixtral-8x22B-v0.3,model,"extended-vocab base re-release, not v0.1"
+Molmo 2 8B,Molmo 2 8B,model,
+Moonlight,Moonlight-16B-A3B,model,
+Muse Ember 1.1,Muse Ember 1.1,model,registry Muse Ember is 1.0
+NNetNav,NNetNav,model,
+NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,NVIDIA-Nemotron-3-Nano-30B-A3B-Base,model,
+NVIDIA-Nemotron-3-Nano-4B-BF16,NVIDIA-Nemotron-3-Nano-4B,model,
+Nemotron-3 Nano-4B BF16,NVIDIA-Nemotron-3-Nano-4B,model,
+Nemotron-3 Nano-4B Q4_K_M,NVIDIA-Nemotron-3-Nano-4B Q4_K_M,model,quantized
+NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),NVIDIA-Nemotron-3.5-Super-VL-120B-A12B,model,
+Nemotron-Nano-v2-12B,NVIDIA-Nemotron-Nano-12B-v2,model,
+N-Nano-V2 12B Base,NVIDIA-Nemotron-Nano-12B-v2-Base,model,
+N-Nano-V2 9B Base,NVIDIA-Nemotron-Nano-9B-v2-Base,model,
+Nanbeige2-16B-Chat,Nanbeige2-16B-Chat,model,
+Nemotron 3 Nano 4B max,Nemotron 3 Nano 4B,model,max = reasoning effort
+Nemotron 3 Nano Omni,Nemotron 3 Nano Omni,model,
+Nemotron 3 Nano,Nemotron 3-Nano-30B-A3B,model,
+Nemotron 3.5 Bolt 74B-A9B (BF16),Nemotron 3.5 Bolt 74B-A9B,model,
+Nemotron 3.5 Bolt 74B-A9B-24GB (IQ2),Nemotron 3.5 Bolt 74B-A9B IQ2,model,quantized
+Nemotron-3.5 Bolt-E4B-4GB Q4_K_M,Nemotron 3.5 Bolt E4B Q4_K_M,model,quantized
+Nemotron 3.5 Lightning 30B-A3B-BF16,Nemotron 3.5 Lightning,model,
+Nemotron 3.5 Super VL,Nemotron 3.5 Super VL,model,
+Nemotron 3.5 Super VL medium,Nemotron 3.5 Super VL,model,
+Nemotron 3.5 SuperGA BF16,Nemotron 3.5 SuperGA,model,
+Nemotron Nano VL V2,Nemotron Nano VL V2,model,
+Nemotron-3 Super 120B-A12B (base),Nemotron-3 Super 120B-A12B (mixed base),model,mixed base+post-trained rows; not merged with registry Nemotron 3 Super
+Nemotron-3-Ultra 550B-A55B-Base,Nemotron-3-Ultra-550B-A55B-Base,model,
+Nemotron-3.5-Bolt-E2B BF16,Nemotron-3.5-Bolt-E2B,model,
+Nemotron-3.5-Bolt-E2B Q4_K_M,Nemotron-3.5-Bolt-E2B Q4_K_M,model,quantized
+Nemotron-4-340B-Reward,Nemotron-4-340B-Reward,model,
+Nemotron-Cascade-2-30B-A3B,Nemotron-Cascade-2-30B-A3B,model,
+Nemotron-Cascade-8B,Nemotron-Cascade-8B,model,
+Nemotron-Cascade-8B-Thinking,Nemotron-Cascade-8B-Thinking,model,
+Nemotron-H 47B Reasoning,Nemotron-H-47B-Reasoning,model,registry Nemotron-H 47B is the base model
+Nemotron-H 8B Reasoning,Nemotron-H-8B-Reasoning,model,
+Nemotron-Mini-4B-Instruct,Nemotron-Mini-4B-Instruct,model,
+Nemotron-Nano9B-v2-Japanese,Nemotron-Nano-9B-v2-Japanese,model,
+Nemotron-Orchestrator-8B,Nemotron-Orchestrator-8B,model,
+Nemotron-Research-Reasoning-Qwen-1.5B,Nemotron-Research-Reasoning-Qwen-1.5B,model,
+Nemotron-Research-Reasoning-Qwen-1.5B-BroRL,Nemotron-Research-Reasoning-Qwen-1.5B-BroRL,model,
+Nemotron-Research-Reasoning-Qwen-1.5B-v2,Nemotron-Research-Reasoning-Qwen-1.5B-v2,model,
+Nous-Hermes-13B,Nous-Hermes-13B,model,
+Nous Hermes 2 Mixtral 8x7B DPO,Nous-Hermes-2-Mixtral-8x7B-DPO,model,
+NTQAI/Nxcode-CQ-7B-orpo,Nxcode-CQ-7B-orpo,model,
+oasst-pythia-12b,OASST-Pythia-12B,model,
+oasst-rlhf-llama-33b,OASST-RLHF-LLaMA-33B,model,
+oasst-sft-llama-33b,OASST-SFT-LLaMA-33B,model,
+oasst-sft-pythia-12b,OASST-SFT-Pythia-12B,model,
+OCR-Qwen-32B-Instruct,OCR-Qwen-32B-Instruct,model,
+OLMo 7B April 2024,OLMo 1.7-7B,model,OLMo 7B April 2024 = OLMo 1.7 7B
+OLMo-0424-7B,OLMo 1.7-7B,model,
+OLMo-2-32B-0325-Instruct,OLMo 2 32B,model,
+OLMo 2 13B Instruct,OLMo 2 Furious 13B,model,registry alias OLMo-2-1124-13B-Instruct
+OLMo-2-13B-1124-Instruct,OLMo 2 Furious 13B,model,
+OLMo-1B (0724) 1.3B,OLMo-1B-0724-hf,model,
+OLMo-2-0325-32B,OLMo-2-0325-32B,model,base; registry OLMo 2 32B is Instruct
+OLMo 2 32B DPO,OLMo-2-0325-32B-DPO,model,
+OLMo-2-32B-0325-DPO,OLMo-2-0325-32B-DPO,model,
+OLMo 2 32B SFT,OLMo-2-0325-32B-SFT,model,
+OLMo-2-32B-0325-SFT,OLMo-2-0325-32B-SFT,model,
+OLMo 2 1B,OLMo-2-0425-1B,model,
+OLMo 2 1B DPO,OLMo-2-0425-1B-DPO,model,
+OLMo 2 1B Instruct,OLMo-2-0425-1B-Instruct,model,
+OLMo 2 1B SFT,OLMo-2-0425-1B-SFT,model,
+OLMo 2 13B,OLMo-2-1124-13B,model,base
+OLMo-2-1124-13B,OLMo-2-1124-13B,model,base; registry OLMo 2 Furious 13B is Instruct
+OLMo 2 1124 13B DPO,OLMo-2-1124-13B-DPO,model,
+OLMo 2 13B DPO,OLMo-2-1124-13B-DPO,model,
+OLMo 2 1124 13B SFT,OLMo-2-1124-13B-SFT,model,
+OLMo 2 13B SFT,OLMo-2-1124-13B-SFT,model,
+OLMo 2 7B,OLMo-2-1124-7B,model,base
+OLMo-2-1124-7B,OLMo-2-1124-7B,model,
+OLMo 2 1124 7B DPO,OLMo-2-1124-7B-DPO,model,
+OLMo 2 7B DPO,OLMo-2-1124-7B-DPO,model,
+OLMo 2 1124 7B Inst.,OLMo-2-1124-7B-Instruct,model,registry 'OLMo 2 Furious 7B' base/instruct unclear
+OLMo 2 7B Instruct,OLMo-2-1124-7B-Instruct,model,
+OLMo-2-7B-1124-Instruct,OLMo-2-1124-7B-Instruct,model,
+OLMo 2 1124 7B SFT,OLMo-2-1124-7B-SFT,model,
+OLMo 2 7B SFT,OLMo-2-1124-7B-SFT,model,
+OLMo-7B-0424-Instruct,OLMo-7B-0424-Instruct,model,
+OLMo 7B 0724 Inst.,OLMo-7B-0724-Instruct,model,
+OLMo-7B (0724) 6.9B,OLMo-7B-0724-hf,model,
+OLMoE-1B-7B-0924 1.3B,OLMoE,model,0924 base = registry OLMoE (2024-09-03)
+allenai/OLMoE-1B-7B-0924,OLMoE,model,
+OLMoE-1B-7B 1.3B,OLMoE-1B-7B (unspecified),model,
+OLMoE-1B-7B-0125 1.3B,OLMoE-1B-7B-0125,model,
+OLMoE-1B-7B-0125-DPO,OLMoE-1B-7B-0125-DPO,model,
+OLMoE-1B-7B-0125-Instruct,OLMoE-1B-7B-0125-Instruct,model,
+OLMoE-1B-7B-0125-SFT,OLMoE-1B-7B-0125-SFT,model,
+OLMoE 1B 7B 0924 Inst.,OLMoE-1B-7B-0924-Instruct,model,
+OLMoE-1B-7B-0924-SFT,OLMoE-1B-7B-0924-SFT,model,
+facebook/opt-iml-max-1.3b,OPT-IML-Max-1.3B,model,
+OPT-IML-Max 30B,OPT-IML-Max-30B,model,
+Olmo 3 Think 32B,Olmo 3 32B Think,model,registry 'Olmo 3' row variant unclear
+Olmo3 Instruct 7B,Olmo 3 7B Instruct,model,not the Think model
+Olmo 3 Think 7B,Olmo 3 7B Think,model,
+Olmo 3.1 32B Instruct,Olmo 3.1 32B Instruct,model,not the Think model
+Olmo 3 Think 32B DPO,Olmo-3-32B-Think-DPO,model,
+Olmo 3 Think 32B SFT,Olmo-3-32B-Think-SFT,model,
+Olmo 3 Instruct 7B DPO,Olmo-3-7B-Instruct-DPO,model,
+Olmo 3 Instruct 7B SFT,Olmo-3-7B-Instruct-SFT,model,
+Olmo 3 Think 7B DPO,Olmo-3-7B-Think-DPO,model,
+Olmo 3 Think 7B SFT,Olmo-3-7B-Think-SFT,model,
+Olmo 3.1 32B Instruct DPO,Olmo-3.1-32B-Instruct-DPO,model,
+Olmo 3.1 32B Instruct SFT,Olmo-3.1-32B-Instruct-SFT,model,
+OlympicCoder-32B,OlympicCoder-32B,model,
+OlympicCoder-7B,OlympicCoder-7B,model,
+OpenAssistant-LLaMA-30B,OpenAssistant-LLaMA-30B,model,
+OpenAssistant Pythia 12B,OpenAssistant-Pythia-12B,model,
+openbuddy-falcon-40b-v9,OpenBuddy-Falcon-40B-v9,model,
+openbuddy-falcon-7b-v6,OpenBuddy-Falcon-7B-v6,model,
+openbuddy-llama-30b-v7.1,OpenBuddy-LLaMA-30B-v7.1,model,
+openbuddy-llama-65b-v8,OpenBuddy-LLaMA-65B-v8,model,
+openbuddy-llama2-13b-v11.1,OpenBuddy-Llama2-13B-v11.1,model,
+openbuddy-llama2-70b-v10.1,OpenBuddy-Llama2-70B-v10.1,model,
+opencua-32b,OpenCUA-32B,model,
+opencua-72b-preview,OpenCUA-72B-Preview,model,
+opencua-7b,OpenCUA-7B,model,
+opencua-a3b,OpenCUA-A3B,model,
+opencua-qwen2-7b,OpenCUA-Qwen2-7B,model,
+OpenChat 3.5,OpenChat-3.5,model,mkey merges openchat-3.5 and 0106 (parentheses stripped)
+OpenChat-3.5-7B-0106,OpenChat-3.5-0106,model,
+openchat-3.5-0106,OpenChat-3.5-0106,model,
+OpenChat-3.6-8B-20240522,OpenChat-3.6-8B-20240522,model,
+openchat-v2-13b,OpenChat-v2-13B,model,
+openchat-v2-w-13b,OpenChat-v2-W-13B,model,
+openchat-v3.1-13b,OpenChat-v3.1-13B,model,
+openchat8192-13b,OpenChat8192-13B,model,
+OpenCodeInterpreter-DS-1.3B,OpenCodeInterpreter-DS-1.3B,model,
+OpenCodeInterpreter-DS-33B,OpenCodeInterpreter-DS-33B,model,
+OpenCodeInterpreter-DS-6.7B,OpenCodeInterpreter-DS-6.7B,model,
+OpenCoder-1.5B-Instruct,OpenCoder-1.5B-Instruct,model,
+OpenCoder-8B-Base,OpenCoder-8B-Base,model,
+OpenCoder-8B-Instruct,OpenCoder-8B-Instruct,model,
+opencoderplus-15b,OpenCoderPlus-15B,model,
+OpenHermes-2.5-Code-290k-13B,OpenHermes-2.5-Code-290k-13B,model,
+OpenHermes 2.5 Mistral 7B,OpenHermes-2.5-Mistral-7B,model,
+Openllama-3B,OpenLLaMA-3B,model,
+nvidia/OpenMath-Mistral-7B-v0.1-hf,OpenMath-Mistral-7B-v0.1,model,
+OpenMath-Nemotron-1.5B CoT,OpenMath-Nemotron-1.5B,model,CoT mode
+OpenMath-Nemotron-1.5B TIR,OpenMath-Nemotron-1.5B TIR,model,tool-integrated reasoning mode kept separate
+OpenMath-Nemotron-14B,OpenMath-Nemotron-14B,model,
+OpenMath-Nemotron-14B CoT,OpenMath-Nemotron-14B,model,CoT mode
+OpenMath-Nemotron-14B TIR,OpenMath-Nemotron-14B TIR,model,tool-integrated reasoning mode kept separate
+OpenMath-Nemotron-14B-MIX (kaggle),OpenMath-Nemotron-14B-Kaggle,model,
+OpenMath-Nemotron-32B CoT,OpenMath-Nemotron-32B,model,CoT mode
+OpenMath-Nemotron-32B TIR,OpenMath-Nemotron-32B TIR,model,tool-integrated reasoning mode kept separate
+OpenMath-Nemotron-7B,OpenMath-Nemotron-7B,model,
+OpenMath-Nemotron-7B CoT,OpenMath-Nemotron-7B,model,CoT mode
+OpenMath-Nemotron-7B TIR,OpenMath-Nemotron-7B TIR,model,tool-integrated reasoning mode kept separate
+nvidia/OpenMath2-Llama3.1-8B,OpenMath2-Llama3.1-8B,model,
+qwen/openr1-distill-7b-math,OpenR1-Distill-7B-Math,model,
+qwen/openr1-distill-qwen3-1.7b-math,OpenR1-Distill-Qwen3-1.7B-Math,model,
+OpenReasoning Nemotron 7B,OpenReasoning-Nemotron-7B,model,
+OpenThinker2-32B,OpenThinker2-32B,model,
+OpenThinker3-7B,OpenThinker3-7B,model,
+Optimus Alpha,Optimus Alpha,model,stealth model (later GPT-4.1); kept separate
+microsoft/Orca-2-7b,Orca-2-7B,model,
+PaLM 8B,PaLM 8B,model,
+google/text-bison@001,PaLM-2 Bison,model,text-bison@001
+google/text-unicorn@001,PaLM-2 Unicorn,model,text-unicorn@001
+PaLM-Coder 540B,PaLM-Coder 540B,model,
+PaLM-cont 62B,PaLM-cont 62B,model,
+google/paligemma-3b-mix-224,PaliGemma-3B-Mix-224,model,"PaliGemma 1, not PaliGemma 2"
+google/paligemma-3b-mix-448,PaliGemma-3B-Mix-448,model,"PaliGemma 1, not PaliGemma 2"
+writer/palmyra-fin,Palmyra Fin,model,
+writer/palmyra-instruct-30,Palmyra Instruct 30,model,
+writer/palmyra-med,Palmyra Med,model,
+writer/palmyra-vision-003,Palmyra Vision 003,model,
+Palmyra X (43B),Palmyra X,model,
+Palmyra X V2 (33B),Palmyra X V2,model,
+Palmyra X V3 (72B),Palmyra X V3,model,relation to registry 'Palmyra X 003' unconfirmed
+writer/palmyra-x5,Palmyra X5,model,
+Phi-2 2.5B,Phi-2,model,
+phi-2-2.7B,Phi-2,model,
+phi-2-sft,Phi-2-SFT,model,
+Phi-3 Vision,Phi-3-Vision-128K-Instruct,model,
+Phi-3 Vision-128K-In,Phi-3-Vision-128K-Instruct,model,
+Phi 3.5-MoE 42B 6.6B,Phi-3.5-MoE,model,
+Phi-3.5 Mini-Ins,Phi-3.5-mini,model,
+Phi-3.5 Vision,Phi-3.5-vision-instruct,model,
+Phi-3.5-vision-ins,Phi-3.5-vision-instruct,model,
+Phi-4 mini-Ins,Phi-4 Mini,model,
+Phi-4-Multimodal 5.6B,Phi-4-Multimodal,model,
+Phi-4-mm-instruct,Phi-4-Multimodal,model,
+Phi-4-multimodal-ins,Phi-4-Multimodal,model,
+Phi-4-Reasoning-Plus-14B,Phi-4-Reasoning-plus,model,
+Phi4-mini-Flash-Reasoning (3.8B),Phi-4-mini-flash-reasoning,model,
+Phi-4-mini-reasoning (3.8B),Phi-4-mini-reasoning,model,
+Phi-4-reasoning-vision-15B,Phi-4-reasoning-vision-15B,model,
+Phi-4-reasoning-vision-15B - force nothink,Phi-4-reasoning-vision-15B,model,no-think mode
+Phi-4-reasoning-vision-15B - force thinking,Phi-4-reasoning-vision-15B,model,thinking mode
+Phi-mini-MoE 7.6B 2.4B,Phi-mini-MoE,model,
+Phi-tiny-MoE 3.8B 1.1B,Phi-tiny-MoE,model,
+Phind-CodeLlama-34B-v2,Phind-CodeLlama-34B-v2,model,
+platolm-7b,PlatoLM-7B,model,
+ibm/PowerLM-3b,PowerLM-3B,model,
+EleutherAI/pythia-1.3b,Pythia-1.3B (legacy),model,
+EleutherAI/pythia-1.4b-deduped,Pythia-1.4B-deduped,model,
+pythia-12b-mix-sft,Pythia-12B-Mix-SFT,model,
+EleutherAI/pythia-12b-deduped,Pythia-12B-deduped,model,
+eleutherai/pythia-12b-v0,Pythia-12B-v0,model,
+EleutherAI/pythia-160m-deduped,Pythia-160M-deduped,model,
+EleutherAI/pythia-1b-deduped,Pythia-1B-deduped,model,
+Pythia-1B 1.1B,Pythia-1b,model,
+EleutherAI/pythia-2.7b,Pythia-2.7B (legacy),model,
+EleutherAI/pythia-2.8b-deduped,Pythia-2.8B-deduped,model,
+EleutherAI/pythia-410m-deduped,Pythia-410M-deduped,model,
+EleutherAI/pythia-6.7b,Pythia-6.7B (legacy),model,
+EleutherAI/pythia-6.9b-deduped,Pythia-6.9B-deduped,model,
+EleutherAI/pythia-70m-deduped,Pythia-70M-deduped,model,
+togethercomputer/Pythia-Chat-Base-7B,Pythia-Chat-Base-7B,model,
+Python-Code-13B,Python-Code-13B,model,
+QED-Nano,QED-Nano,model,
+QVQ-72B,QVQ,model,QVQ-72B-Preview
+QVQ-72B Preview,QVQ,model,registry QVQ is the 72B preview
+Quasar Alpha,Quasar Alpha,model,stealth model (later GPT-4.1); kept separate
+Qwen QwQ 32B,QwQ-32B,model,
+Qwen 3.8 Max high,Qwen 3.8 Max,model,
+QWEN-CHAT 1.8B (0-shot),Qwen-1.8B-Chat,model,registry Qwen-1_8B is the base model
+Qwen-1.8B-Chat (BF16),Qwen-1.8B-Chat,model,
+QWEN-CHAT 14B (0-shot),Qwen-14B,model,registry covers Qwen-14B-Chat
+QWEN-CHAT 7B (0-shot),Qwen-7B,model,registry covers Qwen-7B-Chat
+Qwen-Drive-1.0-SFT,Qwen-Drive-1.0-SFT,model,
+Qwen-VL-Plus,Qwen-VL-Plus,model,
+Qwen/Qwen1.5-0.5B,Qwen1.5-0.5B,model,
+Qwen1.5-0.5B 0.3B,Qwen1.5-0.5B,model,Qwen base table (0.3B non-embedding)
+Qwen/Qwen1.5-0.5B-Chat,Qwen1.5-0.5B-Chat,model,
+Qwen/Qwen1.5-1.8B,Qwen1.5-1.8B,model,
+Qwen1.5-1.8B 1.2B,Qwen1.5-1.8B,model,
+Qwen/Qwen1.5-1.8B-Chat,Qwen1.5-1.8B-Chat,model,
+Qwen/Qwen1.5-4B,Qwen1.5-4B,model,
+Qwen1.5-4B 3.1B,Qwen1.5-4B,model,
+Qwen/Qwen1.5-4B-Chat,Qwen1.5-4B-Chat,model,
+Qwen-1.5-chat-72b,Qwen1.5-72B,model,registry row is the chat model
+Qwen/Qwen1.5-MoE-A2.7B,Qwen1.5-MoE-A2.7B,model,
+Qwen1.5-3B-14B,Qwen1.5-MoE-A2.7B,model,OLMoE base table: 2.7B active / 14B total
+Qwen1.5-3B-14B 2.7B,Qwen1.5-MoE-A2.7B,model,
+Qwen1.5-MoE-A2.7B 2.0B,Qwen1.5-MoE-A2.7B,model,
+Qwen 1.5 MoE 14B 2.7B,Qwen1.5-MoE-A2.7B Phi table,model,Phi-3.5 card; base/chat unclear
+Qwen/Qwen1.5-MoE-A2.7B-Chat,Qwen1.5-MoE-A2.7B-Chat,model,
+Qwen2-72B-Chat,Qwen2-72B,model,registry covers Qwen2-72B-Instruct
+Qwen2-audio 8B,Qwen2-Audio-7B,model,
+Qwen2-Math-7B-Zero,Qwen2-Math-7B-Zero,model,
+Qwen2-VL,"Qwen2-VL, size unstated",model,"Kimi k1.5 table, size not given"
+Qwen2 7B VL,Qwen2-VL-7B-Instruct,model,Pixtral card instruct comparison
+Qwen/Qwen2-beta-14B,Qwen2-beta-14B,model,
+Qwen/Qwen2-beta-72B,Qwen2-beta-72B,model,
+Qwen 2.5 0.5B,Qwen2.5-0.5B,model,mixed base+instruct rows (mkey drops '(base)')
+Qwen/Qwen2.5-14B-Instruct-1M,Qwen2.5-14B-Instruct-1M,model,
+Qwen2.5-32B-Base,Qwen2.5-32B-Base,model,
+Qwen2.5-32B-Zero,Qwen2.5-32B-Zero,model,
+Qwen2.5-3B-Ins,Qwen2.5-3B,model,
+Qwen2.5 Instruct (72B),Qwen2.5-72B,model,registry has duplicate rows 'Qwen2.5 Instruct 72B' and 'Qwen2.5-72B'
+Qwen2.5 72B Base,Qwen2.5-72B-Base,model,registry Qwen2.5-72B aliases are Instruct only
+Qwen 2.5 7B 7.6B 7.6B,Qwen2.5-7B,model,Phi table compares instruct models
+Qwen2.5-7B-Ins,Qwen2.5-7B,model,
+Qwen2.5-7B-Base,Qwen2.5-7B-Base,model,
+Qwen/Qwen2.5-7B-Instruct-1M,Qwen2.5-7B-Instruct-1M,model,
+Qwen2.5-Coder-0.5B-Instruct,Qwen2.5-Coder-0.5B-Instruct,model,
+Qwen-2.5-Coder-1.5B-Instruct,Qwen2.5-Coder-1.5B-Instruct,model,registry Qwen2.5-Coder 1.5B is base
+Qwen2.5-Math-72B (base),Qwen2.5-Math-72B,model,
+Qwen/Qwen2.5-Math-72B-Instruct,Qwen2.5-Math-72B-Instruct,model,
+Qwen/Qwen2.5-Math-7B-Instruct,Qwen2.5-Math-7B-Instruct,model,
+Qwen2.5-Plus,Qwen2.5-Plus,model,mixed base-table rows and lmarena 1127 snapshot
+Qwen2.5-RM -72B,Qwen2.5-RM-72B,model,
+Qwen2.5-VL-32B,Qwen2.5-VL-32B,model,
+Qwen2.5-VL-32B-Instruct,Qwen2.5-VL-32B,model,
+Qwen 2.5-VL-3B-ins,Qwen2.5-VL-3B,model,
+Qwen 2.5-VL-7B-ins,Qwen2.5-VL-7B,model,
+Qwen3 235B 2507,Qwen3 235B 2507,model,Instruct vs Thinking 2507 unclear
+qwen/qwen3-0.6b-base,Qwen3-0.6B-Base,model,registry Qwen3-0.6B is the post-trained model
+qwen/qwen3-1.7b-base,Qwen3-1.7B-Base,model,registry Qwen3-1.7B is the post-trained model
+Qwen3 14B Base,Qwen3-14B-Base,model,
+Qwen3 235B,Qwen3-235B-A22B,model,GLM-4.5 report / SEAL; hybrid-thinking April release
+qwen/qwen3-235b-a22b-fp8-tput,Qwen3-235B-A22B,model,FP8 serving of the same weights
+Qwen3-235B -A22B Base,Qwen3-235B-A22B-Base,model,
+Qwen3 30B-A3B-Base,Qwen3-30B-A3B-Base,model,
+Qwen3-30B-A3B-Base-2507,Qwen3-30B-A3B-Base-2507,model,
+Qwen3-30B-Instruct,Qwen3-30B-A3B-Instruct (Jul 2025),model,only the 2507 release has an -Instruct checkpoint
+Qwen3-30B-A3B-2507-Think,Qwen3-30B-A3B-Thinking (Jul 2025),model,
+Qwen 3 4B Base,Qwen3-4B-Base,model,
+Qwen3-4B-2507-Think,Qwen3-4B-Thinking-2507 refresh,model,registry has only the instruct-2507 row
+Qwen 3 8B Base,Qwen3-8B-Base,model,
+Qwen3-ASR -0.6B,Qwen3-ASR-0.6B,model,
+Qwen3-ASR -1.7B,Qwen3-ASR-1.7B,model,
+Qwen3-Coder-30B-A3B-Instruct,Qwen3-Coder-30B-A3B-Instruct,model,
+https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen3-Coder-30B-A3B-Instruct,model,
+Qwen 3 Coder 480B,Qwen3-Coder-480B-A35B,model,
+https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct,Qwen3-Coder-480B-A35B,model,
+Qwen3-Nemotron-32B-RLBFF,Qwen3-Nemotron-32B-RLBFF,model,
+Qwen3-VL-2B,Qwen3-VL-2B,model,
+Qwen3-VL-2B-Instruct,Qwen3-VL-2B,model,registry pattern: Qwen3-VL rows cover Instruct+Thinking
+Qwen3-VL-32B-Instruct-32K,Qwen3-VL-32B,model,context-budget variant
+Qwen3-VL-32B-Instruct-4K,Qwen3-VL-32B,model,
+Qwen 3 VL 8B Thinker,Qwen3-VL-8B,model,registry row covers Thinking
+Qwen3-VL-8B-Instruct-32K,Qwen3-VL-8B,model,
+Qwen3-VL-8B-Instruct-4K,Qwen3-VL-8B,model,
+qwen3-vl-flash-2025-10-25,Qwen3-VL-Flash-2025-10-25,model,
+Qwen-3.5 397B-17B,Qwen3.5 397B-A17B,model,
+Qwen3.5-2B Q4_K_M,Qwen3.5-2B Q4_K_M,model,quantized
+Qwen3.5 4B Q4_K_M,Qwen3.5-4B Q4_K_M,model,quantized
+Qwen3.8 Flash Next,Qwen3.8 Flash Next,model,
+Qwen3Guard-8B,Qwen3Guard-8B,model,
+RAFT-30B-A3B,RAFT-30B-A3B,model,
+RWKV-4 Raven 14B,RWKV-4-Raven-14B,model,
+RecurrentGemma 2B,RecurrentGemma-2B,model,
+RecurrentGemma 2B IT,RecurrentGemma-2B-IT,model,
+RecurrentGemma 9B,RecurrentGemma-9B,model,
+RecurrentGemma 9B IT,RecurrentGemma-9B-IT,model,
+recycled-wizardlm-7b-v1.0,Recycled-WizardLM-7B-v1.0,model,
+RedPajama-INCITE-Base (7B),RedPajama-INCITE-7B-Base,model,
+together/redpajama-incite-base-7b,RedPajama-INCITE-7B-Base,model,
+togethercomputer/RedPajama-INCITE-7B-Chat,RedPajama-INCITE-7B-Chat,model,
+RedPajama-INCITE-Instruct (7B),RedPajama-INCITE-7B-Instruct,model,
+together/redpajama-incite-instruct-7b,RedPajama-INCITE-7B-Instruct,model,
+togethercomputer/RedPajama-INCITE-7B-Instruct,RedPajama-INCITE-7B-Instruct,model,
+RedPajama-INCITE-Base-v1 (3B),RedPajama-INCITE-Base-3B-v1,model,
+together/redpajama-incite-base-3b-v1,RedPajama-INCITE-Base-3B-v1,model,
+togethercomputer/RedPajama-INCITE-Base-7B-v0.1,RedPajama-INCITE-Base-7B-v0.1,model,preview checkpoint
+togethercomputer/RedPajama-INCITE-Chat-3B-v1,RedPajama-INCITE-Chat-3B-v1,model,
+togethercomputer/RedPajama-INCITE-Chat-7B-v0.1,RedPajama-INCITE-Chat-7B-v0.1,model,preview checkpoint
+RedPajama-INCITE-Instruct-v1 (3B),RedPajama-INCITE-Instruct-3B-v1,model,
+together/redpajama-incite-instruct-3b-v1,RedPajama-INCITE-Instruct-3B-v1,model,
+togethercomputer/RedPajama-INCITE-Instruct-7B-v0.1,RedPajama-INCITE-Instruct-7B-v0.1,model,preview checkpoint
+Reflection-Llama-3.1-70B,Reflection-Llama-3.1-70B,model,
+ReflectionCoder-CL-34B,ReflectionCoder-CL-34B,model,
+ReflectionCoder-CL-7B,ReflectionCoder-CL-7B,model,
+ReflectionCoder-DS-33B,ReflectionCoder-DS-33B,model,
+ReflectionCoder-DS-6.7B,ReflectionCoder-DS-6.7B,model,
+reka-flash-21b-20240226,Reka Flash,model,registry row covers Reka Flash 21B snapshots
+microsoft/rho-math-1b-v0.1,Rho-Math-1B-v0.1,model,
+upstage/SOLAR-0-70b-16bit,SOLAR-0-70B,model,
+SOLAR 10.7B Instruct v1.0,SOLAR-10.7B-Instruct-v1.0,model,
+SWE-1.7 Lightning,SWE-1.7 Lightning,model,
+SWE-Llama 13B,SWE-Llama 13B,model,
+SWE-Llama,SWE-Llama 7B,model,all rows are RAG + SWE-Llama 7B
+SeaLLMs/SeaLLMs-v3-7B-Chat,SeaLLMs-v3-7B-Chat,model,
+Seed-Coder-8B-Base,Seed-Coder,model,registry row is the 8B base release
+Seed-Coder-8B-Instruct,Seed-Coder-8B-Instruct,model,
+Seed-OSS-36B-Base-woSyn (w/o syn.),Seed-OSS-36B-Base-woSyn,model,
+Seed-Thinking-v1.5,Seed1.5-Thinking,model,
+Seed1.5-Thinking,Seed1.5-Thinking,model,
+Seed1.6-Base,Seed1.6-Base,model,
+Shieldstral-3B,Shieldstral-3B,model,
+Sky-T1-32B-Flash,Sky-T1-32B-Flash,model,
+Sky-T1-32B-Preview,Sky-T1-32B-Preview,model,
+Skywork 7B,Skywork-7B,model,
+Skywork-OR1-7B,Skywork-OR1-7B,model,
+Skywork-OR1-Math-7B-Preview,Skywork-OR1-Math-7B-Preview,model,
+HuggingFaceTB/SmolLM2-1.7B,SmolLM2-1.7B,model,mixed base+instruct rows (mkey drops '(base)')
+HuggingFaceTB/SmolLM2-1.7B-Instruct,SmolLM2-1.7B-Instruct,model,
+SmolLM2-360M 0.36B,SmolLM2-360M,model,
+HuggingFaceTB/SmolLM2-360M-Instruct,SmolLM2-360M-Instruct,model,
+Snorkel-Mistral-PairRM-DPO,Snorkel-Mistral-PairRM-DPO,model,
+Snowflake Arctic Instruct,Snowflake Arctic Instruct,model,registry 'Arctic' base/instruct unclear
+upstage/solar-pro-241126,Solar Pro 241126,model,GA snapshot; registry Solar Pro is the Sep 2024 preview
+Solar Pro 4,Solar Pro 4,model,
+upstage/SOLAR-10.7B-v1.0,Solar-10.7B (Solar Mini),model,registry row is the 10.7B Solar release
+Spark-X2.6,Spark-X2.6,model,
+StableBeluga2 70B,Stable Beluga 2,model,
+Stable-DiffCoder-8B-Base,Stable-DiffCoder-8B-Base,model,
+Stable-DiffCoder-8B-Instruct,Stable-DiffCoder-8B-Instruct,model,
+stabilityai/StableBeluga-13B,StableBeluga-13B,model,
+stabilityai/StableBeluga-7B,StableBeluga-7B,model,
+stabilityai/StableBeluga1-Delta,StableBeluga1-Delta,model,
+StableLM-Zephyr-3B 2.7B,StableLM - Zephyr 3B,model,
+stabilityai/stablelm-2-1_6b-chat,StableLM 2 1.6B Chat,model,registry StableLM-2-1.6B is the base model
+stabilityai/stablelm-2-12b-chat,StableLM 2 12B Chat,model,registry Stable LM 2 12B is the base model
+stabilityai/stablelm-2-zephyr-1_6b,StableLM 2 Zephyr 1.6B,model,
+StableLM 1.6B,StableLM-2-1.6B,model,
+StableLM-2B 1.6B,StableLM-2-1.6B,model,
+stabilityai/stablelm-base-alpha-3b,StableLM-Base-Alpha-3B,model,
+stabilityai/stablelm-base-alpha-7b-v2,StableLM-Base-Alpha-7B-v2,model,
+stabilityai/stablelm-tuned-alpha-3b,StableLM-Tuned-Alpha-3B,model,
+starchat2-15b-v0.1,StarChat2-15B-v0.1,model,
+StarCoder 16B,StarCoder,model,StarCoder is 15.5B
+StarCoder-15B,StarCoder,model,
+StarCoder-Prompted 15B,StarCoder-Prompted 15B,model,
+StarCoder2-15B-Instruct-v0.1,StarCoder2-15B-Instruct-v0.1,model,
+StarCoderBase-1B,StarCoderBase-1B,model,
+StarCoderBase-3B,StarCoderBase-3B,model,
+StarCoder-7B,StarCoderBase-7B,model,no StarCoder 7B besides StarCoderBase-7B
+StarCoderBase-7B,StarCoderBase-7B,model,
+Nexusflow/Starling-LM-7B-beta,Starling-LM-7B-beta,model,
+Step-1o Turbo (202506),Step-1o Turbo 202506,model,
+step-1o-turbo-202506,Step-1o Turbo 202506,model,
+Step-3,Step-3,model,
+google/switch-base-8,Switch-Base-8,model,8-expert size; registry Switch-Base unspecified
+Synatra-CodeLLama7b,Synatra-CodeLlama-7B,model,
+T0pp (11B),T0pp (11B),model,
+microsoft/TNLGv2_530B,TNLG v2 530B,model,
+microsoft/TNLGv2_7B,TNLG v2 6.7B,model,HELM TNLGv2_7B is the 6.7B model
+Hy3,Tencent Hy3,model,
+Hy3 preview,Tencent Hy3 preview 2026-04-23,model,
+hunyuan-hy3-preview,Tencent Hy3 preview 2026-04-23,model,
+TermiGen-32B,TermiGen-32B,model,
+Tess-v2.5.2-Qwen2-72B,Tess-v2.5.2-Qwen2-72B,model,
+TianXi-Action-7B,TianXi-Action-7B,model,
+TinyLlama 1.1B,TinyLlama-1.1B,model,
+TinyLlama-1B 1.1B,TinyLlama-1.1B,model,
+Tülu 3 70B,Tulu 3 (Tülu 3) 70B,model,
+Tülu 3 70B DPO,Tulu 3 (Tülu 3) 70B,model,registry lists Llama-3.1-Tulu-3-70B-DPO as alias
+Tülu 3 DPO 70B,Tulu 3 (Tülu 3) 70B,model,registry lists the 70B DPO checkpoint as alias
+Tülu 3 405B,Tulu 3 405B,model,
+Tülu 3 8B,Tulu 3 8B,model,
+Tulu-v2-dpo-70b 🐪 70B,Tulu V2 DPO 70B,model,
+Tülu 3 405B DPO,Tulu-3-405B-DPO,model,
+Tülu 3 405B SFT,Tulu-3-405B-SFT,model,
+Tülu 3 70B SFT,Tulu-3-70B-SFT,model,
+allenai/Llama-3.1-Tulu-3-70B-SFT,Tulu-3-70B-SFT,model,
+Tülu 3 8B DPO,Tulu-3-8B-DPO,model,
+Tülu 3 DPO 8B,Tulu-3-8B-DPO,model,
+allenai/Llama-3.1-Tulu-3-8B-DPO,Tulu-3-8B-DPO,model,
+Tülu 3 8B SFT,Tulu-3-8B-SFT,model,
+Tülu 3 SFT 8B,Tulu-3-8B-SFT,model,
+allenai/Llama-3.1-Tulu-3-8B-SFT,Tulu-3-8B-SFT,model,
+Tülu 3.1 8B (NEW),Tulu-3.1-8B,model,
+Tulu-30B,Tulu-30B,model,
+Tulu-v2-13b 🐪 13B,Tulu-v2-13B,model,
+Tulu-v2-70b 🐪 70B,Tulu-v2-70B,model,
+Tulu-v2-7b 🐪 7B,Tulu-v2-7B,model,
+Tulu-v2-dpo-13b 🐪 13B,Tulu-v2-DPO-13B,model,
+tulu-2-dpo-13b,Tulu-v2-DPO-13B,model,
+Tulu-v2-dpo-7b 🐪 7B,Tulu-v2-DPO-7B,model,
+tulu-2-dpo-7b,Tulu-v2-DPO-7B,model,
+uitars-1.5-7b,UI-TARS-1.5-7B,model,
+UI-TARS-2-2509,UI-TARS-2-2509,model,
+UI-TARS-250705,UI-TARS-250705,model,
+uitars-72b-dpo,UI-TARS-72B-DPO,model,
+google/umt5-base,UMT5-Base,model,
+openbmb/UltraLM-13b,UltraLM-13B,model,
+openbmb/UltraLM-13b-v2.0,UltraLM-13B-v2.0,model,
+Unnatural Code Llama 34B,Unnatural Code Llama 34B,model,
+upstage/llama-30b-instruct,Upstage-LLaMA-30B-Instruct,model,
+upstage/llama-30b-instruct-2048,Upstage-LLaMA-30B-Instruct-2048,model,
+upstage/llama-65b-instruct,Upstage-LLaMA-65B-Instruct,model,"Upstage fine-tune, not LLaMA-65B"
+upstage/Llama-2-70b-instruct,Upstage-Llama-2-70B-Instruct,model,"Upstage fine-tune, not Llama 2 70B"
+Vicuna 13B,Vicuna-13B,model,version unspecified (mkey drops '(v1.1)')
+Vicuna-13B-16k,Vicuna-13B-16K,model,
+Vicuna 33B,Vicuna-33B,model,
+Vicuna 7B,Vicuna-7B,model,
+Vicuna-7B-16k,Vicuna-7B-16K,model,
+lmsys/vicuna-7b-v1.5-16k,Vicuna-7B-16K,model,only 16K release is v1.5
+Vicuna v1.3 (7B),Vicuna-7B-v1.3,model,
+WarriorCoder-6.7B (Reproduced),WarriorCoder-6.7B,model,
+WaveCoder-Ultra-6.7B,WaveCoder-Ultra-6.7B,model,
+WhiteRabbitNeo-33B-v1,WhiteRabbitNeo-33B-v1,model,
+WhiteRabbitNeo-33B-v1.5,WhiteRabbitNeo-33B-v1.5,model,
+WizardCoder-15B-V1.0,WizardCoder-15.5B,model,WizardCoder-15B-V1.0 has 15.5B params
+WizardCoder-33B-V1.1,WizardCoder-33B-V1.1,model,
+WizardCoder-Python 13B,WizardCoder-Python-13B-V1.0,model,
+WizardCoder-Python 34B,WizardCoder-Python-34B-V1.0,model,
+WizardCoder-Python-34B-V1.0,WizardCoder-Python-34B-V1.0,model,
+WizardCoder-Python-7B-V1.0,WizardCoder-Python-7B-V1.0,model,
+WizardLM 13B,WizardLM-13B,model,version unspecified
+LLMs/WizardLM-13B-V1.0,WizardLM-13B-V1.0,model,
+WizardLM-13B-v1.1,WizardLM-13B-V1.1,model,
+WizardLM-30B,WizardLM-30B,model,
+WizardMath 13B,WizardMath-13B,model,
+WizardMath 70B,WizardMath-70B,model,
+WizardMath 7B,WizardMath-7B,model,
+facebook/xglm-1.7B,XGLM-1.7B,model,
+facebook/xglm-4.5B,XGLM-4.5B,model,
+facebook/xglm-564M,XGLM-564M,model,
+XGen-7B-8K-Inst,XGen-7B-8K-Inst,model,registry XGen-7B is the base model
+XVerse,XVERSE,model,size unspecified
+XVERSE 13B,XVERSE-13B,model,
+Xwin-LM/XwinCoder-34B,XwinCoder-34B,model,
+YaLM (100B),YaLM (100B),model,
+NousResearch/Yarn-Llama-2-13b-128k,Yarn-Llama-2-13B-128K,model,registry YaRN row doesn't specify context length
+NousResearch/Yarn-Llama-2-7b-128k,Yarn-Llama-2-7B-128K,model,
+NousResearch/Yarn-Llama-2-7b-64k,Yarn-Llama-2-7B-64K,model,
+NousResearch/Yarn-Mistral-7b-128k,Yarn-Mistral-7B-128K,model,
+NousResearch/Yarn-Mistral-7b-64k,Yarn-Mistral-7B-64K,model,
+NousResearch/Yarn-Solar-10b-32k,Yarn-Solar-10B-32K,model,
+NousResearch/Yarn-Solar-10b-64k,Yarn-Solar-10B-64K,model,
+01-ai/Yi-1.5-34B-32K,Yi-1.5-34B-32K,model,base long-context variant
+01-ai/Yi-1.5-34B-Chat-16K,Yi-1.5-34B-Chat-16K,model,
+01-ai/Yi-1.5-6B,Yi-1.5-6B,model,
+01-ai/Yi-1.5-6B-Chat,Yi-1.5-6B-Chat,model,
+01-ai/Yi-1.5-9B-32K,Yi-1.5-9B-32K,model,
+01-ai/Yi-1.5-9B-Chat-16K,Yi-1.5-9B-Chat-16K,model,
+Yi-Chat 34B,Yi-34B,model,registry covers Yi-34B-Chat
+01-ai/Yi-34B-200K,Yi-34B-200K,model,
+01-ai/Yi-6B-200K,Yi-6B-200K,model,
+Yi-9B Init,Yi-9B Init,model,
+01-ai/Yi-9B-200K,Yi-9B-200K,model,
+Yi-Coder-1.5B-Chat,Yi-Coder-1.5B-Chat,model,
+01-ai/Yi-Coder-9B-Chat,Yi-Coder-9B-Chat,model,
+HuggingFaceH4/zephyr-7b-beta,Zephyr 7B,model,registry row dated 2023-10-25 = zephyr-7b-beta release
+HuggingFaceH4/zephyr-7b-alpha,Zephyr-7B-alpha,model,
+HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1,Zephyr-ORPO-141B-A35B-v0.1,model,
+aihub-app/zyte-1B,Zyte-1B,model,
+HuggingFaceFW/ablation-model-fineweb-v1,ablation-model-fineweb-v1,model,
+alpaca-farm-ppo-human,alpaca-farm-ppo-human,model,
+alpaca-farm-ppo-sim-gpt4-20k,alpaca-farm-ppo-sim-gpt4-20k,model,
+ChatGLM2-6B-Chat,chatglm2-6b,model,
+code-cushman-001 (12B),code-cushman-001,model,registry Codex row is code-cushman-002
+cohere,cohere,model,"AlpacaEval 2023 Cohere entry, snapshot unknown"
+cohere/command,cohere/command,model,HELM Dec 2023 snapshot; registry Cohere Command is dated Mar 2023
+computer-use-preview,computer-use-preview-2025-03-11,model,only snapshot of computer-use-preview
+cut-13b,cut-13b,model,
+deepseek-reasoner,deepseek-reasoner,model,API alias moved across R1/R1-0528/V3.x; not merged
+allenai/digital-socrates-13b,digital-socrates-13b,model,
+allenai/digital-socrates-7b,digital-socrates-7b,model,
+evo-7b,evo-7b,model,
+evo-v2-7b,evo-v2-7b,model,
+OAI-OSS-20B,gpt-oss-20b,model,
+GPT-OSS-Safeguard-20B,gpt-oss-safeguard-20b,model,
+internlm/internlm-20b-chat,internlm-chat-20b,model,
+LlaVA-1.6 Vicuna-7B,llava-v1.6-vicuna-7b,model,
+google/mt5-base,mT5-Base,model,
+google/mt5-small,mT5-Small,model,
+google/mt5-xl,mT5-XL,model,
+Mathstral 7B,mathstral,model,
+Mathstral-7B-v0.1,mathstral,model,
+Nemotron-Nano-9B-v2,nvidia-nemotron-nano-9b-v2,model,
+openai/o3-2025-04-16-high-reasoning-effort,o3,model,high reasoning effort of o3-2025-04-16
+openai/o4-mini-2025-04-16-high-reasoning-effort,o4-mini,model,high reasoning effort of o4-mini-2025-04-16
+fblgit/pancho-v1-qw25-3B-UNAMGS,pancho-v1-qw25-3B-UNAMGS,model,
+phi-1.5-web (1.3B),phi-1.5-web 1.3B,model,
+phi-1.5-web-only (1.3B),phi-1.5-web-only 1.3B,model,
+Phi-3-Medium-128k-Instruct 14b,phi-3-medium 14B,model,registry covers 4k and 128k
+Phi-3-Medium-4K-Instruct 14b,phi-3-medium 14B,model,
+phi-3 14b,phi-3-medium 14B,model,
+Phi 3 mini 3.8B 3.8B,phi-3-mini 3.8B,model,
+Phi-3-Mini-128K-Ins,phi-3-mini 3.8B,model,
+Phi-3-Mini-4K-Ins,phi-3-mini 3.8B,model,
+Phi-3.0-Mini-128k-Instruct (June2024),phi-3-mini 3.8B,model,registry lists the June 2024 update as an alias
+Phi-3.1-Mini-128K-Instruct,phi-3-mini 3.8B,model,Phi-3.1 = June 2024 update; registry lumps it
+phi-3-mini-4k-instruct-june-2024,phi-3-mini 3.8B,model,registry alias Phi-3 Mini 4K Instruct (June 2024)
+Phi 3 small 7.4B 7.4B,phi-3-small 7.4B,model,
+Phi-3-Small-128K-Instruct,phi-3-small 7.4B,model,
+Phi-3-Small-128K-Instruct 7b,phi-3-small 7.4B,model,128k context variant; registry lumps context variants for mini/medium
+Phi-3-Small-8K-Instruct 7b,phi-3-small 7.4B,model,
+Qwen-2.5-0.5B-Instruct 500M,qwen2.5-0.5b-instruct,model,
+speechless-code-mistral-7B-v1.0,speechless-code-mistral-7b-v1.0,model,
+speechless-codellama-34B-v2.0,speechless-codellama-34b-v2.0,model,
+speechless-coder-ds-6.7B,speechless-coder-ds-6.7b,model,
+speechless-coding-7B-16k-tora,speechless-coding-7b-16k-tora,model,
+speechless-starcoder2-15b,speechless-starcoder2-15b,model,
+speechless-starcoder2-7b,speechless-starcoder2-7b,model,
+xDAN-L1-Chat-RL-v1-7B,xDAN-L1-Chat-RL-v1-7B,model,
+Salesforce/xLAM-v0.1-r,xLAM-v0.1-r,model,
+0417-huaw,,system,GAIA submission (agent system)
+0422huaw,,system,GAIA submission (agent system)
+11,,system,GAIA submission (agent system)
+111,,system,GAIA submission (agent system)
+12-04-00,,system,GAIA submission (agent system)
+12-06-00,,system,GAIA submission (agent system)
+12-08-00,,system,GAIA submission (agent system)
+1_13,,system,GAIA submission (agent system)
+1_lvlagent,,system,GAIA submission (agent system)
+20260415 Deep Research Meta Agent C1,,system,GAIA submission (agent system)
+2ac5-d23a-c20f,,system,GAIA submission (agent system)
+3241-f3ce-4575,,system,GAIA submission (agent system)
+4185e06418714b,,system,GAIA submission (agent system)
+4ominiio,,system,GAIA submission (agent system)
+4x Scaled,,system,
+912912,,system,GAIA submission (agent system)
+A-GPT-1.5-Demo1,,system,GAIA submission (agent system)
+AAA1111,,system,GAIA submission (agent system)
+AAAWONG,,system,GAIA submission (agent system)
+AAAWWW_ge2,,system,GAIA submission (agent system)
+AAAWWW_gemini-3-flash,,system,GAIA submission (agent system)
+AAAWWW_gemini2.5_init,,system,GAIA submission (agent system)
+AAAWWW_gemini2_run2,,system,GAIA submission (agent system)
+AAAWWW_geminipro,,system,GAIA submission (agent system)
+AAAWWW_getest,,system,GAIA submission (agent system)
+AAAWWW_res146,,system,GAIA submission (agent system)
+AAAWWW_res169,,system,GAIA submission (agent system)
+AAAWang_third,,system,GAIA submission (agent system)
+AAAWong_1,,system,GAIA submission (agent system)
+AAAWong_second,,system,GAIA submission (agent system)
+AAA_WWWW,,system,GAIA submission (agent system)
+AAA_WWWWW_second,,system,GAIA submission (agent system)
+AAAgent,,system,GAIA submission (agent system)
+AAgent,,system,GAIA submission (agent system)
+AAgent10,,system,GAIA submission (agent system)
+AAgent11,,system,GAIA submission (agent system)
+AAgent12,,system,GAIA submission (agent system)
+AAgent13,,system,GAIA submission (agent system)
+AAgent14,,system,GAIA submission (agent system)
+AAgent15,,system,GAIA submission (agent system)
+AAgent16,,system,GAIA submission (agent system)
+AAgent3,,system,GAIA submission (agent system)
+AAgent4,,system,GAIA submission (agent system)
+AAgent5,,system,GAIA submission (agent system)
+AAgent6,,system,GAIA submission (agent system)
+AAgent7,,system,GAIA submission (agent system)
+AAgent9,,system,GAIA submission (agent system)
+AAgent_8,,system,GAIA submission (agent system)
+ACE-Qwen3-32B-AWQ-NoSearch,,system,GAIA submission (agent system)
+ACE-Qwen3-32B-AWQ-NoSearchbase,,system,GAIA submission (agent system)
+ADK-GAIA,,system,GAIA submission (agent system)
+AG-GAIA,,system,GAIA submission (agent system)
+AG-GAIA-1,,system,GAIA submission (agent system)
+AG-GAIA-3,,system,GAIA submission (agent system)
+AG-GAIA-5,,system,GAIA submission (agent system)
+AG-GAIA-7,,system,GAIA submission (agent system)
+AG-GAIA-S7,,system,GAIA submission (agent system)
+AGI Tiny,,system,GAIA submission (agent system)
+AGIent,,system,GAIA submission (agent system)
+AGX,,system,GAIA submission (agent system)
+AIP_agent,,system,GAIA submission (agent system)
+AOne,,system,GAIA submission (agent system)
+ARChitects,,system,ARC Prize team solution
+ARI CLI,,system,GAIA submission (agent system)
+ARI on SVCE with CTA-Subagents,,system,GAIA submission (agent system)
+ARI-CLI V11 0322,,system,GAIA submission (agent system)
+ARI-Self Drive Without Prompt,,system,GAIA submission (agent system)
+AVM,,system,OpenAI Advanced Voice Mode (ChatGPT product)
+Agent 217,,system,GAIA submission (agent system)
+Agent LR test 200 vote 1110,,system,GAIA submission (agent system)
+Agent Workflow Memory,,system,
+Agent-i,,system,GAIA submission (agent system)
+Agent-i_v2,,system,GAIA submission (agent system)
+Agent-light,,system,GAIA submission (agent system)
+Agent-v3.0.0,,system,GAIA submission (agent system)
+Agent1,,system,GAIA submission (agent system)
+Agent12,,system,GAIA submission (agent system)
+Agent123,,system,GAIA submission (agent system)
+Agent2026-v1,,system,GAIA submission (agent system)
+Agent2030,,system,GAIA submission (agent system)
+Agent2030-v2.0,,system,GAIA submission (agent system)
+Agent2030-v2.1,,system,GAIA submission (agent system)
+Agent2030-v2.2,,system,GAIA submission (agent system)
+Agent2030-v2.3,,system,GAIA submission (agent system)
+Agent4411,,system,GAIA submission (agent system)
+AgentIM,,system,GAIA submission (agent system)
+AgentIM v1.1,,system,GAIA submission (agent system)
+AgentKB FedQES Pass1 final-301-of-301,,system,GAIA submission (agent system)
+AgentKB Pass1 Frozen final-301-of-301,,system,GAIA submission (agent system)
+AgentKB Pass1 Frozen final-301-of-301-20260826,,system,GAIA submission (agent system)
+AgentOccam-Judge,,system,
+AgentRL w/ GLM-4-9B-0414,,system,
+AgentRL w/ Qwen2.5-14B-Instruct,,system,
+AgentRL w/ Qwen2.5-32B-Instruct,,system,
+AgentRL w/ Qwen2.5-3B-Instruct,,system,
+AgentRL w/ Qwen2.5-7B-Instruct,,system,
+AgentSymbiotic,,system,
+AgentZ_v0.10,,system,GAIA submission (agent system)
+AgentZero,,system,GAIA submission (agent system)
+Agent_LD_v0.1,,system,GAIA submission (agent system)
+Agent_LR_test_1030,,system,GAIA submission (agent system)
+Agent_LR_test_200_1110,,system,GAIA submission (agent system)
+Agent_test1,,system,GAIA submission (agent system)
+Agent_test11,,system,GAIA submission (agent system)
+Agent_test_2,,system,GAIA submission (agent system)
+Agent_test_one,,system,GAIA submission (agent system)
+Agent_test_one1,,system,GAIA submission (agent system)
+Agent_v0.0.1,,system,GAIA submission (agent system)
+Agent_v0.0.2,,system,GAIA submission (agent system)
+Agent_v0.0.3,,system,GAIA submission (agent system)
+Agent_v0.0.4,,system,GAIA submission (agent system)
+Agent_v0.0.5,,system,GAIA submission (agent system)
+Agent_v0.0.6,,system,GAIA submission (agent system)
+Agent_v0.0.7,,system,GAIA submission (agent system)
+Agent_v0.0.8,,system,GAIA submission (agent system)
+Agent_v0.0.9,,system,GAIA submission (agent system)
+Agent_v0.1.0,,system,GAIA submission (agent system)
+Agent_v0.1.1,,system,GAIA submission (agent system)
+Agent_v0.1.2,,system,GAIA submission (agent system)
+Agent_v0.1.3,,system,GAIA submission (agent system)
+Agent_v0.1.4,,system,GAIA submission (agent system)
+Agent_v0_test,,system,GAIA submission (agent system)
+Agent_v3.0.1,,system,GAIA submission (agent system)
+Agentic-Lybic-Maestro,,system,
+Agentlr,,system,GAIA submission (agent system)
+Agents-On-the-fly,,system,GAIA submission (agent system)
+Agenttest_1224_v9527,,system,GAIA submission (agent system)
+Agnes AI,,system,GAIA submission (agent system)
+AiAgentCourse_final_agent,,system,GAIA submission (agent system)
+AiAgentCourse_final_agent1,,system,GAIA submission (agent system)
+AiDE Agents,,system,GAIA submission (agent system)
+AiDE-Agent,,system,GAIA submission (agent system)
+AiDE-Agent_v1,,system,GAIA submission (agent system)
+AiDE-Agent_v2,,system,GAIA submission (agent system)
+AiDE-Agent_v3,,system,GAIA submission (agent system)
+AiDE-Agent_v4,,system,GAIA submission (agent system)
+AiDE-Agent_v5,,system,GAIA submission (agent system)
+AiDE-Agent_v6,,system,GAIA submission (agent system)
+AiDE-Agent_v7,,system,GAIA submission (agent system)
+AiDE-Agent_v8,,system,GAIA submission (agent system)
+AiDE-Agent_v9,,system,GAIA submission (agent system)
+Aime_Agent_v0.1,,system,GAIA submission (agent system)
+Alita,,system,GAIA submission (agent system)
+Alita v0.1,,system,GAIA submission (agent system)
+Alita v1.1,,system,GAIA submission (agent system)
+Alita v2.0,,system,GAIA submission (agent system)
+Alita v2.1,,system,GAIA submission (agent system)
+AlphaAgent v0.1,,system,GAIA submission (agent system)
+AltAI,,system,GAIA submission (agent system)
+Anges,,system,GAIA submission (agent system)
+Anonymous Agent V0.1,,system,GAIA submission (agent system)
+Anonymous agent,,system,GAIA submission (agent system)
+Anonymous_Model,,system,GAIA submission (agent system)
+Aone8.28,,system,GAIA submission (agent system)
+Apple Check,,system,GAIA submission (agent system)
+Apple Check 2,,system,GAIA submission (agent system)
+Apple Check 3,,system,GAIA submission (agent system)
+Apple Check 4,,system,GAIA submission (agent system)
+Arc harness,,system,GAIA submission (agent system)
+Architect 0,,system,GAIA submission (agent system)
+Architect 1,,system,GAIA submission (agent system)
+Arjeplog,,system,GAIA submission (agent system)
+Aron,,system,GAIA submission (agent system)
+AuraAi,,system,GAIA submission (agent system)
+Auto-Deep-Research,,system,GAIA submission (agent system)
+Auto-Use,,system,GAIA submission (agent system)
+AutoGPT4,,system,GAIA submission (agent system)
+AutoMAS,,system,GAIA submission (agent system)
+BBB1111,,system,GAIA submission (agent system)
+BIGSMART_AGENT,,system,GAIA submission (agent system)
+Barcelona v0.1,,system,GAIA submission (agent system)
+Benchmark Entry 11.10,,system,GAIA submission (agent system)
+Benchmark Entry 11.11,,system,GAIA submission (agent system)
+Benchmark Entry 11.12,,system,GAIA submission (agent system)
+Benchmark Entry 1112-1,,system,GAIA submission (agent system)
+Benchmark Entry 1112-2,,system,GAIA submission (agent system)
+Benchmark Entry 1112-3,,system,GAIA submission (agent system)
+Benchmark Entry 1112-4,,system,GAIA submission (agent system)
+Benchmark Entry 1112-5,,system,GAIA submission (agent system)
+Benchmark Entry 1112-7,,system,GAIA submission (agent system)
+Benchmark Entry 1112-8,,system,GAIA submission (agent system)
+Benchmark Entry 1113-1,,system,GAIA submission (agent system)
+Benchmark Entry 1113-2,,system,GAIA submission (agent system)
+Benchmark Entry 1113-4,,system,GAIA submission (agent system)
+Benchmark Entry 1113-5,,system,GAIA submission (agent system)
+Benchmark Entry 1113-6,,system,GAIA submission (agent system)
+Benchmark Entry 1116-1,,system,GAIA submission (agent system)
+Benchmark Entry 1116-2,,system,GAIA submission (agent system)
+Benchmark Entry 1116-3,,system,GAIA submission (agent system)
+Benchmark Entry 1116-L2L3-1,,system,GAIA submission (agent system)
+Benchmark Entry 1116-L2L3-2,,system,GAIA submission (agent system)
+Benchmark Entry 1117-L2L3-3,,system,GAIA submission (agent system)
+Benchmark Entry 1118-L2-C8,,system,GAIA submission (agent system)
+Box_v0.0.1,,system,GAIA submission (agent system)
+BrowserGym + GPT-4,,system,
+CCC1111,,system,GAIA submission (agent system)
+CG-Agent-v4,,system,GAIA submission (agent system)
+CG-Agent-v5,,system,GAIA submission (agent system)
+CG-Agent-v6,,system,GAIA submission (agent system)
+CG-Agent-v7,,system,GAIA submission (agent system)
+CG-Agent-v8,,system,GAIA submission (agent system)
+CG-Agent-v9,,system,GAIA submission (agent system)
+CG-Agent-v9.1,,system,GAIA submission (agent system)
+CG-Agent-v9.2,,system,GAIA submission (agent system)
+CO Agent v1.0,,system,GAIA submission (agent system)
+COLA_abl,,system,GAIA submission (agent system)
+COLA_v0.1,,system,GAIA submission (agent system)
+COLA_v0.2,,system,GAIA submission (agent system)
+COLA_v0.3,,system,GAIA submission (agent system)
+COLA_v0.4,,system,GAIA submission (agent system)
+Castle AI,,system,GAIA submission (agent system)
+Clarity v1,,system,GAIA submission (agent system)
+ClarityBot,,system,GAIA submission (agent system)
+ClarityBotV2,,system,GAIA submission (agent system)
+Claude Code + GBOX MCP,,system,
+Claude Code 2.1.224-20260509.2 · Qwen3.8-27B-NVFP4,,system,GAIA submission (agent system)
+Claude Code Ali 2.1.224,,system,GAIA submission (agent system)
+Claude4.5,,system,GAIA submission (agent system)
+Clawdbot,,system,GAIA submission (agent system)
+Co-PatcheR,,system,
+Co-Sight Pro v1.0.0,,system,GAIA submission (agent system)
+Co-Sight Pro v1.0.1,,system,GAIA submission (agent system)
+Co-Sight v0.1 | CoreS-Agent original,,system,GAIA submission (agent system)
+Co-Sight v0.2 | CoreS-Agent original,,system,GAIA submission (agent system)
+Co-Sight_v2.0.0,,system,GAIA submission (agent system)
+Co-Sight_v2.0.1,,system,GAIA submission (agent system)
+Co-Sight_v2.1.0,,system,GAIA submission (agent system)
+CoACT-1,,system,
+Coasty CUA v1,,system,
+Cobra Agent Orch,,system,GAIA submission (agent system)
+Cobra Agent_2.7,,system,GAIA submission (agent system)
+Cobra Agent_v1.0,,system,GAIA submission (agent system)
+Cobra Agent_v1.1,,system,GAIA submission (agent system)
+Cobra Agent_v1.10,,system,GAIA submission (agent system)
+Cobra Agent_v1.11,,system,GAIA submission (agent system)
+Cobra Agent_v1.12,,system,GAIA submission (agent system)
+Cobra Agent_v1.13,,system,GAIA submission (agent system)
+Cobra Agent_v1.14,,system,GAIA submission (agent system)
+Cobra Agent_v1.15,,system,GAIA submission (agent system)
+Cobra Agent_v1.16,,system,GAIA submission (agent system)
+Cobra Agent_v1.2,,system,GAIA submission (agent system)
+Cobra Agent_v1.3,,system,GAIA submission (agent system)
+Cobra Agent_v1.4,,system,GAIA submission (agent system)
+Cobra Agent_v1.5,,system,GAIA submission (agent system)
+Cobra Agent_v1.6,,system,GAIA submission (agent system)
+Cobra Agent_v1.7,,system,GAIA submission (agent system)
+Cobra Agent_v1.8,,system,GAIA submission (agent system)
+Cobra Agent_v1.9,,system,GAIA submission (agent system)
+Cobra Agent_v2.0,,system,GAIA submission (agent system)
+Cobra Agent_v2.1,,system,GAIA submission (agent system)
+Cobra Agent_v2.10,,system,GAIA submission (agent system)
+Cobra Agent_v2.11,,system,GAIA submission (agent system)
+Cobra Agent_v2.12,,system,GAIA submission (agent system)
+Cobra Agent_v2.13,,system,GAIA submission (agent system)
+Cobra Agent_v2.14,,system,GAIA submission (agent system)
+Cobra Agent_v2.15,,system,GAIA submission (agent system)
+Cobra Agent_v2.16,,system,GAIA submission (agent system)
+Cobra Agent_v2.17,,system,GAIA submission (agent system)
+Cobra Agent_v2.18,,system,GAIA submission (agent system)
+Cobra Agent_v2.19,,system,GAIA submission (agent system)
+Cobra Agent_v2.2,,system,GAIA submission (agent system)
+Cobra Agent_v2.20,,system,GAIA submission (agent system)
+Cobra Agent_v2.21,,system,GAIA submission (agent system)
+Cobra Agent_v2.22,,system,GAIA submission (agent system)
+Cobra Agent_v2.23,,system,GAIA submission (agent system)
+Cobra Agent_v2.24,,system,GAIA submission (agent system)
+Cobra Agent_v2.25,,system,GAIA submission (agent system)
+Cobra Agent_v2.26,,system,GAIA submission (agent system)
+Cobra Agent_v2.3,,system,GAIA submission (agent system)
+Cobra Agent_v2.4,,system,GAIA submission (agent system)
+Cobra Agent_v2.5,,system,GAIA submission (agent system)
+Cobra Agent_v2.6,,system,GAIA submission (agent system)
+Cobra Agent_v2.7,,system,GAIA submission (agent system)
+Cobra Agent_v2.8,,system,GAIA submission (agent system)
+Cobra Agent_v2.9,,system,GAIA submission (agent system)
+Cobra Agent_v3.0,,system,GAIA submission (agent system)
+Cobra Agent_v3.1,,system,GAIA submission (agent system)
+Cobra Agent_v3.2,,system,GAIA submission (agent system)
+Cobra Agent_v3.2.1,,system,GAIA submission (agent system)
+Cobra Agent_v3.2.2,,system,GAIA submission (agent system)
+Cobra Agent_v3.2.3,,system,GAIA submission (agent system)
+Cobra Agent_v3.3,,system,GAIA submission (agent system)
+Cobra Agent_v3.4,,system,GAIA submission (agent system)
+CodeAct Agent,,system,
+CodeAct v2.1 (claude-3-5-sonnet-20241022),,system,
+Codex CLI 0.149.1,,system,GAIA submission (agent system)
+Codex CLI 0.149.1 Corrected,,system,GAIA submission (agent system)
+Codex CLI 0.149.1 · Qwen3.8-27B-NVFP4,,system,GAIA submission (agent system)
+Codex web-assisted Level3 diagnostic,,system,GAIA submission (agent system)
+ColorBrowserAgent,,system,
+Copilot Fusion,,system,
+CoreS-Agent,,system,GAIA submission (agent system)
+CoreS-Agent（V1.1）,,system,GAIA submission (agent system)
+Corint v1.0,,system,GAIA submission (agent system)
+Corint v1.1,,system,GAIA submission (agent system)
+Cross-Frontier Intelligence Harness v1,,system,GAIA submission (agent system)
+CtrlAI,,system,GAIA submission (agent system)
+CtrlAltAI,,system,GAIA submission (agent system)
+Custom-ReAct-Agent-v1,,system,GAIA submission (agent system)
+CustomGPT Agent,,system,GAIA submission (agent system)
+CustomGPT Agent v2,,system,GAIA submission (agent system)
+CustomGPT Agent v2.1,,system,GAIA submission (agent system)
+CustomGPT Agent v3,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab V37,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab V42,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v10,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v11,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v12,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v13,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v14,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v15,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v16,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v17,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v17e,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v18,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v19,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v2,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v20,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v21,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v22,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v23,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v24,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v25,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v26,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v27,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v28,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v29,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v3,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v30,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v31,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v32,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v33,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v34,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v35,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v36,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v39,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v4,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v40,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v41,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v43,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v44,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v5,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v6,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v7,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v8,,system,GAIA submission (agent system)
+CustomGPT.ai Research Lab v9,,system,GAIA submission (agent system)
+DIP,,system,GAIA submission (agent system)
+DR-Huichi,,system,GAIA submission (agent system)
+DRMA_C0_Mistral-20260504,,system,GAIA submission (agent system)
+DRMA_C0_Qwen-20260504,,system,GAIA submission (agent system)
+DRMA_C1_Mistral-20260504,,system,GAIA submission (agent system)
+DRMA_C1_Qwen-20260504,,system,GAIA submission (agent system)
+DRMA_C2_Mistral-20260504,,system,GAIA submission (agent system)
+DRMA_C2_Qwen-20260504,,system,GAIA submission (agent system)
+DR_agent,,system,GAIA submission (agent system)
+DS-M0,,system,GAIA submission (agent system)
+DS_AD_ACC,,system,GAIA submission (agent system)
+DS_AD_BAL,,system,GAIA submission (agent system)
+DS_AD_LOW,,system,GAIA submission (agent system)
+DS_BT,,system,GAIA submission (agent system)
+DS_FR+BT,,system,GAIA submission (agent system)
+DS_FR_FF,,system,GAIA submission (agent system)
+DS_M1_001,,system,GAIA submission (agent system)
+DS_M1_002,,system,GAIA submission (agent system)
+DS_M1_003,,system,GAIA submission (agent system)
+DS_M1_005,,system,GAIA submission (agent system)
+DS_fr,,system,GAIA submission (agent system)
+DTAgent-test,,system,GAIA submission (agent system)
+DTRSI,,system,GAIA submission (agent system)
+DTRSI-V1,,system,GAIA submission (agent system)
+DTRSI-V10,,system,GAIA submission (agent system)
+DTRSI-V11,,system,GAIA submission (agent system)
+DTRSI-V12,,system,GAIA submission (agent system)
+DTRSI-V13,,system,GAIA submission (agent system)
+DTRSI-V14,,system,GAIA submission (agent system)
+DTRSI-V16,,system,GAIA submission (agent system)
+DTRSI-V17,,system,GAIA submission (agent system)
+DTRSI-V18,,system,GAIA submission (agent system)
+DTRSI-V2,,system,GAIA submission (agent system)
+DTRSI-V3,,system,GAIA submission (agent system)
+DTRSI-V4,,system,GAIA submission (agent system)
+DTRSI-V5,,system,GAIA submission (agent system)
+DTRSI-V6,,system,GAIA submission (agent system)
+DTRSI-V7,,system,GAIA submission (agent system)
+DTRSI-V8,,system,GAIA submission (agent system)
+DTRSI-V9,,system,GAIA submission (agent system)
+DTRSi-V15,,system,GAIA submission (agent system)
+Deep research,,system,OpenAI Deep Research (agent product)
+DeepSky Agent,,system,
+Deep_Ensemble_1.0,,system,GAIA submission (agent system)
+Deep_Ensemble_1.1,,system,GAIA submission (agent system)
+Deep_Ensemble_1.2,,system,GAIA submission (agent system)
+Deep_Ensemble_1.4,,system,GAIA submission (agent system)
+Delta C,,system,GAIA submission (agent system)
+Dextra,,system,GAIA submission (agent system)
+Dextra_kimi_level3,,system,GAIA submission (agent system)
+Doubao-Seed-Code + Doubao-Seed-1.6,,system,
+DuetoUniqueness,,system,GAIA submission (agent system)
+DuetoUniquness0829,,system,GAIA submission (agent system)
+Durandal (deepseek-v4-pro),,system,GAIA submission (agent system)
+DynaSaur 🦖,,system,GAIA submission (agent system)
+EEEE1111,,system,GAIA submission (agent system)
+EH1.0,,system,GAIA submission (agent system)
+Eliza,,system,GAIA submission (agent system)
+Ethan_01,,system,GAIA submission (agent system)
+EvolAgent,,system,GAIA submission (agent system)
+EvolAgent-2.0,,system,GAIA submission (agent system)
+EvolAgent-baseline-v0.2,,system,GAIA submission (agent system)
+EvolAgent-v0.2,,system,GAIA submission (agent system)
+EvolAgent-v0.3,,system,GAIA submission (agent system)
+EvolAgent-v0.4,,system,GAIA submission (agent system)
+Evolagent-baseline-v0.1,,system,GAIA submission (agent system)
+FFFF1111,,system,GAIA submission (agent system)
+FRIDAY,,system,GAIA submission (agent system)
+FRIDAY_without_learning,,system,GAIA submission (agent system)
+Fake Agent,,system,GAIA submission (agent system)
+Faker Agent,,system,GAIA submission (agent system)
+Favonis,,system,GAIA submission (agent system)
+Favonis Agent,,system,GAIA submission (agent system)
+FedAgentKE ExpGraph Global-only 151-of-301 20260901,,system,GAIA submission (agent system)
+FedAgentKE ExpGraph Test current 238-of-301,,system,GAIA submission (agent system)
+FedQES L1 rerun 20260929 - original L2 L3,,system,GAIA submission (agent system)
+FedQES-Test-301-Final-20260903,,system,GAIA submission (agent system)
+Federal-KB AgentKB (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB ExpGraph-Global (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB ExpGraph-Local (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Disconnected Global (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Fresh Validation Replicate (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Global-only (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Independent Local-only (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Local-only (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB FedQES Without utility (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB No-memory (GPT-5.6 Luna),,system,GAIA submission (agent system)
+Federal-KB No-memory Fresh Replicate (GPT-5.6 Luna),,system,GAIA submission (agent system)
+FireAct,,system,
+Flash_Agent,,system,GAIA submission (agent system)
+Flash_model_name,,system,GAIA submission (agent system)
+Flat Top-K (prepare_response),,system,GAIA submission (agent system)
+Flywork 0.3.8 (Omega),,system,GAIA submission (agent system)
+Flywork CLI 0.2.4-beta.1,,system,GAIA submission (agent system)
+Flywork CLI 0.2.4-beta.1 Corrected,,system,GAIA submission (agent system)
+Flywork CLI v0.2.11-test-r3,,system,GAIA submission (agent system)
+Flywork CLI v0.2.5-beta.1,,system,GAIA submission (agent system)
+Flywork CLI v0.2.8,,system,GAIA submission (agent system)
+Flywork CLI v0.3.1+git30953a96,,system,GAIA submission (agent system)
+GAIA,,system,GAIA submission (agent system)
+GAIA Agent (Gemini 2.0 Flash),,system,GAIA submission (agent system)
+GAIA benchmark agent,,system,GAIA submission (agent system)
+GAIA-Agent-Part3,,system,GAIA submission (agent system)
+GAIA-Agent-v0902,,system,GAIA submission (agent system)
+GAIA-Agent-v0905,,system,GAIA submission (agent system)
+GAIA-Agent-v0908,,system,GAIA submission (agent system)
+GAIA-Agent-v0908-b0,,system,GAIA submission (agent system)
+GAIA-Agent-v0910-b1,,system,GAIA submission (agent system)
+GAIA-Agent-v0913-b1,,system,GAIA submission (agent system)
+GAIA-Agent-v1022-2,,system,GAIA submission (agent system)
+GAIA-LLM-Agent (Llama-3-70B),,system,GAIA submission (agent system)
+GAIA-Solver-Agent,,system,GAIA submission (agent system)
+GAIA-Test_20260506_L3,,system,GAIA submission (agent system)
+GBOX Agent,,system,
+GGGG1111,,system,GAIA submission (agent system)
+"GLM-4 All Tools (Web, 0116)",,system,GLM-4 All Tools (product with web/tools)
+GLM-4-32B + Qwen2.5-VL-7B,,system,
+GLM-5.2 smolagents baseline partial-71,,system,GAIA submission (agent system)
+GLM-DT,,system,GAIA submission (agent system)
+GLM-FR,,system,GAIA submission (agent system)
+GPT-4 + Auto Eval,,system,
+GPT-4o + Tree Search,,system,
+GPT-5-1226-step2,,system,GAIA submission (agent system)
+GPT-5-min,,system,GAIA submission (agent system)
+GPT-5.1-Demo,,system,GAIA submission (agent system)
+GTA1 w/ GPT-5,,system,
+GTA1 w/ o3,,system,
+GUI-API Hybrid Agent,,system,
+Gemini,,system,GAIA submission (agent system)
+GenAgent_v0.0.3,,system,GAIA submission (agent system)
+GenericAgent,,system,GAIA submission (agent system)
+GoHitTheCode27,,system,GAIA submission (agent system)
+GohitCode27,,system,GAIA submission (agent system)
+Grok 4.20 Multi-Agent Beta (0309),,system,Grok 4.20 Multi-Agent (multi-agent product)
+HAHA,,system,GAIA submission (agent system)
+HALO V1124,,system,GAIA submission (agent system)
+HALO V1124_2,,system,GAIA submission (agent system)
+HALO V1126,,system,GAIA submission (agent system)
+HALO V1201,,system,GAIA submission (agent system)
+HALO V1204,,system,GAIA submission (agent system)
+HALO V1208,,system,GAIA submission (agent system)
+HALO V1217,,system,GAIA submission (agent system)
+HALO V1217-1,,system,GAIA submission (agent system)
+HHHHH11111,,system,GAIA submission (agent system)
+HIPPO Agent w/ Opus 4.5,,system,
+HIT-Huawei Industry Agent v0.1,,system,GAIA submission (agent system)
+Halo V1015,,system,GAIA submission (agent system)
+Halo V1021,,system,GAIA submission (agent system)
+Halo v1010,,system,GAIA submission (agent system)
+Harness,,system,GAIA submission (agent system)
+Harness  V2,,system,GAIA submission (agent system)
+Harness V3,,system,GAIA submission (agent system)
+Harness V5,,system,GAIA submission (agent system)
+Harness V6,,system,GAIA submission (agent system)
+Harness V8,,system,GAIA submission (agent system)
+Harness V9,,system,GAIA submission (agent system)
+HawkAI,,system,GAIA submission (agent system)
+Hero v0.1,,system,GAIA submission (agent system)
+HomerAgent,,system,GAIA submission (agent system)
+Hugging Face Agents + GPT-4o,,system,GAIA submission (agent system)
+HuggingFace Agents + Llama3-70B,,system,GAIA submission (agent system)
+Hybrid-Search,,system,GAIA submission (agent system)
+HyperSpace Agent (Flint-40B-MoE + LFM2.5-24B),,system,GAIA submission (agent system)
+IBM CUGA,,system,
+IIII1111,,system,GAIA submission (agent system)
+IMSBAgent,,system,GAIA submission (agent system)
+Icecuber,,system,ARC program-search solution
+InfantAgent,,system,GAIA submission (agent system)
+InfantAgent-04-17,,system,GAIA submission (agent system)
+Intelligence-Indeed Agent,,system,
+IntiA,,system,GAIA submission (agent system)
+Invoker,,system,GAIA submission (agent system)
+JAgent,,system,GAIA submission (agent system)
+JAgent_V2,,system,GAIA submission (agent system)
+JJJJJ111111,,system,GAIA submission (agent system)
+Jace.AI,,system,
+JamesqoAgent,,system,GAIA submission (agent system)
+JameswpAgent,,system,GAIA submission (agent system)
+Jaram 4.0,,system,GAIA submission (agent system)
+Jedi-7B w/ gpt-4o,,system,
+Jedi-7B w/ o3,,system,
+JeniusV0,,system,GAIA submission (agent system)
+Jizhi_Agent,,system,GAIA submission (agent system)
+JoinAI_V0.1.1,,system,GAIA submission (agent system)
+JoinAI_V0.1.2,,system,GAIA submission (agent system)
+JoinAI_V0.1.3,,system,GAIA submission (agent system)
+JoinAI_V0.1.4,,system,GAIA submission (agent system)
+JoinAI_V0.1.6,,system,GAIA submission (agent system)
+JoinAI_V0.1.7,,system,GAIA submission (agent system)
+JoinAI_V0.2,,system,GAIA submission (agent system)
+JoinAI_V0.2.1,,system,GAIA submission (agent system)
+JoinAI_V1.0,,system,GAIA submission (agent system)
+JoinAI_V1.1,,system,GAIA submission (agent system)
+JoinAI_V2,,system,GAIA submission (agent system)
+JoinAI_V2.1,,system,GAIA submission (agent system)
+JoinAI_V2.2,,system,GAIA submission (agent system)
+JoinAI_v0.1.5,,system,GAIA submission (agent system)
+JoyAgent-Genie,,system,GAIA submission (agent system)
+JoyAgent-Genie-v2,,system,GAIA submission (agent system)
+Jsearch_new,,system,GAIA submission (agent system)
+Jsearch_v1,,system,GAIA submission (agent system)
+JunTest1,,system,GAIA submission (agent system)
+K=30 + budget notice,,system,GAIA submission (agent system)
+KKKKK111111,,system,GAIA submission (agent system)
+KKM Agent,,system,GAIA submission (agent system)
+KT-agent-1012,,system,GAIA submission (agent system)
+Keen AgenticOS,,system,GAIA submission (agent system)
+Keen AgenticOS  V1.0,,system,GAIA submission (agent system)
+Keen AgenticOS V1.1,,system,GAIA submission (agent system)
+Keen-Agent,,system,GAIA submission (agent system)
+Keen-Agent-v2,,system,GAIA submission (agent system)
+Keen-Agent-v3,,system,GAIA submission (agent system)
+Keen-Agent-v4,,system,GAIA submission (agent system)
+Kgent,,system,GAIA submission (agent system)
+Kimi-level1-Dextra-level2-Manus-level3,,system,GAIA submission (agent system)
+King AI,,system,GAIA submission (agent system)
+Kun Agent v1.0,,system,GAIA submission (agent system)
+Kun Agent v1.1,,system,GAIA submission (agent system)
+Kushal' Gaia,,system,GAIA submission (agent system)
+L1L2-Uncertain-Probe,,system,GAIA submission (agent system)
+L1_DISPUTED,,system,GAIA submission (agent system)
+L2-Alt-Test-1,,system,GAIA submission (agent system)
+L2-Alt-Test-2,,system,GAIA submission (agent system)
+L2-Probe-Current,,system,GAIA submission (agent system)
+L2_DISPUTED,,system,GAIA submission (agent system)
+L3_DISPUTED,,system,GAIA submission (agent system)
+LLLLLL11111,,system,GAIA submission (agent system)
+LLM Parishad,,system,GAIA submission (agent system)
+LRAA,,system,GAIA submission (agent system)
+LRC-Huawei,,system,GAIA submission (agent system)
+Langfun Agent 2.3,,system,GAIA submission (agent system)
+Langfun Agent v2.0,,system,GAIA submission (agent system)
+Langfun Agent v2.1,,system,GAIA submission (agent system)
+Langfun Agent v2.2,,system,GAIA submission (agent system)
+Langfun Agent v2.3,,system,GAIA submission (agent system)
+Langfun Agent v4.0 (single agent),,system,GAIA submission (agent system)
+Laoxu,,system,GAIA submission (agent system)
+Laoxu-juanwangban,,system,GAIA submission (agent system)
+LeAgent0.1.2.0,,system,GAIA submission (agent system)
+LeAgent_v1.0,,system,GAIA submission (agent system)
+Learn-by-Interact,,system,
+Learn2Memorize,,system,GAIA submission (agent system)
+Leblab Hermes,,system,GAIA submission (agent system)
+Lemon,,system,GAIA submission (agent system)
+Lemon Agent v1.0.8,,system,GAIA submission (agent system)
+Llama 3.1 + Qwen 2.5,,system,
+LowLevelAgent,,system,GAIA submission (agent system)
+LowLevelAgent-StillLow,,system,GAIA submission (agent system)
+Lynn AI,,system,GAIA submission (agent system)
+M&M,,system,GAIA submission (agent system)
+M1-0.01,,system,GAIA submission (agent system)
+M1-0.02,,system,GAIA submission (agent system)
+M1-0.03,,system,GAIA submission (agent system)
+M1-0.05,,system,GAIA submission (agent system)
+MAESTRO,,system,GAIA submission (agent system)
+MAYA,,system,GAIA submission (agent system)
+MAYA_v1,,system,GAIA submission (agent system)
+MINI-21,,system,GAIA submission (agent system)
+MINI-22,,system,GAIA submission (agent system)
+MINI-23,,system,GAIA submission (agent system)
+MINI-24,,system,GAIA submission (agent system)
+MINI-25,,system,GAIA submission (agent system)
+MINI-26,,system,GAIA submission (agent system)
+MINI-27,,system,GAIA submission (agent system)
+MINI-28,,system,GAIA submission (agent system)
+MINI-29,,system,GAIA submission (agent system)
+MINI-30,,system,GAIA submission (agent system)
+MMAC v1.1,,system,GAIA submission (agent system)
+MS-v1,,system,GAIA submission (agent system)
+Maestro 2,,system,GAIA submission (agent system)
+Maestro 3,,system,GAIA submission (agent system)
+Magentic-1,,system,GAIA submission (agent system)
+Magentic-UI,,system,GAIA submission (agent system)
+Manus 1.0 (Manus),,system,
+Manus 1.5 (Manus),,system,
+Manus 1.6 Max (Manus),,system,
+Mario Beta 1,,system,GAIA submission (agent system)
+Mario Beta 2,,system,GAIA submission (agent system)
+Mario Beta 3,,system,GAIA submission (agent system)
+Marsys Vallery V0.1,,system,GAIA submission (agent system)
+Max-1.1,,system,GAIA submission (agent system)
+Max-test,,system,GAIA submission (agent system)
+Mem0-fed,,system,GAIA submission (agent system)
+MetaAgent_v0.1.1,,system,GAIA submission (agent system)
+MetaAgent_v0.2.1,,system,GAIA submission (agent system)
+MetaAgent_v0.3.1,,system,GAIA submission (agent system)
+MetaAgent_v0.4.1,,system,GAIA submission (agent system)
+MetaAgent_v0.4.11,,system,GAIA submission (agent system)
+MetaAgent_v0.5.1,,system,GAIA submission (agent system)
+MetaAgent_v0.5.11,,system,GAIA submission (agent system)
+MetaAgent_v0.6.1,,system,GAIA submission (agent system)
+Miami Nano,,system,GAIA submission (agent system)
+Mimir,,system,GAIA submission (agent system)
+Mimir v0.9.13,,system,GAIA submission (agent system)
+MinA v0.1,,system,GAIA submission (agent system)
+MinA v0.2,,system,GAIA submission (agent system)
+MinA v0.3,,system,GAIA submission (agent system)
+MinA v0.4,,system,GAIA submission (agent system)
+MindForger 0.0.10,,system,GAIA submission (agent system)
+MindForger 0.0.11,,system,GAIA submission (agent system)
+MindForger 0.0.12,,system,GAIA submission (agent system)
+MindForger 0.0.13,,system,GAIA submission (agent system)
+MindForger 0.0.14,,system,GAIA submission (agent system)
+MindForger 0.0.15,,system,GAIA submission (agent system)
+MindForger 0.0.8,,system,GAIA submission (agent system)
+MindForger 0.0.9,,system,GAIA submission (agent system)
+MindForger v0.0.7,,system,GAIA submission (agent system)
+MiroFlow (Reproducible!),,system,GAIA submission (agent system)
+MiroFlow Azure,,system,GAIA submission (agent system)
+MiroFlow optimized,,system,GAIA submission (agent system)
+Mistral Magistral,,system,"SEAL product entry, model version unstated"
+Mixed Models,,system,
+Modified Hugging Face Agents + GPT-4o,,system,GAIA submission (agent system)
+Modified Sibyl System,,system,GAIA submission (agent system)
+Mozi-Agent-V2,,system,GAIA submission (agent system)
+Mozi-Agent-V2.6,,system,GAIA submission (agent system)
+Mozi-Agent-v1,,system,GAIA submission (agent system)
+Mozi2.6,,system,GAIA submission (agent system)
+Mozi3.5,,system,GAIA submission (agent system)
+Mozi_agent,,system,GAIA submission (agent system)
+Mozi_agent_V3.2,,system,GAIA submission (agent system)
+Mozi_agent_v3.1_new,,system,GAIA submission (agent system)
+Multi-Agent Experiment v0.1 (powered by AutoGen),,system,GAIA submission (agent system)
+Multiple,,system,
+MyGAIA_Agent_v1,,system,GAIA submission (agent system)
+NV-EmbedCode + claude-3-5-sonnet-20241022 + deepseek-v3 + o3-mini + gpt-4o-2024-05-13 + gpt-4-turbo-2024-04-09 + Qwen/Qwen2.5-72B-Instruct + meta-llama/Llama-3.1-405B-Instruct + meta-llama/Llama-3.3-70B-Instruct,,system,
+NV-EmbedCode + o3 + o3-mini + o1 + gpt-4.1 + gpt-4o-2024-05-13 + gpt-4-turbo-2024-04-09 + claude-3-7-sonnet-20250219 + deepseek-v3 + Qwen/Qwen2.5-72B-Instruct + meta-llama/Llama-3.1-405B-Instruct + meta-llama/Llama-3.3-70B-Instruct,,system,
+NVARC,,system,ARC Prize team solution
+Narada AI,,system,
+Narada AI Code,,system,
+Nemotron-ToolOrchestra,,system,GAIA submission (agent system)
+Nemotron-ToolOrchestra-0106,,system,GAIA submission (agent system)
+Nemotron-ToolOrchestra-0107,,system,GAIA submission (agent system)
+NextGenAgent,,system,GAIA submission (agent system)
+Nexus,,system,GAIA submission (agent system)
+Nexus test,,system,GAIA submission (agent system)
+Nexus test 1,,system,GAIA submission (agent system)
+OKTAI Light,,system,GAIA submission (agent system)
+OPS-Agentic-Search,,system,GAIA submission (agent system)
+OS-Symphony w/ GPT-5,,system,
+OWL++,,system,GAIA submission (agent system)
+Omega,,system,GAIA submission (agent system)
+OmniSearch,,system,GAIA submission (agent system)
+OmniSeek_Preview,,system,GAIA submission (agent system)
+OmniSeek_Preview_v1,,system,GAIA submission (agent system)
+OmniSeek_Preview_v1.1,,system,GAIA submission (agent system)
+OmniSeek_Preview_v1.2,,system,GAIA submission (agent system)
+OneAgent,,system,GAIA submission (agent system)
+OpAgent,,system,
+OpenAPA w/ gemini-3.1-pro,,system,
+OpenHands Versa,,system,GAIA submission (agent system)
+OpenHands v0.28.1,,system,GAIA submission (agent system)
+OpenManus,,system,GAIA submission (agent system)
+Ops-Agentic-Search-2.0,,system,GAIA submission (agent system)
+Orchestrator,,system,GAIA submission (agent system)
+Orchestrator_1,,system,GAIA submission (agent system)
+Orchestrator_v2,,system,GAIA submission (agent system)
+Orchestrator_web,,system,GAIA submission (agent system)
+Ormind v0.1,,system,GAIA submission (agent system)
+Ormind v0.2,,system,GAIA submission (agent system)
+OxyGent,,system,GAIA submission (agent system)
+OxyGent-v0.1,,system,GAIA submission (agent system)
+OxyGent-v0.2,,system,GAIA submission (agent system)
+OxyGent_v2,,system,GAIA submission (agent system)
+OxyGent_v4,,system,GAIA submission (agent system)
+Oxygent_v3,,system,GAIA submission (agent system)
+PACT-HAIKU5.5,,system,GAIA submission (agent system)
+PACT-QWEN3.8-27B-FP16,,system,GAIA submission (agent system)
+PanjabiMC-Agent,,system,GAIA submission (agent system)
+Patel et al + 2024,,system,
+PetProject,,system,GAIA submission (agent system)
+Phoenix-Agent-v2.0,,system,GAIA submission (agent system)
+Pointer Agent w/ Opus 4.7,,system,
+Pointer Agent w/ Sonnet 4.6,,system,
+Probe-763a8789q-8L1-8f2e558f,,system,GAIA submission (agent system)
+Probe-L3-5tasks,,system,GAIA submission (agent system)
+Probe-Scan-A-16L1-16L2,,system,GAIA submission (agent system)
+Prometheus,,system,GAIA submission (agent system)
+Prometheus (Claude + Cascading Router) v2,,system,GAIA submission (agent system)
+Prometheus (Claude + Cascading Router) v3,,system,GAIA submission (agent system)
+Prometheus17,,system,GAIA submission (agent system)
+Prometheus2,,system,GAIA submission (agent system)
+Prometheus3,,system,GAIA submission (agent system)
+Prometheus4,,system,GAIA submission (agent system)
+PurpleNightmare,,system,GAIA submission (agent system)
+PurpleNightmare-ppo-qwen2.5-7b,,system,GAIA submission (agent system)
+QWEAGENT00,,system,GAIA submission (agent system)
+QW_BT,,system,GAIA submission (agent system)
+QW_FR,,system,GAIA submission (agent system)
+QW_FR2,,system,GAIA submission (agent system)
+Qwen-3-Memory,,system,GAIA submission (agent system)
+Qwen-7B @ LM-Studio,,system,GAIA submission (agent system)
+Raccoon AI,,system,GAIA submission (agent system)
+ReAct E1,,system,GAIA submission (agent system)
+ReAct+BT,,system,GAIA submission (agent system)
+ReActSolver,,system,GAIA submission (agent system)
+ReAct_E1_ds,,system,GAIA submission (agent system)
+ReAct_E5_ds,,system,GAIA submission (agent system)
+ReAct_ds_fr,,system,GAIA submission (agent system)
+ReAct_fr,,system,GAIA submission (agent system)
+Replicated Hugging Face Agents + GPT-4o,,system,GAIA submission (agent system)
+Replicated Hugging Face Agents + GPT-4o mini,,system,GAIA submission (agent system)
+RickyShaw,,system,GAIA submission (agent system)
+RickyShaw999,,system,GAIA submission (agent system)
+RickyShawXYZ,,system,GAIA submission (agent system)
+Rishav,,system,GAIA submission (agent system)
+Rishav GAIA OpenAI Tool Agent,,system,GAIA submission (agent system)
+Rishav-GAIA-Agent-v1,,system,GAIA submission (agent system)
+Rozd_test_code,,system,GAIA submission (agent system)
+SB-Agent,,system,GAIA submission (agent system)
+SB-Agent-2,,system,GAIA submission (agent system)
+SB-Agent-3,,system,GAIA submission (agent system)
+SB-Agent-4,,system,GAIA submission (agent system)
+SB-Agent-5,,system,GAIA submission (agent system)
+SB-Agent-6,,system,GAIA submission (agent system)
+SCP-V2 Epistemic Kernel,,system,GAIA submission (agent system)
+SHADOW HARNESS,,system,GAIA submission (agent system)
+SHADOW HARNESS V10,,system,GAIA submission (agent system)
+SHADOW HARNESS V3,,system,GAIA submission (agent system)
+SHADOW HARNESS V6,,system,GAIA submission (agent system)
+SHAPARTNER,,system,GAIA submission (agent system)
+SHAPARTNER V1.01,,system,GAIA submission (agent system)
+SHAPARTNER V1.02,,system,GAIA submission (agent system)
+SHAPARTNER V10,,system,GAIA submission (agent system)
+SHAPARTNER V11,,system,GAIA submission (agent system)
+SHAPARTNER V2,,system,GAIA submission (agent system)
+SHAPARTNER V3,,system,GAIA submission (agent system)
+SHAPARTNER V4,,system,GAIA submission (agent system)
+SHAPARTNER V5,,system,GAIA submission (agent system)
+SHAPARTNER V8,,system,GAIA submission (agent system)
+SMP Agent,,system,GAIA submission (agent system)
+SU AI Zero,,system,GAIA submission (agent system)
+SU Zero - Shuqian Series Pro MAX,,system,GAIA submission (agent system)
+ScribeAgent + GPT-4o,,system,
+Shadow,,system,GAIA submission (agent system)
+Shadow Agent V2.0,,system,GAIA submission (agent system)
+Shadow Harness  V12,,system,GAIA submission (agent system)
+Shadow Harness  V13,,system,GAIA submission (agent system)
+Shadow Harness  V14,,system,GAIA submission (agent system)
+Shadow Harness  V15,,system,GAIA submission (agent system)
+Shadow Harness  V2.01,,system,GAIA submission (agent system)
+Shadow Harness  V3.01,,system,GAIA submission (agent system)
+Shadow Harness V 1.04,,system,GAIA submission (agent system)
+Shadow Harness V1.01,,system,GAIA submission (agent system)
+Shadow Harness V1.02,,system,GAIA submission (agent system)
+Shadow Harness V1.03,,system,GAIA submission (agent system)
+Shadow Harness V1.05,,system,GAIA submission (agent system)
+Shadow Harness V1.06,,system,GAIA submission (agent system)
+Shadow Harness V1.07,,system,GAIA submission (agent system)
+Shadow Harness V1.08,,system,GAIA submission (agent system)
+Shadow Harness V1.09,,system,GAIA submission (agent system)
+Shadow Harness V11,,system,GAIA submission (agent system)
+Shadow Harness V4,,system,GAIA submission (agent system)
+Shadow Harness V4.01,,system,GAIA submission (agent system)
+Shadow Harness V5,,system,GAIA submission (agent system)
+Shadow Harness V5.01,,system,GAIA submission (agent system)
+Shadow Harness V6.01,,system,GAIA submission (agent system)
+Shadow Harness V7.01,,system,GAIA submission (agent system)
+Shadow Harness V8,,system,GAIA submission (agent system)
+Shadow Harness V8.01,,system,GAIA submission (agent system)
+Shadow Harness V9,,system,GAIA submission (agent system)
+Shadow V2,,system,GAIA submission (agent system)
+ShadowAgent,,system,GAIA submission (agent system)
+Shandow V3,,system,GAIA submission (agent system)
+Shapartner V6,,system,GAIA submission (agent system)
+Shapartner V7,,system,GAIA submission (agent system)
+ShawnAgent v1.7,,system,GAIA submission (agent system)
+ShawnAgent_v0.3,,system,GAIA submission (agent system)
+ShawnAgent_v1.0,,system,GAIA submission (agent system)
+ShawnAgent_v1.1,,system,GAIA submission (agent system)
+ShawnAgent_v1.2,,system,GAIA submission (agent system)
+ShawnAgent_v1.3,,system,GAIA submission (agent system)
+ShawnAgent_v1.4,,system,GAIA submission (agent system)
+ShawnAgent_v1.5,,system,GAIA submission (agent system)
+ShawnAgent_v1.6,,system,GAIA submission (agent system)
+ShawnAgent_v2.0,,system,GAIA submission (agent system)
+ShawnAgent_v2.1,,system,GAIA submission (agent system)
+ShawnAgent_v3.0,,system,GAIA submission (agent system)
+ShawnAgent_v3.1,,system,GAIA submission (agent system)
+ShawnOpenAgent_v1.0,,system,GAIA submission (agent system)
+ShawnOpenAgent_v1.1,,system,GAIA submission (agent system)
+Shenova AI,,system,GAIA submission (agent system)
+Sibyl System v0.1,,system,GAIA submission (agent system)
+Sibyl System v0.2,,system,GAIA submission (agent system)
+SimpleAgent,,system,GAIA submission (agent system)
+SimpleReact,,system,GAIA submission (agent system)
+SimpleTest0130,,system,GAIA submission (agent system)
+Simple_Test_v0.2,,system,GAIA submission (agent system)
+Skywork Deep Research Agent v2,,system,GAIA submission (agent system)
+Skywork Super Agents v1,,system,GAIA submission (agent system)
+Skywork Super Agents v1.1,,system,GAIA submission (agent system)
+Slai Agent,,system,GAIA submission (agent system)
+Slai Agent Runtime,,system,GAIA submission (agent system)
+SmolAgents-Qwen-Coder,,system,GAIA submission (agent system)
+Sonnet Agent,,system,GAIA submission (agent system)
+Sonnet agent v1.1,,system,GAIA submission (agent system)
+SteP,,system,
+Stradns-Opus5.5,,system,GAIA submission (agent system)
+Su Zero + SQ Pro,,system,GAIA submission (agent system)
+Su Zero + Shuqian Lite,,system,GAIA submission (agent system)
+Su Zero Ultra,,system,GAIA submission (agent system)
+Submit Test,,system,GAIA submission (agent system)
+Sukuna V0.1,,system,GAIA submission (agent system)
+Sukuna V0.1.1,,system,GAIA submission (agent system)
+Sukuna V0.1.2,,system,GAIA submission (agent system)
+Sukuna V0.1.3,,system,GAIA submission (agent system)
+Sukuna V0.1.4,,system,GAIA submission (agent system)
+Sukuna V0.1.5,,system,GAIA submission (agent system)
+Sukuna V0.1.6,,system,GAIA submission (agent system)
+Sukuna V0.1.7,,system,GAIA submission (agent system)
+Sukuna V0.1.8,,system,GAIA submission (agent system)
+Sukuna V0.1.9,,system,GAIA submission (agent system)
+Summer-v0.1,,system,GAIA submission (agent system)
+Summer-v0.2,,system,GAIA submission (agent system)
+SuperAgent,,system,GAIA submission (agent system)
+SuperCheerlink alpha,,system,GAIA submission (agent system)
+SuperCheerlink beta,,system,GAIA submission (agent system)
+SuperCheerlink beta 2,,system,GAIA submission (agent system)
+SuperCheerlink beta 3,,system,GAIA submission (agent system)
+SuperCheerlink beta 4,,system,GAIA submission (agent system)
+SuperCheerlink beta 5,,system,GAIA submission (agent system)
+SuperMonster,,system,GAIA submission (agent system)
+SuperMonster_v2,,system,GAIA submission (agent system)
+SuperMonster_v3,,system,GAIA submission (agent system)
+Synjones,,system,GAIA submission (agent system)
+T.T,,system,GAIA submission (agent system)
+T101,,system,GAIA submission (agent system)
+TEST 103-106,,system,GAIA submission (agent system)
+TEST 106-109,,system,GAIA submission (agent system)
+TEST-106-115,,system,GAIA submission (agent system)
+TEST-108-111,,system,GAIA submission (agent system)
+TEST-11-2-110,,system,GAIA submission (agent system)
+TEST0907,,system,GAIA submission (agent system)
+TJ Agent,,system,GAIA submission (agent system)
+TJ HuaweiAgent3.0,,system,GAIA submission (agent system)
+TJ-0315,,system,GAIA submission (agent system)
+TJ-0405,,system,GAIA submission (agent system)
+TJHUA,,system,GAIA submission (agent system)
+TJHuaweiAgent,,system,GAIA submission (agent system)
+TTI,,system,
+Tab-Browser,,system,GAIA submission (agent system)
+TapeAgent v0.1,,system,GAIA submission (agent system)
+TapeAgent v0.1 mini,,system,GAIA submission (agent system)
+TapeAgent v0.2,,system,GAIA submission (agent system)
+TapeAgent v0.2 mini,,system,GAIA submission (agent system)
+TapeAgents & BrowserGym,,system,GAIA submission (agent system)
+Test 101-1317,,system,GAIA submission (agent system)
+Test 109-112,,system,GAIA submission (agent system)
+Test 121-1317,,system,GAIA submission (agent system)
+Test-0428,,system,GAIA submission (agent system)
+Test-101-1314,,system,GAIA submission (agent system)
+Test-deepseek,,system,GAIA submission (agent system)
+Test101-103,,system,GAIA submission (agent system)
+Test_agent_part1,,system,GAIA submission (agent system)
+Test_agent_part2,,system,GAIA submission (agent system)
+Test_agent_part3,,system,GAIA submission (agent system)
+Test_agent_part4,,system,GAIA submission (agent system)
+Thingo,,system,GAIA submission (agent system)
+Tongji Agent,,system,GAIA submission (agent system)
+Tongji Agent deepseek 2.1,,system,GAIA submission (agent system)
+Tongji_Huawei-Agent-0421,,system,GAIA submission (agent system)
+Tongji_HuaweiAgent_tool_rl270,,system,GAIA submission (agent system)
+Tongji_Huawei_Agent-0414,,system,GAIA submission (agent system)
+Tongji_Huawei_Agent-0420,,system,GAIA submission (agent system)
+Trase Agent,,system,GAIA submission (agent system)
+Trase Agent v0.1,,system,GAIA submission (agent system)
+Trase Agent v0.2,,system,GAIA submission (agent system)
+Trase Agent v0.3,,system,GAIA submission (agent system)
+Tufa Labs,,system,ARC Prize team solution
+UK AI Safety Institute Internal,,system,GAIA submission (agent system)
+UiPath Screen Agent w/ GPT-5,,system,
+UiPath Screen Agent w/ Opus 4.5,,system,
+Umaid Gemini Agent,,system,GAIA submission (agent system)
+Undisclosed,,system,undisclosed model inside a named agent
+VISTA-QWEN3.8-27B-FP16,,system,GAIA submission (agent system)
+VLAA-GUI w/ Opus 4.5,,system,
+VM Agent,,system,GAIA submission (agent system)
+Vector Assist,,system,GAIA submission (agent system)
+Villain,,system,GAIA submission (agent system)
+WA0824,,system,GAIA submission (agent system)
+Warm-up Act,,system,GAIA submission (agent system)
+WebOperator + GPT-4o,,system,
+WebPilot,,system,
+WelfareWise,,system,GAIA submission (agent system)
+XAH V1.0,,system,GAIA submission (agent system)
+XAH V1.1,,system,GAIA submission (agent system)
+XL-V0,,system,GAIA submission (agent system)
+XWork-MultiAgent,,system,GAIA submission (agent system)
+XXP Agent,,system,GAIA submission (agent system)
+XXXXX111111,,system,GAIA submission (agent system)
+YAA,,system,GAIA submission (agent system)
+Yet Another Agent,,system,GAIA submission (agent system)
+Yet Another Agent v0828,,system,GAIA submission (agent system)
+Yi-Chia Chen @ Fields Model,,system,ARC Prize solution
+ZFirst-Level3-Submission,,system,GAIA submission (agent system)
+ZZZ11111111,,system,GAIA submission (agent system)
+Zena_Test,,system,GAIA submission (agent system)
+Zhaodao Agent,,system,GAIA submission (agent system)
+Zhaodao Agent v1.1,,system,GAIA submission (agent system)
+ZywOo,,system,GAIA submission (agent system)
+a1,,system,GAIA submission (agent system)
+aa,,system,GAIA submission (agent system)
+aaagent222,,system,GAIA submission (agent system)
+aagent111,,system,GAIA submission (agent system)
+aagent99999,,system,GAIA submission (agent system)
+aanya v1,,system,GAIA submission (agent system)
+abcdagent v26.08.31,,system,GAIA submission (agent system)
+abcdagent v26.09.02,,system,GAIA submission (agent system)
+abcdagent v26.09.04,,system,GAIA submission (agent system)
+abcdagent v26.09.08,,system,GAIA submission (agent system)
+abcdagent v26.09.09,,system,GAIA submission (agent system)
+abcdagent v26.09.17,,system,GAIA submission (agent system)
+abcdagent v26.09.17_v2,,system,GAIA submission (agent system)
+abcdagent v26.09.17_v3,,system,GAIA submission (agent system)
+abcdagent v26.09.20,,system,GAIA submission (agent system)
+abcdagent v26.09.28,,system,GAIA submission (agent system)
+abcdagent v26.09.28_2,,system,GAIA submission (agent system)
+abcdagent v26.09.28_3,,system,GAIA submission (agent system)
+abcdagent v26.09.29,,system,GAIA submission (agent system)
+abcdagent v26.10.06,,system,GAIA submission (agent system)
+abcdagent v26.10.13,,system,GAIA submission (agent system)
+abcdagent v26.10.13_2,,system,GAIA submission (agent system)
+abcdagent v26.10.15,,system,GAIA submission (agent system)
+abcdagent v26.10.19,,system,GAIA submission (agent system)
+abcdagent v26.10.20,,system,GAIA submission (agent system)
+abcdagent v26.10.20_v2,,system,GAIA submission (agent system)
+abcdagent v26.11.10,,system,GAIA submission (agent system)
+abcdagent v26.11.11_2,,system,GAIA submission (agent system)
+abcdagent v26.11.18_2,,system,GAIA submission (agent system)
+abcdagent v27.10.08,,system,GAIA submission (agent system)
+abcdagent v27.10.12,,system,GAIA submission (agent system)
+abdelrahman,,system,GAIA submission (agent system)
+acescr,,system,GAIA submission (agent system)
+acetrue1,,system,GAIA submission (agent system)
+acwme33,,system,GAIA submission (agent system)
+adaptive_m1_piecewise_eps003_run2,,system,GAIA submission (agent system)
+adaptive_m1_piecewise_eps003_run2_v41_retry,,system,GAIA submission (agent system)
+agent,,system,GAIA submission (agent system)
+agent 3208,,system,GAIA submission (agent system)
+agent V1.0,,system,GAIA submission (agent system)
+agent cons,,system,GAIA submission (agent system)
+agent s2 w/ gemini-2.5-pro,,system,
+agent s2.5 w/ o3,,system,
+agent s3 w/ GPT-5 bBoN (N=1),,system,
+agent s3 w/ Opus 4.5 + GPT-5 bBoN (N=10),,system,
+agent s3 w/ Opus 4.5 bBoN (N=1),,system,
+agent testv2,,system,GAIA submission (agent system)
+agent zero v1.1,,system,GAIA submission (agent system)
+agent zero v1.2,,system,GAIA submission (agent system)
+agent-4321,,system,GAIA submission (agent system)
+agent-bz,,system,GAIA submission (agent system)
+agent-kelvin,,system,GAIA submission (agent system)
+agent-plan,,system,GAIA submission (agent system)
+agent-pro,,system,GAIA submission (agent system)
+agent-scus,,system,GAIA submission (agent system)
+agent-trial-01,,system,GAIA submission (agent system)
+agent-urus,,system,GAIA submission (agent system)
+agent.912,,system,GAIA submission (agent system)
+agent0623,,system,GAIA submission (agent system)
+agent12234,,system,GAIA submission (agent system)
+agent1257,,system,GAIA submission (agent system)
+agent1543,,system,GAIA submission (agent system)
+agent2025.0,,system,GAIA submission (agent system)
+agent21,,system,GAIA submission (agent system)
+agent2123,,system,GAIA submission (agent system)
+agent21345,,system,GAIA submission (agent system)
+agent3,,system,GAIA submission (agent system)
+agent32145,,system,GAIA submission (agent system)
+agent333,,system,GAIA submission (agent system)
+agent341,,system,GAIA submission (agent system)
+agent345,,system,GAIA submission (agent system)
+agent404,,system,GAIA submission (agent system)
+agent4567,,system,GAIA submission (agent system)
+agent_0704,,system,GAIA submission (agent system)
+agent_0711,,system,GAIA submission (agent system)
+agent_0718,,system,GAIA submission (agent system)
+agent_0728,,system,GAIA submission (agent system)
+agent_0823_0_10,,system,GAIA submission (agent system)
+agent_0823_10_20,,system,GAIA submission (agent system)
+agent_0823_20_30,,system,GAIA submission (agent system)
+agent_0823_full41,,system,GAIA submission (agent system)
+agent_0826_0_10,,system,GAIA submission (agent system)
+agent_0827_0_10,,system,GAIA submission (agent system)
+agent_0827_30-40,,system,GAIA submission (agent system)
+agent_0827_30_41_fixed,,system,GAIA submission (agent system)
+agent_08291717_gogogogogogo,,system,GAIA submission (agent system)
+agent_0829_from0to41_high,,system,GAIA submission (agent system)
+agent_0829_from0to41_high_full,,system,GAIA submission (agent system)
+agent_0829_from0to41_low_full,,system,GAIA submission (agent system)
+agent_0829_full32_bbbbbbbbb,,system,GAIA submission (agent system)
+agent_0829_full_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,,system,GAIA submission (agent system)
+agent_0830_0_10_level2222222,,system,GAIA submission (agent system)
+agent_0830_10_20_level2222222,,system,GAIA submission (agent system)
+agent_0830_20_30_level2222222,,system,GAIA submission (agent system)
+agent_0830_30_40_level2222222,,system,GAIA submission (agent system)
+agent_0830_40_50_level2222222,,system,GAIA submission (agent system)
+agent_0830_50_60_level2222222,,system,GAIA submission (agent system)
+agent_0830_60_70_level2222222,,system,GAIA submission (agent system)
+agent_0830_70_80_level2222222,,system,GAIA submission (agent system)
+agent_0830_80_90_level2222222,,system,GAIA submission (agent system)
+agent_0830_90_100_level2222222,,system,GAIA submission (agent system)
+agent_0831__0_10_level3333333,,system,GAIA submission (agent system)
+agent_0831__10_20_level3333333,,system,GAIA submission (agent system)
+agent_0831__20_30_level3333333,,system,GAIA submission (agent system)
+agent_0831__30_40_level3333333,,system,GAIA submission (agent system)
+agent_0901_best_result,,system,GAIA submission (agent system)
+agent_0901_blqz,,system,GAIA submission (agent system)
+agent_0901_level2_55,,system,GAIA submission (agent system)
+agent_0901_level2_72,,system,GAIA submission (agent system)
+agent_0901_level2_93,,system,GAIA submission (agent system)
+agent_0901_level2_94,,system,GAIA submission (agent system)
+agent_30may2025,,system,GAIA submission (agent system)
+agent_66,,system,GAIA submission (agent system)
+agent_7337,,system,GAIA submission (agent system)
+agent_911,,system,GAIA submission (agent system)
+agent_aic_v0,,system,GAIA submission (agent system)
+agent_base,,system,GAIA submission (agent system)
+agent_cq,,system,GAIA submission (agent system)
+agent_for_glm_test,,system,GAIA submission (agent system)
+agent_geo_v0.1,,system,GAIA submission (agent system)
+agent_name=a13_agent,,system,GAIA submission (agent system)
+agent_name=cosight_43,,system,GAIA submission (agent system)
+agent_name=maya_45,,system,GAIA submission (agent system)
+agent_rev1,,system,GAIA submission (agent system)
+agent_revise,,system,GAIA submission (agent system)
+agent_syno888,,system,GAIA submission (agent system)
+agent_test_11-12,,system,GAIA submission (agent system)
+agent_tshua,,system,GAIA submission (agent system)
+agentao,,system,GAIA submission (agent system)
+agentqw1,,system,GAIA submission (agent system)
+agentqweer,,system,GAIA submission (agent system)
+agentqwert,,system,GAIA submission (agent system)
+agents-z-v0.2,,system,GAIA submission (agent system)
+agnet_test1,,system,GAIA submission (agent system)
+agnetx,,system,GAIA submission (agent system)
+ai 123,,system,GAIA submission (agent system)
+ai 1231,,system,GAIA submission (agent system)
+ai 1232,,system,GAIA submission (agent system)
+ai 1233,,system,GAIA submission (agent system)
+ai 1234,,system,GAIA submission (agent system)
+ai 1235,,system,GAIA submission (agent system)
+ai 1236,,system,GAIA submission (agent system)
+ai 1237,,system,GAIA submission (agent system)
+ai 1238,,system,GAIA submission (agent system)
+ai 1239,,system,GAIA submission (agent system)
+ai 1241,,system,GAIA submission (agent system)
+ai 1242,,system,GAIA submission (agent system)
+ai 1243,,system,GAIA submission (agent system)
+ai 1244,,system,GAIA submission (agent system)
+ai 1245,,system,GAIA submission (agent system)
+ai 1246,,system,GAIA submission (agent system)
+aiagent,,system,GAIA submission (agent system)
+anonymous agent2,,system,GAIA submission (agent system)
+ant_test,,system,GAIA submission (agent system)
+antchain_agent,,system,GAIA submission (agent system)
+appleLRLLL,,system,GAIA submission (agent system)
+ari-cli with arbiter agent,,system,GAIA submission (agent system)
+assisgnment_agent,,system,GAIA submission (agent system)
+asss,,system,GAIA submission (agent system)
+asx-1,,system,GAIA submission (agent system)
+aworldGUIAgent-v1,,system,
+banana3,,system,GAIA submission (agent system)
+banana_check,,system,GAIA submission (agent system)
+banana_check2,,system,GAIA submission (agent system)
+banana_check_dec10,,system,GAIA submission (agent system)
+banana_check_dec11,,system,GAIA submission (agent system)
+banana_check_dec15,,system,GAIA submission (agent system)
+banana_check_dec16,,system,GAIA submission (agent system)
+banana_check_dec18,,system,GAIA submission (agent system)
+banana_check_dec19,,system,GAIA submission (agent system)
+banana_check_dec8,,system,GAIA submission (agent system)
+banana_check_dec9,,system,GAIA submission (agent system)
+banana_check_is_back,,system,GAIA submission (agent system)
+banana_check_jan15,,system,GAIA submission (agent system)
+banana_check_jan20,,system,GAIA submission (agent system)
+banana_check_jan21,,system,GAIA submission (agent system)
+banana_check_jan22,,system,GAIA submission (agent system)
+banana_check_jan23,,system,GAIA submission (agent system)
+banana_check_jan29,,system,GAIA submission (agent system)
+bandit,,system,GAIA submission (agent system)
+bandit-flow,,system,GAIA submission (agent system)
+bandit1,,system,GAIA submission (agent system)
+bandit2,,system,GAIA submission (agent system)
+bandit3,,system,GAIA submission (agent system)
+bandit4,,system,GAIA submission (agent system)
+bandit5,,system,GAIA submission (agent system)
+bandit6,,system,GAIA submission (agent system)
+basic,,system,GAIA submission (agent system)
+basic2,,system,GAIA submission (agent system)
+bbasic,,system,GAIA submission (agent system)
+bbdd,,system,GAIA submission (agent system)
+bilberry,,system,GAIA submission (agent system)
+bl-agent,,system,GAIA submission (agent system)
+blueberries,,system,GAIA submission (agent system)
+blueberries_23,,system,GAIA submission (agent system)
+blueberry,,system,GAIA submission (agent system)
+claude-3-5-haiku-latest + claude-3.5-sonnet-latest,,system,
+claude-3-5-sonnet-20241022 + claude-3.5-sonnet-20241022,,system,
+claude-3-5-sonnet-20241022 + deepseek-reasoner,,system,
+claude-3-5-sonnet-20241022 + gpt-4o-2024-08-06,,system,
+claude-3-5-sonnet-20241022 + gpt-4o-2024-08-06 + o1-preview,,system,
+claude-3-5-sonnet-20241022 + o1-mini,,system,
+claude-3-7-sonnet-20250219 + claude-3-5-haiku-20241022 + gemini-2.5-pro-preview-05-06 + gemini-2.5-flash-preview-04-17 + o4-mini-2025-04-16 + gpt-4o-mini + text-embedding-3-small,,system,
+claude-3-7-sonnet-20250219 + gemini-2.5-pro-preview-05-06,,system,
+claude-3-7-sonnet-20250219 + o3 + gemini-2.5-pro,,system,
+claude-3-7-sonnet-20250219 + o3 + o4-mini,,system,
+claude-3-7-sonnet-20250219 + o4-mini,,system,
+claude-3-opus-20240229 + gpt-4o-2024-08-06,,system,
+claude-3.5-sonnet-20241022 + o3-mini + o4-mini,,system,
+claude-4-sonnet + claude-4.1-opus + gpt-5-0807-global + gemini-2.5-pro-06-17,,system,
+claude-4-sonnet + gpt-4.1,,system,
+claude-4-sonnet + o4-mini,,system,
+claude-4-sonnet-20250514 + o3-mini + o4-mini,,system,
+claude-4-sonnet-20250522 + claude-4-opus-20250522 + claude-3-7-sonnet-20250219 + gemini-2.5-pro-preview-06-05,,system,
+claude-haiku-4-5 + gemini-3-pro-preview,,system,
+claude-haiku-4-5 + gpt-5.2,,system,
+claude-haiku-4-5-20251001 + claude-sonnet-4-5-20250929 + gpt-5-nano,,system,
+claude-haiku-4-5-20251001 + gemini-3-pro-preview + gpt-5-nano,,system,
+claude-opus-4-6 + gemini-3-flash-preview + gemini-3.1-pro-preview + gpt-5.3-codex,,system,
+claude-opus-4-7 + gemini-3.1-pro-preview + gpt-5.5,,system,
+claude-sonnet-4-20250514 + claude-3-7-sonnet-20250219 + gemini-2.5-pro + gpt-4.1-2025-04-14,,system,
+claude-sonnet-4-20250514 + gpt-4o,,system,
+claude-sonnet-4-20250514 + gpt-5,,system,
+claude-sonnet-4.5 + gpt-5,,system,
+cola_team_0620_test,,system,GAIA submission (agent system)
+cola_team_0621_test,,system,GAIA submission (agent system)
+cola_team_0627_test,,system,GAIA submission (agent system)
+cosight,,system,GAIA submission (agent system)
+cranberry,,system,GAIA submission (agent system)
+csy_v0.2,,system,GAIA submission (agent system)
+cty,,system,GAIA submission (agent system)
+d43690779ceb45,,system,GAIA submission (agent system)
+dareAGENT,,system,GAIA submission (agent system)
+darewinwt,,system,GAIA submission (agent system)
+darewpAgent,,system,GAIA submission (agent system)
+das_agent,,system,GAIA submission (agent system)
+das_agent v0.2,,system,GAIA submission (agent system)
+das_agent v0.3,,system,GAIA submission (agent system)
+das_agent v0.4 mini,,system,GAIA submission (agent system)
+deepseek,,system,GAIA submission (agent system)
+delta-f,,system,GAIA submission (agent system)
+delta-i,,system,GAIA submission (agent system)
+desearch,,system,GAIA submission (agent system)
+desearch v0.2,,system,GAIA submission (agent system)
+desearch v0.4,,system,GAIA submission (agent system)
+deserach v0.3,,system,GAIA submission (agent system)
+dev1ce,,system,GAIA submission (agent system)
+dma-mas,,system,GAIA submission (agent system)
+dr-0.0,,system,GAIA submission (agent system)
+dsglm,,system,GAIA submission (agent system)
+duetouniqueness2,,system,GAIA submission (agent system)
+dyme_0830,,system,GAIA submission (agent system)
+dyme_0902,,system,GAIA submission (agent system)
+dyme_0903,,system,GAIA submission (agent system)
+dyme_agent_0819_test,,system,GAIA submission (agent system)
+dyme_agent_0827,,system,GAIA submission (agent system)
+dyme_kt_0912,,system,GAIA submission (agent system)
+e37c9a821fb604,,system,GAIA submission (agent system)
+elderberry,,system,GAIA submission (agent system)
+escope_v1,,system,GAIA submission (agent system)
+escope_v1.1,,system,GAIA submission (agent system)
+exo-2025-11-12-distilled-with-feedback,,system,GAIA submission (agent system)
+exo-unoptimized,,system,GAIA submission (agent system)
+exo-vanilla-react,,system,GAIA submission (agent system)
+f600dbs7b,,system,GAIA submission (agent system)
+fac8-3796-3722,,system,GAIA submission (agent system)
+fhswf-gaia-smolagents,,system,GAIA submission (agent system)
+fhswf-smolagents,,system,GAIA submission (agent system)
+fhswfgaia,,system,GAIA submission (agent system)
+fruit check,,system,GAIA submission (agent system)
+fruit_check_1,,system,GAIA submission (agent system)
+gaia_agent1,,system,GAIA submission (agent system)
+gaia_agent_huggingfacet,,system,GAIA submission (agent system)
+gemini-3-flash-with-search,,system,GAIA submission (agent system)
+gemini-3.1-pro-preview + gpt-3.5-codex,,system,
+gemini-3.1-pro-preview + gpt-5.3-codex,,system,
+gemini-3.1-pro-s1-react,,system,GAIA submission (agent system)
+gemini-3.1-pro-s1-react-corrected,,system,GAIA submission (agent system)
+gemini-3.1-pro-s2-PAR,,system,GAIA submission (agent system)
+gemini-cot,,system,GAIA submission (agent system)
+genagent_v1.0.5,,system,GAIA submission (agent system)
+genagent_v1.0.6,,system,GAIA submission (agent system)
+gfdsg,,system,GAIA submission (agent system)
+ggbond,,system,GAIA submission (agent system)
+ggbond_1,,system,GAIA submission (agent system)
+gina,,system,GAIA submission (agent system)
+gina_920,,system,GAIA submission (agent system)
+gobeta1,,system,GAIA submission (agent system)
+gooseberry,,system,GAIA submission (agent system)
+gpt-5 + claude-sonnet-4-20250514,,system,
+grok-4.20-multi-agent-beta-0309,,system,multi-agent product
+gun,,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.27 (Open Weights),,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.27 | March 17 original date,,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.32,,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.33,,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.44,,system,GAIA submission (agent system)
+h2oGPTe Agent v1.6.8,,system,GAIA submission (agent system)
+haiku-4.5-s1-react,,system,GAIA submission (agent system)
+halcyon-0z,,system,GAIA submission (agent system)
+happy999,,system,GAIA submission (agent system)
+happy_agent_30may2025,,system,GAIA submission (agent system)
+hcw,,system,GAIA submission (agent system)
+hey,,system,GAIA submission (agent system)
+hey-0.2,,system,GAIA submission (agent system)
+hey-0.3,,system,GAIA submission (agent system)
+huaw-0421,,system,GAIA submission (agent system)
+ibm/granite-4.0-h-small-with-guardian,,system,model plus Granite Guardian filter pipeline
+ibm/granite-4.0-micro-with-guardian,,system,model plus Granite Guardian filter pipeline
+intellisu,,system,GAIA submission (agent system)
+inv,,system,GAIA submission (agent system)
+ji,,system,GAIA submission (agent system)
+ji-test,,system,GAIA submission (agent system)
+ji1,,system,GAIA submission (agent system)
+jizhi,,system,GAIA submission (agent system)
+jsearch_0722,,system,GAIA submission (agent system)
+jsearch_0723,,system,GAIA submission (agent system)
+jsearch_base,,system,GAIA submission (agent system)
+jsearch_glm,,system,GAIA submission (agent system)
+jsearch_run1_0723,,system,GAIA submission (agent system)
+k6pz3v,,system,GAIA submission (agent system)
+k8v2-r4m7-t9p3,,system,GAIA submission (agent system)
+kelvtst,,system,GAIA submission (agent system)
+kkresearcher,,system,GAIA submission (agent system)
+kt-agent-1021,,system,GAIA submission (agent system)
+kt-agent-1024,,system,GAIA submission (agent system)
+ktc-agent,,system,GAIA submission (agent system)
+ktc-agent-0.2.3,,system,GAIA submission (agent system)
+ktc-agent-v0.2.4,,system,GAIA submission (agent system)
+ktc-agent-v2.0.1,,system,GAIA submission (agent system)
+ktc-agent-v2.0.2,,system,GAIA submission (agent system)
+ktc-agent-v2.0.3,,system,GAIA submission (agent system)
+ktc-agent-v2.0.4,,system,GAIA submission (agent system)
+ktc_test_1,,system,GAIA submission (agent system)
+langgraph agent,,system,GAIA submission (agent system)
+left_left,,system,GAIA submission (agent system)
+leo,,system,GAIA submission (agent system)
+little_potato,,system,GAIA submission (agent system)
+llrrll_melon,,system,GAIA submission (agent system)
+lvl_agent,,system,GAIA submission (agent system)
+lxy,,system,GAIA submission (agent system)
+m4q8-v7n2-k9p6,,system,GAIA submission (agent system)
+m4r8-j2v6-p9t3,,system,GAIA submission (agent system)
+m8v2q6,,system,GAIA submission (agent system)
+magic_v0.1,,system,GAIA submission (agent system)
+magic_v0.2,,system,GAIA submission (agent system)
+magic_v0.3,,system,GAIA submission (agent system)
+mango_check_22,,system,GAIA submission (agent system)
+mango_check_dec11,,system,GAIA submission (agent system)
+mango_check_dec12,,system,GAIA submission (agent system)
+mango_check_dec15,,system,GAIA submission (agent system)
+mango_check_dec16,,system,GAIA submission (agent system)
+mango_check_jan20,,system,GAIA submission (agent system)
+mango_check_jan21,,system,GAIA submission (agent system)
+mango_check_jan22,,system,GAIA submission (agent system)
+meMAS,,system,GAIA submission (agent system)
+meMASv2,,system,GAIA submission (agent system)
+melon check,,system,GAIA submission (agent system)
+meta-agent,,system,GAIA submission (agent system)
+mid200,,system,GAIA submission (agent system)
+miroflow_0129_test,,system,GAIA submission (agent system)
+miroflow_test,,system,GAIA submission (agent system)
+miroflow_test_0122,,system,GAIA submission (agent system)
+miroflow_test_0127,,system,GAIA submission (agent system)
+miroflow_test_0129_2,,system,GAIA submission (agent system)
+miroflow_test_0130_v1,,system,GAIA submission (agent system)
+miroflow_test_0130_v2,,system,GAIA submission (agent system)
+miroflow_test_01_30_v4,,system,GAIA submission (agent system)
+miroflow_test_0202,,system,GAIA submission (agent system)
+miroflow_test_0202_v1,,system,GAIA submission (agent system)
+miroflow_test_0203,,system,GAIA submission (agent system)
+miroflow_test_30tasks,,system,GAIA submission (agent system)
+mmagent,,system,GAIA submission (agent system)
+mmagent_0724,,system,GAIA submission (agent system)
+mobile-agent-v3 w/ gui-owl-32b,,system,
+msa_agent_01,,system,GAIA submission (agent system)
+mt2tao_agent,,system,GAIA submission (agent system)
+mt_0831,,system,GAIA submission (agent system)
+mt_agent_2.0,,system,GAIA submission (agent system)
+mt_agent_v3,,system,GAIA submission (agent system)
+mt_agent_v4,,system,GAIA submission (agent system)
+mt_v6,,system,GAIA submission (agent system)
+mt_v7,,system,GAIA submission (agent system)
+mtv8,,system,GAIA submission (agent system)
+multi_agent,,system,GAIA submission (agent system)
+multiberries,,system,GAIA submission (agent system)
+my_agent,,system,GAIA submission (agent system)
+myagent_h0,,system,GAIA submission (agent system)
+myagent_v0,,system,GAIA submission (agent system)
+mysteryfruit_rrrrl,,system,GAIA submission (agent system)
+n4vb7s,,system,GAIA submission (agent system)
+n6p3-v8k2-r5m9,,system,GAIA submission (agent system)
+nanimono42-qwen32b-RL-4epoch-50-50,,system,GAIA submission (agent system)
+nero123,,system,GAIA submission (agent system)
+noxrobot v0.1,,system,GAIA submission (agent system)
+oker,,system,GAIA submission (agent system)
+omne,,system,GAIA submission (agent system)
+omne v0.1,,system,GAIA submission (agent system)
+omp-auto,,system,GAIA submission (agent system)
+onetest,,system,GAIA submission (agent system)
+onetest2,,system,GAIA submission (agent system)
+onetest222,,system,GAIA submission (agent system)
+onetest3,,system,GAIA submission (agent system)
+ooo_test,,system,GAIA submission (agent system)
+ooo_test_v2,,system,GAIA submission (agent system)
+open Deep Research | pass@1,,system,GAIA submission (agent system)
+openJiuwen-deepagent,,system,GAIA submission (agent system)
+orange_check,,system,GAIA submission (agent system)
+orangeberries,,system,GAIA submission (agent system)
+orc_txt_2,,system,GAIA submission (agent system)
+orc_v,,system,GAIA submission (agent system)
+orchestrator501,,system,GAIA submission (agent system)
+ork,,system,GAIA submission (agent system)
+owner_v0.1,,system,GAIA submission (agent system)
+pairrm-tulu-2-13b,,system,best-of-n with PairRM reranker
+pairrm-tulu-2-70b,,system,best-of-n with PairRM reranker
+pairrm-zephyr-7b-beta,,system,best-of-n with PairRM reranker
+partial n,,system,GAIA submission (agent system)
+pdd,,system,GAIA submission (agent system)
+peachAgent,,system,GAIA submission (agent system)
+peachcheck,,system,GAIA submission (agent system)
+peregrine-0z,,system,GAIA submission (agent system)
+personal,,system,GAIA submission (agent system)
+pineberry,,system,GAIA submission (agent system)
+playplay0622,,system,GAIA submission (agent system)
+probeA_de21a804_cebff819_8f2e558,,system,GAIA submission (agent system)
+probeB_965a4ea3_16cf70d8,,system,GAIA submission (agent system)
+q4n8-v7c2-m9r5,,system,GAIA submission (agent system)
+q7m2-z9c5-h4v8,,system,GAIA submission (agent system)
+q8v3n6,,system,GAIA submission (agent system)
+q8v3n7,,system,GAIA submission (agent system)
+q8v4n7,,system,GAIA submission (agent system)
+qb_1,,system,GAIA submission (agent system)
+qbds,,system,GAIA submission (agent system)
+qbnlp,,system,GAIA submission (agent system)
+qc-agent,,system,GAIA submission (agent system)
+qweragent v26.10.01,,system,GAIA submission (agent system)
+qweragent v26.10.02,,system,GAIA submission (agent system)
+qwertyu,,system,GAIA submission (agent system)
+qy,,system,GAIA submission (agent system)
+r11.5,,system,GAIA submission (agent system)
+r19-sol-medium-20261028,,system,GAIA submission (agent system)
+r20-sol-high-repaired-20261029,,system,GAIA submission (agent system)
+r29-sol-high-20261031,,system,GAIA submission (agent system)
+r488it,,system,GAIA submission (agent system)
+r51-sol-high-reviewed301-20261031,,system,GAIA submission (agent system)
+r55-sol-high-reviewed301-20261101,,system,GAIA submission (agent system)
+r56-sol-high-round2-20261102,,system,GAIA submission (agent system)
+r56-sol-high-round2-20261103,,system,GAIA submission (agent system)
+r56-sol-high-round3-20261104,,system,GAIA submission (agent system)
+r60-native-original301-20261119,,system,GAIA submission (agent system)
+r6v2-k8p4-t3n9,,system,GAIA submission (agent system)
+r6w9-k3p8-v5n2,,system,GAIA submission (agent system)
+r8m2-k4v7-p6q9,,system,GAIA submission (agent system)
+random_submission,,system,GAIA submission (agent system)
+react,,system,GAIA submission (agent system)
+real-gpt-4o-2024-08-06,,system,GAIA submission (agent system)
+recplan_test,,system,GAIA submission (agent system)
+rect,,system,GAIA submission (agent system)
+remio,,system,GAIA submission (agent system)
+remio_gpt5.5,,system,GAIA submission (agent system)
+rft,,system,GAIA submission (agent system)
+rft-2,,system,GAIA submission (agent system)
+richinfo,,system,GAIA submission (agent system)
+richinfo-delta,,system,GAIA submission (agent system)
+richinfo-v3,,system,GAIA submission (agent system)
+richinfo-v4,,system,GAIA submission (agent system)
+richinfo_gamma,,system,GAIA submission (agent system)
+richinfo_v2,,system,GAIA submission (agent system)
+s1mple,,system,GAIA submission (agent system)
+sczi_te,,system,GAIA submission (agent system)
+search_agent_v0.0.1,,system,GAIA submission (agent system)
+shadow V11.0,,system,GAIA submission (agent system)
+shuffled_m1_piecewise_eps003_seed42,,system,GAIA submission (agent system)
+snowberry,,system,GAIA submission (agent system)
+sonnet-4.6-s1-react,,system,GAIA submission (agent system)
+special_agent,,system,GAIA submission (agent system)
+stce,,system,GAIA submission (agent system)
+strands-opus55,,system,GAIA submission (agent system)
+submission-1-6,,system,GAIA submission (agent system)
+submission-2-6,,system,GAIA submission (agent system)
+super-secret-aamaw,,system,GAIA submission (agent system)
+t4v9k2,,system,GAIA submission (agent system)
+t8m3-q6v9-j4r2,,system,GAIA submission (agent system)
+tab-browser-agent,,system,GAIA submission (agent system)
+test-0616-0325-8,,system,GAIA submission (agent system)
+test-101,,system,GAIA submission (agent system)
+test-agent1,,system,GAIA submission (agent system)
+test-level1-rahul,,system,GAIA submission (agent system)
+test-level1-sandeep,,system,GAIA submission (agent system)
+test0719_03,,system,GAIA submission (agent system)
+test4,,system,GAIA submission (agent system)
+testManus_0.1.121211_121212,,system,GAIA submission (agent system)
+testManus_0.1.122211_122212,,system,GAIA submission (agent system)
+testManus_v0.0.01,,system,GAIA submission (agent system)
+testManus_v0.0.11,,system,GAIA submission (agent system)
+testManus_v0.0.111,,system,GAIA submission (agent system)
+testManus_v0.0.1111,,system,GAIA submission (agent system)
+testManus_v0.0.11111,,system,GAIA submission (agent system)
+testManus_v0.0.111111,,system,GAIA submission (agent system)
+testManus_v0.0.1111111,,system,GAIA submission (agent system)
+testManus_v0.0.11111111,,system,GAIA submission (agent system)
+testManus_v0.0.1111121,,system,GAIA submission (agent system)
+testManus_v0.0.111121,,system,GAIA submission (agent system)
+testManus_v0.0.11112111,,system,GAIA submission (agent system)
+testManus_v0.0.11121,,system,GAIA submission (agent system)
+testManus_v0.0.111211,,system,GAIA submission (agent system)
+testManus_v0.0.1112111,,system,GAIA submission (agent system)
+testManus_v0.0.111221,,system,GAIA submission (agent system)
+testManus_v0.0.1112211,,system,GAIA submission (agent system)
+testManus_v0.0.11122111,,system,GAIA submission (agent system)
+testManus_v0.0.1121,,system,GAIA submission (agent system)
+testManus_v0.0.11211,,system,GAIA submission (agent system)
+testManus_v0.0.112111,,system,GAIA submission (agent system)
+testManus_v0.0.1121121,,system,GAIA submission (agent system)
+testManus_v0.0.112121_112122,,system,GAIA submission (agent system)
+testManus_v0.0.11221,,system,GAIA submission (agent system)
+testManus_v0.0.112211,,system,GAIA submission (agent system)
+testManus_v0.0.1122111,,system,GAIA submission (agent system)
+testManus_v0.0.112221,,system,GAIA submission (agent system)
+testManus_v0.0.1122211,,system,GAIA submission (agent system)
+testManus_v0.0.1122221,,system,GAIA submission (agent system)
+testManus_v0.0.121,,system,GAIA submission (agent system)
+testManus_v0.0.1211,,system,GAIA submission (agent system)
+testManus_v0.0.12111,,system,GAIA submission (agent system)
+testManus_v0.0.121111,,system,GAIA submission (agent system)
+testManus_v0.0.121121,,system,GAIA submission (agent system)
+testManus_v0.0.1211211,,system,GAIA submission (agent system)
+testManus_v0.0.12121,,system,GAIA submission (agent system)
+testManus_v0.0.121211,,system,GAIA submission (agent system)
+testManus_v0.0.121221,,system,GAIA submission (agent system)
+testManus_v0.0.1221,,system,GAIA submission (agent system)
+testManus_v0.0.12211,,system,GAIA submission (agent system)
+testManus_v0.0.122111,,system,GAIA submission (agent system)
+testManus_v0.0.1221121,,system,GAIA submission (agent system)
+testManus_v0.0.122121,,system,GAIA submission (agent system)
+testManus_v0.0.1221211,,system,GAIA submission (agent system)
+testManus_v0.0.12212111,,system,GAIA submission (agent system)
+testManus_v0.0.12221,,system,GAIA submission (agent system)
+testManus_v0.0.122211,,system,GAIA submission (agent system)
+testManus_v0.0.1222211,,system,GAIA submission (agent system)
+testManus_v0.0.1222221,,system,GAIA submission (agent system)
+testManus_v0.0.21,,system,GAIA submission (agent system)
+testManus_v0.0.211,,system,GAIA submission (agent system)
+testManus_v0.0.2111,,system,GAIA submission (agent system)
+testManus_v0.0.211111,,system,GAIA submission (agent system)
+testManus_v0.0.211111_221112,,system,GAIA submission (agent system)
+testManus_v0.0.211121,,system,GAIA submission (agent system)
+testManus_v0.0.21112111,,system,GAIA submission (agent system)
+testManus_v0.0.21121,,system,GAIA submission (agent system)
+testManus_v0.0.211211,,system,GAIA submission (agent system)
+testManus_v0.0.2112111,,system,GAIA submission (agent system)
+testManus_v0.0.21121111,,system,GAIA submission (agent system)
+testManus_v0.0.211221,,system,GAIA submission (agent system)
+testManus_v0.0.2112211,,system,GAIA submission (agent system)
+testManus_v0.0.2112221,,system,GAIA submission (agent system)
+testManus_v0.0.21211,,system,GAIA submission (agent system)
+testManus_v0.0.212111,,system,GAIA submission (agent system)
+testManus_v0.0.2121121,,system,GAIA submission (agent system)
+testManus_v0.0.212121,,system,GAIA submission (agent system)
+testManus_v0.0.2121211,,system,GAIA submission (agent system)
+testManus_v0.0.21212111,,system,GAIA submission (agent system)
+testManus_v0.0.21221,,system,GAIA submission (agent system)
+testManus_v0.0.2122111,,system,GAIA submission (agent system)
+testManus_v0.0.2122121,,system,GAIA submission (agent system)
+testManus_v0.0.2122211,,system,GAIA submission (agent system)
+testManus_v0.0.2122221,,system,GAIA submission (agent system)
+testManus_v0.0.221,,system,GAIA submission (agent system)
+testManus_v0.0.2211,,system,GAIA submission (agent system)
+testManus_v0.0.22111,,system,GAIA submission (agent system)
+testManus_v0.0.221111,,system,GAIA submission (agent system)
+testManus_v0.0.221121,,system,GAIA submission (agent system)
+testManus_v0.0.2211211,,system,GAIA submission (agent system)
+testManus_v0.0.22121,,system,GAIA submission (agent system)
+testManus_v0.0.221211,,system,GAIA submission (agent system)
+testManus_v0.0.2212111,,system,GAIA submission (agent system)
+testManus_v0.0.221221,,system,GAIA submission (agent system)
+testManus_v0.0.2212211,,system,GAIA submission (agent system)
+testManus_v0.0.22122111,,system,GAIA submission (agent system)
+testManus_v0.0.2221,,system,GAIA submission (agent system)
+testManus_v0.0.22211,,system,GAIA submission (agent system)
+testManus_v0.0.222111,,system,GAIA submission (agent system)
+testManus_v0.0.2221111,,system,GAIA submission (agent system)
+testManus_v0.0.2221121,,system,GAIA submission (agent system)
+testManus_v0.0.222121,,system,GAIA submission (agent system)
+testManus_v0.0.22221,,system,GAIA submission (agent system)
+testManus_v0.0.222211,,system,GAIA submission (agent system)
+testManus_v0.0.2222111,,system,GAIA submission (agent system)
+testManus_v0.0.22221111,,system,GAIA submission (agent system)
+testManus_v0.0.2222121,,system,GAIA submission (agent system)
+testManus_v0.0.222221,,system,GAIA submission (agent system)
+testManus_v0.0.2222211,,system,GAIA submission (agent system)
+testManus_v0.0829,,system,GAIA submission (agent system)
+testManus_v0.122221,,system,GAIA submission (agent system)
+testManus_v0.2111211,,system,GAIA submission (agent system)
+testManus_v0.212211,,system,GAIA submission (agent system)
+testManus_v0.212221,,system,GAIA submission (agent system)
+testManus_v0613_error,,system,GAIA submission (agent system)
+testManus_v0924_filtered,,system,GAIA submission (agent system)
+testManus_v1012_check4errortask,,system,GAIA submission (agent system)
+testManus_v1012_checkl2l3,,system,GAIA submission (agent system)
+testManus_v1012_checkl2l3_frontf,,system,GAIA submission (agent system)
+testManus_v1012_checkl2l3_frontfbf,,system,GAIA submission (agent system)
+testManus_v1012_checkl2l3_frontff,,system,GAIA submission (agent system)
+testManus_v1012_level3_error,,system,GAIA submission (agent system)
+testManus_v1013_b,,system,GAIA submission (agent system)
+testManus_v1013_f,,system,GAIA submission (agent system)
+test_0720_3,,system,GAIA submission (agent system)
+test_0721-1,,system,GAIA submission (agent system)
+test_0722-1,,system,GAIA submission (agent system)
+test_0723-1,,system,GAIA submission (agent system)
+test_0724-4,,system,GAIA submission (agent system)
+test_0725-4,,system,GAIA submission (agent system)
+test_0726-4,,system,GAIA submission (agent system)
+test_0726-5,,system,GAIA submission (agent system)
+test_0727-2,,system,GAIA submission (agent system)
+test_0727-4,,system,GAIA submission (agent system)
+test_0728-3,,system,GAIA submission (agent system)
+test_0728-7,,system,GAIA submission (agent system)
+test_0729-4,,system,GAIA submission (agent system)
+test_0730-5,,system,GAIA submission (agent system)
+test_0730-7,,system,GAIA submission (agent system)
+test_0731-4,,system,GAIA submission (agent system)
+test_528,,system,GAIA submission (agent system)
+test_530,,system,GAIA submission (agent system)
+test_agent0602,,system,GAIA submission (agent system)
+test_eeeexxxx_fusion,,system,GAIA submission (agent system)
+test_gym,,system,GAIA submission (agent system)
+test_lb,,system,GAIA submission (agent system)
+test_level1,,system,GAIA submission (agent system)
+test_magone,,system,GAIA submission (agent system)
+test_orchestrater4.24,,system,GAIA submission (agent system)
+test_submission_1,,system,GAIA submission (agent system)
+thirdparty_test_gptswarm,,system,GAIA submission (agent system)
+tjhuaw,,system,GAIA submission (agent system)
+tjhuaw2,,system,GAIA submission (agent system)
+tjun,,system,GAIA submission (agent system)
+tmp,,system,GAIA submission (agent system)
+tt3,,system,GAIA submission (agent system)
+tttttfmv,,system,GAIA submission (agent system)
+tttttnxq,,system,GAIA submission (agent system)
+ty00369,,system,GAIA submission (agent system)
+u7k4-m9r2-v6p8,,system,GAIA submission (agent system)
+ultralm-13b-best-of-16,,system,best-of-16 reranking over UltraLM-13B
+ultralm-13b-v2.0-best-of-16,,system,best-of-16 reranking over UltraLM-13B-v2.0
+uniform_k20_notice,,system,GAIA submission (agent system)
+uniform_k20_notice_v41,,system,GAIA submission (agent system)
+v10,,system,GAIA submission (agent system)
+v58,,system,GAIA submission (agent system)
+v8mk4p,,system,GAIA submission (agent system)
+v9,,system,GAIA submission (agent system)
+vi2,,system,GAIA submission (agent system)
+vi3,,system,GAIA submission (agent system)
+vi4,,system,GAIA submission (agent system)
+vi5,,system,GAIA submission (agent system)
+vi6,,system,GAIA submission (agent system)
+vi8,,system,GAIA submission (agent system)
+vi9,,system,GAIA submission (agent system)
+vii,,system,GAIA submission (agent system)
+vista-haiku5.5,,system,GAIA submission (agent system)
+w-agent,,system,GAIA submission (agent system)
+w_1,,system,GAIA submission (agent system)
+wces303,,system,GAIA submission (agent system)
+webAgent0.1,,system,GAIA submission (agent system)
+web_vote,,system,GAIA submission (agent system)
+work1.0,,system,GAIA submission (agent system)
+wto-agent,,system,GAIA submission (agent system)
+x-dna2,,system,GAIA submission (agent system)
+x7k9-v2m4-q8p6,,system,GAIA submission (agent system)
+xAgent_0924,,system,GAIA submission (agent system)
+xManus,,system,GAIA submission (agent system)
+xManus v0.2,,system,GAIA submission (agent system)
+xManus v0.3,,system,GAIA submission (agent system)
+xManus_v0.4,,system,GAIA submission (agent system)
+xagent18,,system,GAIA submission (agent system)
+xagent19,,system,GAIA submission (agent system)
+xagent20,,system,GAIA submission (agent system)
+xagent21,,system,GAIA submission (agent system)
+xagent22,,system,GAIA submission (agent system)
+xagent23,,system,GAIA submission (agent system)
+xagent25,,system,GAIA submission (agent system)
+xagent26,,system,GAIA submission (agent system)
+xagent29,,system,GAIA submission (agent system)
+xagent30,,system,GAIA submission (agent system)
+xdna,,system,GAIA submission (agent system)
+xganet24,,system,GAIA submission (agent system)
+xgant28,,system,GAIA submission (agent system)
+xiaoyao,,system,GAIA submission (agent system)
+xx,,system,GAIA submission (agent system)
+xyant,,system,GAIA submission (agent system)
+xyant-131,,system,GAIA submission (agent system)
+yrs_agent_251110,,system,GAIA submission (agent system)
+yunchu1,,system,GAIA submission (agent system)
+yy,,system,GAIA submission (agent system)
+yy_test_p3_majv,,system,GAIA submission (agent system)
+yyq1030,,system,GAIA submission (agent system)
+yyq1104,,system,GAIA submission (agent system)
+yyy0825,,system,GAIA submission (agent system)
+z-3510-0405,,system,GAIA submission (agent system)
+z-3510-cd,,system,GAIA submission (agent system)
+z-3510-final1,,system,GAIA submission (agent system)
+z_agent_0127,,system,GAIA submission (agent system)
+zerotest-12-08,,system,GAIA submission (agent system)
+zhijieagent,,system,GAIA submission (agent system)
+zl_agent_0919,,system,GAIA submission (agent system)
+zl_test_0921,,system,GAIA submission (agent system)
+zyqwen0831,,system,GAIA submission (agent system)
+zzzzzzzz,,system,GAIA submission (agent system)
+zzzzzzzzzzzzzzzzzzzzz,,system,GAIA submission (agent system)
+​testManus_v0.0.11221111,,system,GAIA submission (agent system)
+​testManus_v0.0.21122111,,system,GAIA submission (agent system)
+​testManus_v0.0.21221111,,system,GAIA submission (agent system)
+​testManus_v0.0.21222111,,system,GAIA submission (agent system)
+​testManus_v0.0.22112111,,system,GAIA submission (agent system)
+🐟 AWorld (Run Instantly),,system,GAIA submission (agent system)
+🚣 SUP,,system,GAIA submission (agent system)
+🦉 OWL - Roleplaying,,system,GAIA submission (agent system)
+🦉 OWL - Workforce,,system,GAIA submission (agent system)

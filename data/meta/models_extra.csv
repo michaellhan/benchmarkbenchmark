@@ -1,0 +1,93 @@
+model_raw,org,release_date,open_weights,params_b,is_reasoning,base_or_chat,url,release_date_source
+A3-Qwen3.5-9B,McGill-NLP,2026-04-06,1,9.41,,,https://huggingface.co/McGill-NLP/A3-Qwen3.5-9B,huggingface createdAt
+Agent-FLAN-7B,internlm,2024-03-18,1,,,,https://huggingface.co/internlm/Agent-FLAN-7b,huggingface createdAt
+AgentLM-13B,Z.ai,2023-10-08,1,13.018,,,https://huggingface.co/zai-org/agentlm-13b,huggingface createdAt
+AgentLM-70B,Z.ai,2023-10-08,1,68.981,,,https://huggingface.co/zai-org/agentlm-70b,huggingface createdAt
+AgentLM-7B,Z.ai,2023-10-16,1,6.741,,,https://huggingface.co/zai-org/agentlm-7b,huggingface createdAt
+AgentTrek-1.0-32B,xlangai,2025-01-25,1,32.764,,,https://huggingface.co/xlangai/AgentTrek-1.0-32B,huggingface createdAt
+AquilaChat2-34B,BAAI,2023-10-11,1,,,chat,https://huggingface.co/BAAI/AquilaChat2-34B,huggingface createdAt
+AutoWebGLM,,2024-04-04,,,,,https://arxiv.org/abs/2404.03648,arXiv first version
+Baichuan2-13B-Chat-4bits,Baichuan,2023-08-30,1,,,chat,https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat-4bits,huggingface createdAt
+Baichuan2-7B-Chat-4bits,Baichuan,2023-08-30,1,,,chat,https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat-4bits,huggingface createdAt
+Bespoke-Stratos-7B,Bespoke Labs,2025-01-22,1,7.616,,,https://huggingface.co/bespokelabs/Bespoke-Stratos-7B,huggingface createdAt
+Code-13B,ajibawa-2023,2023-12-08,1,,,,https://huggingface.co/ajibawa-2023/Code-13B,huggingface createdAt
+Code-290k-6.7B-Instruct,ajibawa-2023,2024-02-25,1,6.741,,chat,https://huggingface.co/ajibawa-2023/Code-290k-6.7B-Instruct,huggingface createdAt
+Code-33B,ajibawa-2023,2023-12-12,1,,,,https://huggingface.co/ajibawa-2023/Code-33B,huggingface createdAt
+Code-Millenials-34B,budecosystem,2024-01-02,1,33.745,,,https://huggingface.co/budecosystem/code-millenials-34b,huggingface createdAt
+CodeGeeX2-6B,Zhipu AI,2023-07-19,1,,,,https://huggingface.co/zai-org/codegeex2-6b,huggingface createdAt
+DART-GUI-7B-0924,BIGAI & BIT & DataCanvas,2025-09-28,1,,,,https://huggingface.co/PengxiangLi/dart-gui-7b-0924,huggingface createdAt
+DeepSWE-Preview,Agentica,2025-07-01,1,32.762,,,https://huggingface.co/agentica-org/DeepSWE-Preview,huggingface createdAt
+Deita-7B-v1.0,hkust-nlp,2023-12-20,1,7.242,,,https://huggingface.co/hkust-nlp/deita-7b-v1.0,huggingface createdAt
+Dolphin-2.2.1-Mistral-7B,dphn,2023-10-30,1,7.242,,,https://huggingface.co/cognitivecomputations/dolphin-2.2.1-mistral-7b,huggingface createdAt
+Dolphin-2.6-Mixtral-8x7B,dphn,2023-12-21,1,,,,https://huggingface.co/dphn/dolphin-2.6-mixtral-8x7b,huggingface createdAt
+EvoCUA-8B-20260105,Meituan LongCat Team,2026-01-13,1,8.767,,,https://huggingface.co/meituan/EvoCUA-8B-20260105,huggingface createdAt
+FrogBoss-32B-2510,microsoft,2026-01-05,1,,,,https://huggingface.co/microsoft/FrogBoss-32B-2510,huggingface createdAt
+FrogMini-14B-2510,microsoft,2026-01-09,1,,,,https://huggingface.co/microsoft/FrogMini-14B-2510,huggingface createdAt
+GLM-4.6V,Zhipu AI,2025-12-07,1,107.711,,,https://huggingface.co/zai-org/GLM-4.6V,huggingface createdAt
+GLaM (Dense) 0.1B,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (Dense) 1.7B,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (Dense) 137B,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (Dense) 8B,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (MoE) 0.1B/64E,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (MoE) 1.7B/64E,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (MoE) 64B/64E,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GLaM (MoE) 8B/64E,Google,2021-12-13,0,,0,base,https://arxiv.org/abs/2112.06905,arXiv first version
+GPT4All-13B-Snoozy,nomic-ai,2023-04-24,1,,,,https://huggingface.co/nomic-ai/gpt4all-13b-snoozy,huggingface createdAt
+GUI-Owl-7B,"Tongyi Lab, Alibaba Group",2025-08-15,1,8.297,,,https://huggingface.co/mPLUG/GUI-Owl-7B,huggingface createdAt
+Guanaco-13B,timdettmers,2023-05-22,1,,,,https://huggingface.co/timdettmers/guanaco-13b,huggingface createdAt
+Guanaco-33B,timdettmers,2023-05-22,1,,,,https://huggingface.co/timdettmers/guanaco-33b,huggingface createdAt
+Guanaco-7B,timdettmers,2023-05-22,1,,,,https://huggingface.co/timdettmers/guanaco-7b,huggingface createdAt
+Hephaestus-8B-Base,Amazon,2025-02-10,,,,base,https://arxiv.org/abs/2502.06589,arXiv first version
+Hephaestus-8B-IFT,Amazon,2025-02-10,,,,chat,https://arxiv.org/abs/2502.06589,arXiv first version
+Holo3-35B-A3B,H Company,2026-03-23,1,35.107,,,https://huggingface.co/Hcompany/Holo3-35B-A3B,huggingface createdAt
+InternLM2-Chat-20B-SFT,Shanghai AI Lab,2024-01-11,1,19.861,,chat,https://huggingface.co/internlm/internlm2-chat-20b-sft,huggingface createdAt
+InternLM2-Math-Plus-20B,internlm,2024-05-24,1,19.861,,,https://huggingface.co/internlm/internlm2-math-plus-20b,huggingface createdAt
+InternLM2-Math-Plus-7B,Shanghai AI Lab,2024-05-24,1,7.738,,,https://huggingface.co/internlm/internlm2-math-plus-7b,huggingface createdAt
+InternVL3-78B,Shanghai AI Lab,2025-04-10,1,78.408,,,https://huggingface.co/OpenGVLab/InternVL3-78B,huggingface createdAt
+Lemur-Chat-70B,,2023-10-10,,,,chat,https://arxiv.org/abs/2310.06830,arXiv first version
+Ling-flash-base-2.0,Ant Group,2025-09-17,1,106.196,,base,https://huggingface.co/inclusionAI/Ling-flash-base-2.0,huggingface createdAt
+Llama-3.1-Nemotron-70B-Reward,NVIDIA,2024-09-28,1,,,,https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Reward,huggingface createdAt
+Llama2-70B-SteerLM-Chat,NVIDIA,2023-11-22,1,,,chat,https://huggingface.co/nvidia/Llama2-70B-SteerLM-Chat,huggingface createdAt
+MCTS-Refine-7B,MCTS-Refine,2025-06-07,1,7.616,,,https://huggingface.co/MCTS-Refine/MCTS-Refine-7B,huggingface createdAt
+Magicoder-S-CL-7B,ise-uiuc,2023-12-03,1,6.738,,,https://huggingface.co/ise-uiuc/Magicoder-S-CL-7B,huggingface createdAt
+MiMo-7B-RL,Xiaomi,2025-04-29,1,7.833,,,https://huggingface.co/XiaomiMiMo/MiMo-7B-RL,huggingface createdAt
+MiMo-Embodied-7B,Xiaomi,2025-11-19,1,8.306,,,https://huggingface.co/XiaomiMiMo/MiMo-Embodied-7B,huggingface createdAt
+MistralHermes-CodePro-7B-v1,beowolx,2023-12-10,1,7.242,,,https://huggingface.co/beowolx/MistralHermes-CodePro-7B-v1,huggingface createdAt
+NNetNav,,2024-10-03,,,,,https://arxiv.org/abs/2410.02907,arXiv first version
+Nemotron-4-340B-Reward,NVIDIA,2024-06-13,1,,,,https://huggingface.co/nvidia/Nemotron-4-340B-Reward,huggingface createdAt
+OLMo-1B-0724-hf,AI2,2024-06-15,1,1.28,,,https://huggingface.co/allenai/OLMo-1B-0724-hf,huggingface createdAt
+OLMo-7B-0724-hf,AI2,2024-07-12,1,6.888,,,https://huggingface.co/allenai/OLMo-7B-0724-hf,huggingface createdAt
+OlympicCoder-32B,Hugging Face,2025-03-11,1,32.764,,,https://huggingface.co/open-r1/OlympicCoder-32B,huggingface createdAt
+OlympicCoder-7B,Hugging Face,2025-03-11,1,7.616,,,https://huggingface.co/open-r1/OlympicCoder-7B,huggingface createdAt
+OpenCUA-32B,The University of Hong Kong & Moonshot AI,2025-07-24,1,33.453,,,https://huggingface.co/xlangai/OpenCUA-32B,huggingface createdAt
+OpenCUA-7B,The University of Hong Kong & Moonshot AI,2025-07-24,1,8.292,,,https://huggingface.co/xlangai/OpenCUA-7B,huggingface createdAt
+OpenCoder-8B-Base,INF / M-A-P,2024-11-07,1,7.771,,base,https://huggingface.co/infly/OpenCoder-8B-Base,huggingface createdAt
+OpenHermes-2.5-Code-290k-13B,ajibawa-2023,2024-03-01,1,13.016,,,https://huggingface.co/ajibawa-2023/OpenHermes-2.5-Code-290k-13B,huggingface createdAt
+OpenLLaMA-3B,openlm-research,2023-06-07,1,,,,https://huggingface.co/openlm-research/open_llama_3b,huggingface createdAt
+OpenThinker2-32B,open-thoughts,2025-04-03,1,32.764,,,https://huggingface.co/open-thoughts/OpenThinker2-32B,huggingface createdAt
+OpenThinker3-7B,Open Thoughts,2025-05-27,1,7.616,,,https://huggingface.co/open-thoughts/OpenThinker3-7B,huggingface createdAt
+PlatoLM-7B,FreedomIntelligence,2023-08-21,1,,,,https://huggingface.co/FreedomIntelligence/PlatoLM-7B,huggingface createdAt
+Python-Code-13B,ajibawa-2023,2023-11-11,1,13.016,,,https://huggingface.co/ajibawa-2023/Python-Code-13B,huggingface createdAt
+Qwen2-Audio-7B,Alibaba,2024-07-16,1,8.397,,,https://huggingface.co/Qwen/Qwen2-Audio-7B,huggingface createdAt
+Qwen3-ASR-0.6B,Alibaba,2026-01-28,1,0.938,,,https://huggingface.co/Qwen/Qwen3-ASR-0.6B,huggingface createdAt
+Qwen3-ASR-1.7B,Alibaba,2026-01-28,1,2.349,,,https://huggingface.co/Qwen/Qwen3-ASR-1.7B,huggingface createdAt
+Recycled-WizardLM-7B-v1.0,umd-zhou-lab,2023-10-15,1,,,,https://huggingface.co/umd-zhou-lab/recycled-wizardlm-7b-v1.0,huggingface createdAt
+Skywork-OR1-7B,Skywork,2025-05-13,1,7.616,,,https://huggingface.co/Skywork/Skywork-OR1-7B,huggingface createdAt
+Snorkel-Mistral-PairRM-DPO,Snorkel AI,2024-01-19,1,,,,https://huggingface.co/snorkelai/Snorkel-Mistral-PairRM-DPO,huggingface createdAt
+StarChat2-15B-v0.1,HuggingFaceH4,2024-03-10,1,15.958,,chat,https://huggingface.co/HuggingFaceH4/starchat2-15b-v0.1,huggingface createdAt
+Synatra-CodeLlama-7B,,2024-09-24,,,,,https://arxiv.org/abs/2409.15637,arXiv first version
+TermiGen-32B,UCSB-SURFI,2026-01-05,1,,,,https://huggingface.co/UCSB-SURFI/TermiGen-32B,huggingface createdAt
+UI-TARS-1.5-7B,ByteDance Seed & Tsinghua University,2025-04-16,1,8.292,,,https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B,huggingface createdAt
+UI-TARS-72B-DPO,ByteDance Seed & Tsinghua University,2025-01-22,1,73.406,,,https://huggingface.co/ByteDance-Seed/UI-TARS-72B-DPO,huggingface createdAt
+WhiteRabbitNeo-33B-v1,WhiteRabbitNeo,2023-12-27,1,,,,https://huggingface.co/WhiteRabbitNeo/WhiteRabbitNeo-33B-v1,huggingface createdAt
+WizardCoder-33B-V1.1,WizardLMTeam,2024-01-04,1,33.343,,,https://huggingface.co/WizardLMTeam/WizardCoder-33B-V1.1,huggingface createdAt
+WizardCoder-Python-13B-V1.0,Microsoft,2023-08-26,1,,,,https://huggingface.co/WizardLMTeam/WizardCoder-Python-13B-V1.0,huggingface createdAt
+WizardCoder-Python-34B-V1.0,Microsoft,2023-08-26,1,,,,https://huggingface.co/WizardLM/WizardCoder-Python-34B-V1.0,huggingface createdAt
+XGen-7B-8K-Inst,Salesforce,2023-06-28,1,,,chat,https://huggingface.co/Salesforce/xgen-7b-8k-inst,huggingface createdAt
+XVERSE-13B,xverse,2023-08-06,1,,,,https://huggingface.co/xverse/XVERSE-13B,huggingface createdAt
+XwinCoder-34B,Xwin-LM,2023-11-13,1,,,,https://huggingface.co/Xwin-LM/XwinCoder-34B,huggingface createdAt
+cut-13b,xww033,2023-12-26,1,13.016,,,https://huggingface.co/xww033/cut-13b,huggingface createdAt
+gpt-oss-safeguard-20b,OpenAI,2025-09-18,1,20.915,,,https://huggingface.co/openai/gpt-oss-safeguard-20b,huggingface createdAt
+speechless-coding-7b-16k-tora,speechlessai,2023-11-27,1,,,,https://huggingface.co/speechlessai/speechless-coding-7b-16k-tora,huggingface createdAt
+speechless-starcoder2-15b,uukuguy,2024-03-13,1,15.958,,,https://huggingface.co/uukuguy/speechless-starcoder2-15b,huggingface createdAt
+speechless-starcoder2-7b,uukuguy,2024-03-10,1,7.174,,,https://huggingface.co/uukuguy/speechless-starcoder2-7b,huggingface createdAt

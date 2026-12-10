@@ -1,0 +1,208 @@
+model_raw,org,release_date,open_weights,params_b,active_params_b,training_compute_flop,training_cutoff,is_reasoning,base_or_chat,is_merge_or_finetune,url
+Chinchilla,Google,,,70,,5.88e+23,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+Chinchilla 70B,Google,,,70,,5.88e+23,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+DeepMind Flamingo,Google,,,,,,,,unknown,0,https://web.archive.org/web/20240122084609/https://deepmind.google/technologies/gemini/
+Flan-PaLM 2,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+Gemini 1.0 Pro,Google,2023-12-06,0,,,,,,chat,0,https://web.archive.org/web/20231206150727/https://deepmind.google/technologies/gemini/
+Gemini 1.0 Ultra,Google,,0,,,,,,chat,0,https://web.archive.org/web/20240514185523/https://deepmind.google/technologies/gemini/flash/
+Gemini 1.5 Flash,Google,,0,,,,,,chat,0,https://web.archive.org/web/20240514185523/https://deepmind.google/technologies/gemini/flash/
+Gemini 1.5 Flash (May 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20241002041157/https://deepmind.google/technologies/gemini/pro/
+Gemini 1.5 Flash (Sep 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20241002041157/https://deepmind.google/technologies/gemini/pro/
+Gemini 1.5 Flash 002,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250101114144/https://deepmind.google/technologies/gemini/
+Gemini 1.5 Flash-8B (Oct 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20241007042244/https://deepmind.google/technologies/gemini/flash/
+Gemini 1.5 Pro,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250207155901/https://deepmind.google/technologies/gemini/flash-lite/
+Gemini 1.5 Pro (Feb 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20240514185523/https://deepmind.google/technologies/gemini/flash/
+Gemini 1.5 Pro (May 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20240601193032/https://deepmind.google/technologies/gemini/
+Gemini 1.5 Pro (Sep 2024),Google,,0,,,,,,chat,0,https://web.archive.org/web/20241002041157/https://deepmind.google/technologies/gemini/pro/
+Gemini 1.5 Pro 002,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250101114144/https://deepmind.google/technologies/gemini/
+Gemini 2.0 Flash,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250207155901/https://deepmind.google/technologies/gemini/flash-lite/
+Gemini 2.0 Flash Experimental,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250101114144/https://deepmind.google/technologies/gemini/
+Gemini 2.0 Flash-Lite,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250207155901/https://deepmind.google/technologies/gemini/flash-lite/
+Gemini 2.0 Pro Experimental,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250207155901/https://deepmind.google/technologies/gemini/flash-lite/
+Gemini 2.5 Flash,Google,,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+Gemini 2.5 Flash Preview (04-17),Google,2025-04-17,0,,,,,,chat,0,https://web.archive.org/web/20250501062246/https://deepmind.google/technologies/gemini/flash/
+Gemini 2.5 Flash Preview (05-20),Google,2025-05-20,0,,,,,,chat,0,https://web.archive.org/web/20250520194245/https://deepmind.google/models/gemini/flash/
+Gemini 2.5 Flash-Lite,Google,,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+Gemini 2.5 Flash-Lite Preview 06-17,Google,2025-06-17,0,,,,,,chat,0,https://web.archive.org/web/20250701121425/https://deepmind.google/models/gemini/pro/
+Gemini 2.5 Pro,Google,,0,,,,,,chat,0,https://web.archive.org/web/20250701121425/https://deepmind.google/models/gemini/pro/
+Gemini 2.5 Pro Experimental (03-25),Google,2025-03-25,0,,,,,,chat,0,https://web.archive.org/web/20250401074806/https://deepmind.google/technologies/gemini/pro/
+Gemini 2.5 Pro Preview (05-06),Google,2025-05-06,0,,,,,,chat,0,https://web.archive.org/web/20250507181059/https://deepmind.google/technologies/gemini/ultra/
+Gemini 3 Flash,Google,,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-5-flash/
+Gemini 3 Pro,Google,,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-1-pro/
+Gemini 3.1 Flash-Lite,Google,2026-03-03,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/
+Gemini 3.1 Pro,Google,2026-02-19,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-1-pro/
+Gemini 3.5 Flash,Google,2026-05-19,0,,,,,,chat,0,https://deepmind.google/models/model-cards/gemini-3-5-flash/
+Gemini 3.5 Flash-Lite,Google,2026-07-21,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+Gemini 3.6 Flash,Google,2026-07-21,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-3-6-flash/
+Gemini 3.7 Flash,Google,2026-08-13,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-3-7-flash/
+Gemini 3.8 Flash,Google,2026-09-02,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-3-8-flash/
+Gemini 4 Argon,Google,2026-10-13,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-4-argon/
+Gemini 4 Carbon,Google,2026-11-10,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-4-carbon/
+Gemini 4 Hydrogen,Google,2026-11-12,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+Gemini 4 Neon,Google,2026-11-18,0,,,,2026-03,,chat,0,https://deepmind.google/models/model-cards/gemini-4-neon/
+Gemini Nano 1,Google,,0,,,,,,chat,0,https://arxiv.org/html/2312.11805v4
+Gemini Nano 2,Google,,0,,,,,,chat,0,https://arxiv.org/html/2312.11805v4
+Gemini Nano-1,Google,,0,,,,,,chat,0,https://arxiv.org/html/2312.11805v4
+Gemini Pro,Google,2023-12-06,0,,,,,,chat,0,https://web.archive.org/web/20231206150727/https://deepmind.google/technologies/gemini/
+Gemini Ultra,Google,,0,,,,,,chat,0,https://web.archive.org/web/20240122084609/https://deepmind.google/technologies/gemini/
+Gemma 1.0 IT 2B,Google,2024-02-21,1,2,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 1.0 IT 7B,Google,2024-02-21,1,7,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 1.1 IT 2B,Google,2024-04-05,1,2,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 1.1 IT 7B,Google,2024-04-05,1,7,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 IT 27B,Google,2024-06-27,1,27,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 IT 2B,Google,2024-07-31,1,2,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 IT 9B,Google,2024-06-27,1,9,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 PT 27B,Google,2024-06-27,1,27,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 PT 2B,Google,2024-07-31,1,2,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 2 PT 9B,Google,2024-06-27,1,9,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 27B (no think),Google,2025-03-10,1,27,,,2024-08,0,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 27B IT,Google,2025-03-10,1,27,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 IT 12B,Google,2025-03-10,1,12,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 IT 1B,Google,2025-03-10,1,1,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 IT 270M,Google,2025-08-14,1,0.27,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 IT 27B,Google,2025-03-10,1,27,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 IT 4B,Google,2025-03-10,1,4,,,2024-08,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 PT 12B,Google,2025-03-10,1,12,,,2024-08,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 PT 1B,Google,2025-03-10,1,1,,,2024-08,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 PT 270M,Google,2025-08-14,1,0.27,,,2024-08,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 PT 27B,Google,2025-03-10,1,27,,,2024-08,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3 PT 4B,Google,2025-03-10,1,4,,,2024-08,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3n E2B IT,Google,2025-06-26,1,,,,2024-06,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3n E2B PT,Google,2025-06-26,1,,,,2024-06,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3n E4B IT,Google,2025-06-26,1,,,,2024-06,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 3n E4B PT,Google,2025-06-26,1,,,,2024-06,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 12B Unified,Google,2026-06-03,1,12,,,2025-01,,unknown,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 26B A4B,Google,2026-03-31,1,26,4,,2025-01,,unknown,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 26B A4B IT,Google,2026-03-31,1,26,4,,2025-01,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 31B,Google,2026-03-31,1,31,,,2025-01,,unknown,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 31B IT,Google,2026-03-31,1,31,,,2025-01,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 E2B,Google,2026-03-31,1,,,,2025-01,,unknown,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 E2B IT,Google,2026-03-31,1,,,,2025-01,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 E4B,Google,2026-03-31,1,,,,2025-01,,unknown,0,https://ai.google.dev/gemma/docs/releases
+Gemma 4 E4B IT,Google,2026-03-31,1,,,,2025-01,,chat,0,https://ai.google.dev/gemma/docs/releases
+Gemma PT 2B,Google,2024-02-21,1,2,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+Gemma PT 7B,Google,2024-02-21,1,7,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+Gopher,Google,,,280,,5.04e+23,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+Grok 3,xAI,2025-02-19,,,,,,,chat,0,https://spacexsi.com/news/grok-3
+Grok 3 Beta,xAI,2025-02-19,,,,,,,chat,0,https://spacexsi.com/news/grok-3
+Grok 3 Mini,xAI,2025-02-19,,,,,,,chat,0,https://spacexsi.com/news/grok-3
+Grok 3 mini Beta,xAI,2025-02-19,,,,,,,chat,0,https://spacexsi.com/news/grok-3
+Grok 4,xAI,2025-07-09,,,,,,,chat,0,https://spacexsi.com/news/grok-4
+Grok 4 Fast,xAI,2025-09-19,,,,,,,chat,0,https://spacexsi.com/news/grok-4-fast
+Grok 4 Heavy,xAI,2025-07-09,,,,,,,chat,0,https://spacexsi.com/news/grok-4
+Grok 4.1,xAI,2025-11-17,,,,,,,chat,0,https://spacexsi.com/news/grok-4-1
+Grok 4.1 Fast,xAI,2025-11-19,,,,,,,chat,0,https://spacexsi.com/news/grok-4-1-fast
+Grok 4.1 Fast Reasoning,xAI,2025-11-19,,,,,,1,chat,0,https://spacexsi.com/news/grok-4-1-fast
+Grok 4.1 Thinking,xAI,2025-11-17,,,,,,1,chat,0,https://spacexsi.com/news/grok-4-1
+Grok 4.5,xAI,2026-07-16,,,,,,,chat,0,https://spacexsi.com/news/grok-4-5
+Grok 4.6,xAI,2026-08-12,,,,,,,chat,0,https://spacexsi.com/news/grok-4-6
+Grok 4.7,xAI,2026-09-21,,,,,,,chat,0,https://spacexsi.com/news/grok-4-7
+Grok-0,xAI,,,,,,,,unknown,0,https://spacexsi.com/news/grok
+Grok-0 (33B),xAI,,,33,,,,,unknown,0,https://spacexsi.com/news/grok
+Grok-1,xAI,2023-11-03,1,314,,,,,unknown,0,https://spacexsi.com/news/grok
+Grok-1.5,xAI,2024-03-28,,,,,,,unknown,0,https://spacexsi.com/news/grok-1.5
+Grok-1.5V,xAI,,,,,,,,unknown,0,https://spacexsi.com/news/grok-1.5v
+Grok-2,xAI,2024-08-13,,,,,,,chat,0,https://spacexsi.com/news/grok-2
+Grok-2 mini,xAI,2024-08-13,,,,,,,chat,0,https://spacexsi.com/news/grok-2
+LLaMA 13B,Meta,2023-02-27,1,13,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+LLaMA 33B,Meta,2023-02-27,1,33,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+LLaMA 65B,Meta,2023-02-27,1,65,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+LLaMA 7B,Meta,2023-02-27,1,7,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+LLaMA-I 65B,Meta,2023-02-27,,65,,,,,chat,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 13B,Meta,2023-02-27,1,13,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 13B (base),Meta,2023-02-27,1,13,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 33B,Meta,2023-02-27,1,33,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 33B (base),Meta,2023-02-27,1,33,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 65B,Meta,2023-02-27,1,65,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 65B (base),Meta,2023-02-27,1,65,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 7B,Meta,2023-02-27,1,7,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 1 7B (base),Meta,2023-02-27,1,7,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+Llama 2 13B,Meta,2023-07-18,1,13,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 13B (base),Meta,2023-07-18,1,13,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 13B (instruct),Meta,2023-07-18,1,13,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 34B,Meta,,,34,,,2022-09,,base,0,https://ar5iv.labs.arxiv.org/html/2307.09288
+Llama 2 70B,Meta,2023-07-18,1,70,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 70B (base),Meta,2023-07-18,1,70,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 70B (instruct),Meta,2023-07-18,1,70,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 7B,Meta,2023-07-18,1,7,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 7B (base),Meta,2023-07-18,1,7,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2 7B (instruct),Meta,2023-07-18,1,7,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2-Chat 13B,Meta,2023-07-18,1,13,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2-Chat 34B,Meta,,,34,,,2022-09,,chat,0,https://ar5iv.labs.arxiv.org/html/2307.09288
+Llama 2-Chat 70B,Meta,2023-07-18,1,70,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 2-Chat 7B,Meta,2023-07-18,1,7,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama 3 405B,Meta,2024-07-23,1,405,,,2023-12,,unknown,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3 70B,Meta,2024-07-23,1,70,,,2023-12,,unknown,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3 70B (base),Meta,2024-04-18,1,70,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3 70B (instruct),Meta,2024-04-18,1,70,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3 70B Instruct,Meta,2024-04-18,1,70,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3 8B,Meta,2024-07-23,1,8,,,2023-12,,unknown,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3 8B (base),Meta,2024-04-18,1,8,,,2023-03,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3 8B (instruct),Meta,2024-04-18,1,8,,,2023-03,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3 8B Instruct,Meta,2024-04-18,1,8,,,2023-03,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md
+Llama 3-V 405B,Meta,,,405,,,,,unknown,0,https://arxiv.org/html/2407.21783v3
+Llama 3-V 70B,Meta,,,70,,,,,unknown,0,https://arxiv.org/html/2407.21783v3
+Llama 3-V 8B,Meta,,,8,,,,,unknown,0,https://arxiv.org/html/2407.21783v3
+Llama 3.1 405B (base),Meta,2024-07-23,1,405,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 405B (instruct),Meta,2024-07-23,1,405,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 405B Instruct,Meta,2024-07-23,1,405,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 70B (base),Meta,2024-07-23,1,70,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 70B Instruct,Meta,2024-07-23,1,70,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 8B (base),Meta,2024-07-23,1,8,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 8B (instruct),Meta,2024-07-23,1,8,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.1 8B Instruct,Meta,2024-07-23,1,8,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md
+Llama 3.2 11B Vision (base),Meta,2024-09-25,1,11,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 11B Vision (instruct),Meta,2024-09-25,1,11,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 1B (base),Meta,2024-09-25,1,1,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 1B (instruct),Meta,2024-09-25,1,1,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 1B QLoRA (instruct),Meta,2024-10-24,1,1,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 1B Spin Quant (instruct),Meta,2024-10-24,1,1,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 1B Vanilla PTQ (instruct),Meta,,,1,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 1B bf16 (instruct),Meta,2024-09-25,1,1,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 3B (base),Meta,2024-09-25,1,3,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 3B (instruct),Meta,2024-09-25,1,3,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 3B QLoRA (instruct),Meta,2024-10-24,1,3,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 3B Spin Quant (instruct),Meta,2024-10-24,1,3,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 3B Vanilla PTQ (instruct),Meta,,,3,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md
+Llama 3.2 3B bf16 (instruct),Meta,2024-09-25,1,3,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 90B Vision (base),Meta,2024-09-25,1,90,,,2023-12,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.2 90B Vision (instruct),Meta,2024-09-25,1,90,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD_VISION.md
+Llama 3.3 70B (instruct),Meta,2024-12-06,1,70,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Llama 4 Maverick (base),Meta,2025-04-05,1,400,17,,2024-08,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+Llama 4 Maverick (instruct),Meta,2025-04-05,1,400,17,,2024-08,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+Llama 4 Scout (base),Meta,2025-04-05,1,109,17,,2024-08,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+Llama 4 Scout (instruct),Meta,2025-04-05,1,109,17,,2024-08,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md
+Llama-2-Chat 13B,Meta,2023-07-18,1,13,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama-2-Chat 70B,Meta,2023-07-18,1,70,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama-2-Chat 7B,Meta,2023-07-18,1,7,,,2022-09,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama-3.3 70B Instruct,Meta,2024-12-06,1,70,,,2023-12,,chat,0,https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md
+Llama2 13B (base),Meta,2023-07-18,1,13,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama2 70B (base),Meta,2023-07-18,1,70,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Llama2 7B (base),Meta,2023-07-18,1,7,,,2022-09,,base,0,https://github.com/meta-llama/llama-models/blob/main/models/llama2/MODEL_CARD.md
+Minerva,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+OPT 30B,Meta,,,30,,,,,base,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+OPT-IML-Max 30B,Meta,,,30,,,,,chat,0,https://ar5iv.labs.arxiv.org/html/2302.13971
+PaLM,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 2,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 2-L,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 2-M,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 2-S,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 2-S*,Google,,,,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+PaLM 540B,Google,,,540,,2.527e+24,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+PaLM 62B,Google,,,62,,2.957e+23,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+PaLM 8B,Google,,,8,,3.74e+22,,,base,0,https://ar5iv.labs.arxiv.org/html/2204.02311
+PaLM-Coder-540B,Google,,,540,,,,,unknown,0,https://ar5iv.labs.arxiv.org/html/2305.10403
+RecurrentGemma 2B,Google,2024-04-09,1,2,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+RecurrentGemma 2B IT,Google,2024-04-09,1,2,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+RecurrentGemma 9B,Google,2024-06-11,1,9,,,,,base,0,https://ai.google.dev/gemma/docs/releases
+RecurrentGemma 9B IT,Google,2024-06-11,1,9,,,,,chat,0,https://ai.google.dev/gemma/docs/releases
+USM,Google,,,,,,,,unknown,0,https://arxiv.org/html/2312.11805v4
+chocolate (Early Grok-3),xAI,,,,,,,,unknown,0,https://spacexsi.com/news/grok-3
+grok-4-0709,xAI,2025-07-09,,,,,,,chat,0,https://spacexsi.com/news/grok-4
+grok-4-fast,xAI,2025-09-19,,,,,,,chat,0,https://spacexsi.com/news/grok-4-fast
+grok-4-fast-search,xAI,2025-09-19,,,,,,,chat,0,https://spacexsi.com/news/grok-4-fast
+grok-4-search,xAI,2025-07-09,,,,,,,chat,0,https://spacexsi.com/news/grok-4
+grok-4.1,xAI,2025-11-17,,,,,,,chat,0,https://spacexsi.com/news/grok-4-1
+grok-4.1-thinking,xAI,2025-11-17,,,,,,1,chat,0,https://spacexsi.com/news/grok-4-1
+grok-code-fast-1,xAI,2025-08-28,,,,,,,chat,0,https://spacexsi.com/news/grok-code-fast-1
+sus-column-r (Early Grok-2),xAI,,,,,,,,unknown,0,https://spacexsi.com/news/grok-2

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="muted" style="font-size:13px;margin:0 0 6px"><a href="{{ base }}">Rankings</a> / {{ b.name }}</p>
+<div class="phead">
+  <div style="flex:1;min-width:280px">
+    <h1>{{ b.name }}</h1>
+    <div class="meta" id="meta"></div>
+    <div class="controls" style="margin-top:14px"><div id="pop"></div></div>
+  </div>
+  <div class="scorebox" id="scorebox"></div>
+</div>
+<div class="comps" id="comps"></div>
+
+<div class="panel">
+  <h3>Scores over time</h3>
+  <div class="legend" id="time-legend"></div>
+  <div class="chart" id="time"></div>
+  <p class="caption">One dot per model, placed at the model's release date. The step line is the best score so far. The dashed line, where shown, is a logistic fit to the record-setting scores, projected to 95% of the ceiling.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>Does it predict later benchmarks?</h3>
+    <div class="legend" id="fwd-legend"></div>
+    <div class="chart" id="fwd"></div>
+    <p class="caption">Spearman correlation with each benchmark released at least 90 days after this one, over the models scored on both.</p>
+  </div>
+  <div class="panel">
+    <h3>Was it new when it appeared?</h3>
+    <p id="novelty" style="font-size:14px"></p>
+    <h3>Nearest and farthest benchmarks</h3>
+    <div id="nb"></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel"><h3 style="margin-top:0">Contamination</h3><div id="cont"></div></div>
+  <div class="panel"><h3 style="margin-top:0">Who reports it, and do they agree?</h3><div id="xsrc"></div></div>
+</div>
+
+<div class="grid2">
+  <div class="panel"><h3>Top models in this population</h3><div id="top"></div></div>
+  <div class="panel">
+    <h3>BB score over time</h3>
+    <div class="chart" id="hist"></div>
+    <h3>About the benchmark</h3>
+    <div class="kv" id="kv"></div>
+    <p style="margin-top:12px;font-size:13px"><a id="dl" href="#">Download this profile (JSON)</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}assets/bench.js?v={{ ver }}"></script>{% endblock %}

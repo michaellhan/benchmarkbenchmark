@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>The benchmark map</h1>
+<p class="lede">If a benchmark predicts later benchmarks well, it is mostly measuring the general factor every benchmark shares. A benchmark that measures something distinct, such as agentic skill or long-context retrieval, will look less predictive by design. So the two are shown as axes, not added into one number.</p>
+<div class="controls"><div id="pop"></div><span class="ctl-label">x</span><div id="xk"></div><span class="ctl-label">y</span><div id="yk"></div></div>
+<div class="panel">
+  <div class="legend" id="legend"></div>
+  <div class="chart" id="scatter"></div>
+  <p class="caption"><span id="count"></span>. Marker size: number of models scored. Click a benchmark to open its profile.</p>
+</div>
+<h2>How benchmarks cluster</h2>
+<p class="prose">Spearman correlations between benchmarks over the models scored on both, ordered by hierarchical clustering. Blocks of blue are benchmarks that rank models the same way.</p>
+<div class="panel" style="overflow-x:auto">
+  <div class="legend" id="heat-legend"></div>
+  <div class="chart" id="heat"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}assets/map.js?v={{ ver }}"></script>{% endblock %}
