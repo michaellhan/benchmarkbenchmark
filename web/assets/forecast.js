@@ -29,9 +29,9 @@
     const sm = SER.map((s) => ({ ...s, b: boot(T.map((t) => t[s.k])) }));
     const paired = T.filter((t) => t.few_shot_5 != null && t.baseline_release_date != null);
     const gain = boot(paired.map((t) => t.few_shot_5 - t.baseline_release_date));
-    document.getElementById("summary").innerHTML = sm.map((s) => s.b ? `<div class="card"><h3>${s.l}</h3><div class="big">ρ = ${BB.f(s.b.mean)}</div>
+    document.getElementById("summary").innerHTML = sm.map((s) => s.b ? `<div class="card"><h2>${s.l}</h2><div class="big">ρ = ${BB.f(s.b.mean)}</div>
       <p>95% CI ${BB.f(s.b.lo)}–${BB.f(s.b.hi)} across ${s.b.n} later benchmarks</p></div>` : "").join("") +
-      (gain ? `<div class="card"><h3>Gain over the release-date baseline</h3><div class="big">${gain.mean >= 0 ? "+" : "−"}${Math.abs(gain.mean).toFixed(2)}</div><p>95% CI ${BB.f(gain.lo)} to ${BB.f(gain.hi)}, paired over ${gain.n} benchmarks</p></div>` : "");
+      (gain ? `<div class="card"><h2>Gain over the release-date baseline</h2><div class="big">${gain.mean >= 0 ? "+" : "−"}${Math.abs(gain.mean).toFixed(2)}</div><p>95% CI ${BB.f(gain.lo)} to ${BB.f(gain.hi)}, paired over ${gain.n} benchmarks</p></div>` : "");
 
     // per-target chart
     const el = document.getElementById("targets");

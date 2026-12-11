@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "build/site/forecast/index.html"
+        ],
+        "createdAt": "2026-12-11T05:55:58.807Z",
+        "reason": "Edge-to-edge data table (.tablewrap): cells carry 8-10px padding; tbody is filled by JS so the static scan sees it empty."
+      }
+    ]
+  }
+}

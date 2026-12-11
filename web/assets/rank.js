@@ -17,7 +17,7 @@
   ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
   if (findings && findings.cards) {
     document.getElementById("findings").innerHTML = findings.cards.map((f) =>
-      `<div class="card"><h3>${BB.esc(f.title)}</h3><div class="big">${BB.esc(f.value)}</div><p>${f.text}</p></div>`).join("");
+      `<div class="card"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div><p>${f.text}</p></div>`).join("");
   }
 
   // ---------------- controls
