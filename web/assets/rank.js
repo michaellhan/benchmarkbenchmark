@@ -3,6 +3,21 @@
   const [idx, findings] = await Promise.all([BB.load("index.json"), BB.load("findings.json").catch(() => null)]);
   const COMPS = idx.components;
   const DEF_W = Object.fromEntries(COMPS.map((c) => [c.key, c.weight]));
+  const SHORT_LABEL = {
+    predictive: "Forward val.",
+    resolution: "Resolution",
+    headroom: "Headroom",
+    reliability: "Reliability",
+    unique: "Unique sig.",
+    contamination: "Contam. res.",
+  };
+  const PRESETS = [
+    { key: "default", label: "Default", w: { ...DEF_W } },
+    { key: "forecast", label: "Forecasting", w: { predictive: 0.45, resolution: 0.20, headroom: 0.15, reliability: 0.10, unique: 0.05, contamination: 0.05 } },
+    { key: "clean", label: "Contamination-strict", w: { predictive: 0.15, resolution: 0.20, headroom: 0.15, reliability: 0.15, unique: 0.05, contamination: 0.30 } },
+    { key: "equal", label: "Equal", w: Object.fromEntries(COMPS.map((c) => [c.key, 1 / COMPS.length])) },
+  ];
+
   let W = { ...DEF_W };
   let pop = idx.pop_sizes[BB.pop] ? BB.pop : "frontier";
   let asOf = idx.snapshots[idx.snapshots.length - 1];
@@ -12,49 +27,115 @@
   // ---------------- stat strip + findings
   const c = idx.counts;
   document.getElementById("stats").innerHTML = [
-    [c.benchmarks, "benchmarks tracked"], [c.models.toLocaleString(), "models"], [c.scores.toLocaleString(), "scores"],
-    [c.sources, "sources"], [BB.date(idx.data_through), "data through"],
+    [c.benchmarks, "benchmarks tracked"],
+    [c.models.toLocaleString(), "models"],
+    [c.scores.toLocaleString(), "scores"],
+    [c.sources, "sources"],
+    [BB.date(idx.data_through), "data through"],
   ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
   if (findings && findings.cards) {
-    document.getElementById("findings").innerHTML = findings.cards.map((f) =>
-      `<div class="card"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div><p>${f.text}</p></div>`).join("");
+    document.getElementById("findings").innerHTML = findings.cards.map((f, i) =>
+      `<div class="card${i === 0 ? " lead" : ""}"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div><p>${f.text}</p></div>`).join("");
   }
 
   // ---------------- controls
   BB.seg(document.getElementById("pop"), Object.keys(idx.pop_sizes).map((p) => [p, BB.POP_LABEL[p]]), pop, (v) => {
     pop = v; BB.pop = v; render();
   });
+
   const dateSel = document.getElementById("asof");
-  dateSel.innerHTML = idx.snapshots.slice().reverse().map((s, i) => `<option value="${s}">${i === 0 ? "Now (" + BB.date(s) + ")" : BB.date(s)}</option>`).join("");
+  dateSel.innerHTML = idx.snapshots.slice().reverse().map((s, i) =>
+    `<option value="${s}">${i === 0 ? "Now (" + BB.date(s) + ")" : BB.date(s)}</option>`).join("");
   dateSel.addEventListener("change", async () => {
     asOf = dateSel.value;
     if (asOf !== idx.snapshots[idx.snapshots.length - 1] && !history) history = await BB.load("history.json");
     render();
   });
+
   const cats = [...new Set(idx.benchmarks.map((b) => b.category).filter(Boolean))].sort();
   const catSel = document.getElementById("cat");
-  catSel.innerHTML = `<option value="">All categories</option>` + cats.map((k) => `<option value="${k}">${BB.CAT_LABEL[k] || k}</option>`).join("");
+  catSel.innerHTML = `<option value="">All categories</option>` +
+    cats.map((k) => `<option value="${k}">${BB.CAT_LABEL[k] || k}</option>`).join("");
   catSel.addEventListener("change", () => { cat = catSel.value; render(); });
-  document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.toLowerCase(); render(); });
-  document.getElementById("showall").addEventListener("change", (e) => { showAll = e.target.checked; render(); });
 
-  // weights drawer
+  const qInput = document.getElementById("q");
+  qInput.addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); render(); });
+
+  const showAllCb = document.getElementById("showall");
+  const showAllWrap = document.getElementById("showall-wrap");
+  showAllCb.addEventListener("change", (e) => {
+    showAll = e.target.checked;
+    showAllWrap.classList.toggle("checked", showAll);
+    render();
+  });
+
+  // ---------------- weights drawer
   const drawer = document.getElementById("weights");
-  document.getElementById("wbtn").addEventListener("click", () => drawer.classList.toggle("open"));
+  const wbtn = document.getElementById("wbtn");
+  const isDefault = () => COMPS.every((cp) => Math.abs(W[cp.key] - DEF_W[cp.key]) < 1e-6);
+  const activePreset = () => {
+    const tot = Object.values(W).reduce((a, b) => a + b, 0) || 1;
+    for (const p of PRESETS) {
+      const pt = Object.values(p.w).reduce((a, b) => a + b, 0) || 1;
+      if (COMPS.every((cp) => Math.abs(W[cp.key] / tot - p.w[cp.key] / pt) < 0.012)) return p.key;
+    }
+    return null;
+  };
+
+  wbtn.addEventListener("click", () => {
+    const open = drawer.classList.toggle("open");
+    wbtn.classList.toggle("active", open);
+    wbtn.setAttribute("aria-expanded", open);
+  });
+
   function drawWeights() {
     const tot = Object.values(W).reduce((a, b) => a + b, 0) || 1;
-    drawer.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:6px">Weights renormalize to 100%. Rank ranges are shown only for the default weights.</div>` +
-      COMPS.map((cp) => `<div class="wrow"><label title="${BB.esc(cp.desc)}">${cp.label}</label>
-        <input type="range" min="0" max="50" step="1" value="${Math.round(W[cp.key] * 100)}" data-k="${cp.key}">
-        <span class="wv">${Math.round((100 * W[cp.key]) / tot)}%</span></div>`).join("") +
-      `<div style="margin-top:8px"><button class="btn" id="wreset">Reset to default</button></div>`;
-    drawer.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", () => {
-      W[inp.dataset.k] = +inp.value / 100; drawWeights(); render();
+    const ap = activePreset();
+    wbtn.classList.toggle("custom", !isDefault());
+    drawer.innerHTML = `<div class="drawer-head">
+        <p class="drawer-note">Weights renormalize to 100%. Rank intervals are shown only for the default weights.</p>
+        <div class="presets">
+          ${PRESETS.map((p) => `<button type="button" class="preset-btn${ap === p.key ? " on" : ""}" data-preset="${p.key}">${p.label}</button>`).join("")}
+        </div>
+      </div>
+      <div class="wgrid">
+        ${COMPS.map((cp) => {
+          const pct = Math.round((100 * W[cp.key]) / tot);
+          const raw = Math.round(W[cp.key] * 100);
+          const fill = Math.min(100, (raw / 50) * 100);
+          return `<div class="wrow">
+            <label for="w-${cp.key}" title="${BB.esc(cp.desc)}">${cp.label}</label>
+            <input id="w-${cp.key}" type="range" min="0" max="50" step="1" value="${raw}" data-k="${cp.key}" style="background:linear-gradient(90deg,var(--accent) ${fill}%,var(--grid) ${fill}%)">
+            <span class="wv">${pct}%</span>
+          </div>`;
+        }).join("")}
+      </div>`;
+
+    drawer.querySelectorAll("input[type=range]").forEach((inp) => inp.addEventListener("input", () => {
+      W[inp.dataset.k] = +inp.value / 100;
+      const fill = Math.min(100, (+inp.value / 50) * 100);
+      inp.style.background = `linear-gradient(90deg,var(--accent) ${fill}%,var(--grid) ${fill}%)`;
+      const t = Object.values(W).reduce((a, b) => a + b, 0) || 1;
+      drawer.querySelectorAll(".wrow").forEach((row) => {
+        const i = row.querySelector("input");
+        row.querySelector(".wv").textContent = Math.round((100 * W[i.dataset.k]) / t) + "%";
+      });
+      const apNow = activePreset();
+      drawer.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("on", b.dataset.preset === apNow));
+      wbtn.classList.toggle("custom", !isDefault());
+      render();
     }));
-    drawer.querySelector("#wreset").addEventListener("click", () => { W = { ...DEF_W }; drawWeights(); render(); });
+
+    drawer.querySelectorAll(".preset-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const p = PRESETS.find((x) => x.key === btn.dataset.preset);
+      if (!p) return;
+      W = { ...p.w };
+      drawWeights();
+      render();
+    }));
   }
   drawWeights();
-  const isDefault = () => COMPS.every((cp) => Math.abs(W[cp.key] - DEF_W[cp.key]) < 1e-9);
 
   function score(comp) {
     if (!comp) return null;
@@ -65,22 +146,46 @@
     return (100 * have.reduce((a, cp) => a + W[cp.key] * comp[cp.key], 0)) / w;
   }
 
-  // ---------------- table
+  // ---------------- table columns + sorting
   const head = document.querySelector("#tbl thead tr");
   const COLS = [
     { k: "rank", l: "#", cls: "rk" },
-    { k: "name", l: "Benchmark" },
-    { k: "bb", l: "BB score" },
-    ...COMPS.map((cp) => ({ k: "c_" + cp.key, l: cp.label, title: cp.desc, comp: cp.key })),
-    { k: "status", l: "Status", cls: "hide-sm" },
-    { k: "frontier", l: "Best score", cls: "hide-sm", title: "Best score by any model in this population" },
-    { k: "n", l: "Models", cls: "hide-sm" },
+    { k: "name", l: "Benchmark", cls: "nm" },
+    { k: "bb", l: "BB score", cls: "col-bb" },
+    ...COMPS.map((cp) => ({
+      k: "c_" + cp.key,
+      l: cp.label,
+      short: SHORT_LABEL[cp.key] || cp.label,
+      title: cp.desc,
+      comp: cp.key,
+      cls: "col-comp",
+    })),
+    { k: "status", l: "Status", cls: "col-status" },
+    { k: "frontier", l: "Best score", cls: "col-num", title: "Best score by any model in this population" },
+    { k: "n", l: "Models", cls: "col-num" },
   ];
-  head.innerHTML = COLS.map((col) => `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}">${col.l} <span class="arr"></span></th>`).join("");
+
+  head.innerHTML = COLS.map((col) =>
+    `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span>${col.l}</span><span class="arr"></span></span></th>`
+  ).join("");
+
+  const msort = document.getElementById("msort");
+  if (msort) {
+    msort.innerHTML = COLS.filter((c) => c.k !== "rank").map((c) => `<option value="${c.k}">${c.l}</option>`).join("");
+    msort.value = sortKey;
+    msort.addEventListener("change", () => {
+      sortKey = msort.value;
+      sortDir = sortKey === "name" ? 1 : -1;
+      render();
+    });
+  }
+
   head.addEventListener("click", (e) => {
     const th = e.target.closest("th"); if (!th) return;
     const k = th.dataset.k;
-    if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === "name" || k === "rank" ? 1 : -1; }
+    if (sortKey === k) sortDir *= -1;
+    else { sortKey = k; sortDir = k === "name" || k === "rank" ? 1 : -1; }
+    if (msort && k !== "rank") msort.value = sortKey;
     render();
   });
 
@@ -104,11 +209,13 @@
     let rows = rowsNow();
     rows.sort((a, b) => (b.bb ?? -1) - (a.bb ?? -1));
     rows.forEach((r, i) => (r.rank = r.bb == null ? null : i + 1));
-    const nNull = rows.filter((r) => r.bb == null).length;
+    const nRanked = rows.filter((r) => r.bb != null).length;
+    const nNull = rows.length - nRanked;
     document.getElementById("showall-n").textContent = nNull;
     if (!showAll) rows = rows.filter((r) => r.bb != null);
     if (cat) rows = rows.filter((r) => r.b.category === cat);
     if (q) rows = rows.filter((r) => (r.b.name + " " + r.b.bench_id + " " + (r.b.aliases || "")).toLowerCase().includes(q));
+
     const val = (r) => {
       if (sortKey === "name") return r.b.name.toLowerCase();
       if (sortKey === "rank") return r.rank ?? 1e9;
@@ -118,30 +225,77 @@
       return r.p[sortKey] ?? -1;
     };
     rows.sort((a, b) => { const x = val(a), y = val(b); return x < y ? -sortDir : x > y ? sortDir : 0; });
+
     head.querySelectorAll("th").forEach((th) => {
-      th.classList.toggle("sorted", th.dataset.k === sortKey);
-      th.querySelector(".arr").textContent = th.dataset.k === sortKey ? (sortDir > 0 ? "▲" : "▼") : "";
+      const on = th.dataset.k === sortKey;
+      th.classList.toggle("sorted", on);
+      th.setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none");
+      th.querySelector(".arr").innerHTML = on ? (sortDir > 0 ? BB.icons.arrowUp : BB.icons.arrowDown) : BB.icons.sortIdle;
     });
+
     const showRR = isDefault() && asOf === idx.snapshots[idx.snapshots.length - 1];
-    document.querySelector("#tbl tbody").innerHTML = rows.map((r) => {
-      const b = r.b, p = r.p;
-      const rr = showRR && p.rank_range ? `<span class="rr" title="90% range of rank under weight and measurement uncertainty">${p.rank_range[0]}–${p.rank_range[1]}</span>` : "";
-      return `<tr data-id="${b.bench_id}">
-        <td class="rk">${r.rank ?? ""}</td>
-        <td class="nm"><a href="${BB.benchUrl(b.bench_id)}">${BB.esc(b.name)}</a><span class="sub">${BB.yr(b.release_date)}</span>
-          <span class="chip" style="margin-left:6px">${BB.CAT_LABEL[b.category] || b.category || "–"}</span></td>
-        <td><div class="bbcell"><span class="v">${r.bb == null ? "–" : Math.round(r.bb)}</span>${r.bb == null ? `<span class="na" style="font-size:12px">insufficient data</span>` : BB.meter(r.bb / 100)}${rr}</div></td>
-        ${COMPS.map((cp) => `<td><div class="compcell"><span class="v">${r.c[cp.key] == null ? "–" : Math.round(100 * r.c[cp.key])}</span>${BB.meter(r.c[cp.key], "var(--seq-3)")}</div></td>`).join("")}
-        <td class="hide-sm">${BB.statusHtml(p.status)}</td>
-        <td class="hide-sm num">${p.frontier == null ? "–" : b.scale === "fraction" ? BB.pct(p.frontier, 1) : Math.round(p.frontier)}</td>
-        <td class="hide-sm num">${p.n ?? "–"}</td></tr>`;
-    }).join("") || `<tr><td colspan="${COLS.length}" class="muted" style="padding:20px">No benchmarks match.</td></tr>`;
-    document.getElementById("popnote").textContent =
-      `${idx.populations[pop]} · ${idx.pop_sizes[pop].toLocaleString()} models` + (asOf !== idx.snapshots[idx.snapshots.length - 1] ? ` · as known on ${BB.date(asOf)}` : "");
+    const tbody = document.querySelector("#tbl tbody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="${COLS.length}" class="empty-cell muted" style="padding:28px 16px;text-align:center">No benchmarks match the current filters. <button type="button" class="btn" id="clear-filters" style="margin-left:8px;vertical-align:middle">Reset filters</button></td></tr>`;
+      const clr = document.getElementById("clear-filters");
+      if (clr) clr.addEventListener("click", () => {
+        q = ""; cat = ""; qInput.value = ""; catSel.value = ""; render();
+      });
+    } else {
+      tbody.innerHTML = rows.map((r) => {
+        const b = r.b, p = r.p;
+        const grp = BB.group(b.category);
+        const catLabel = BB.CAT_LABEL[b.category] || b.category || "Other";
+        const yr = b.release_date ? BB.yr(b.release_date) : null;
+        const rr = showRR && p.rank_range
+          ? `<span class="rr" title="90% range of rank under weight and measurement uncertainty">${p.rank_range[0]}–${p.rank_range[1]}</span>`
+          : "";
+        return `<tr data-id="${BB.esc(b.bench_id)}" tabindex="0">
+          <td class="rk">${r.rank ?? "–"}</td>
+          <td class="nm">
+            <div class="nm-main">${r.rank != null ? `<span class="m-rank">#${r.rank}</span>` : ""}<a href="${BB.benchUrl(b.bench_id)}">${BB.esc(b.name)}</a></div>
+            <div class="nm-meta"><span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span><span>${BB.esc(catLabel)}</span>${yr ? `<span aria-hidden="true">·</span><span class="yr">${yr}</span>` : ""}</div>
+          </td>
+          <td class="col-bb">
+            <div class="bbcell">
+              <span class="v">${r.bb == null ? `<span class="na">–</span>` : Math.round(r.bb)}</span>
+              ${r.bb == null ? `<span class="na" style="font-size:11.5px">unscored</span>` : BB.meter(r.bb / 100, "primary")}
+              ${rr}
+            </div>
+          </td>
+          ${COMPS.map((cp) => {
+            const cv = r.c[cp.key];
+            const t = BB.tier(cv);
+            return `<td class="col-comp" data-short="${BB.esc(SHORT_LABEL[cp.key] || cp.label)}"><div class="compcell">
+              <span class="v ${cv == null ? "na" : t}">${cv == null ? "–" : Math.round(100 * cv)}</span>
+              ${BB.meter(cv, t)}
+            </div></td>`;
+          }).join("")}
+          <td class="col-status">${BB.statusHtml(p.status)}</td>
+          <td class="col-num col-best">${p.frontier == null ? `<span class="na">–</span>` : b.scale === "fraction" ? BB.pct(p.frontier, 1) : Math.round(p.frontier)}</td>
+          <td class="col-num col-models">${p.n ?? `<span class="na">–</span>`}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    const showing = (q || cat || showAll) ? `Showing <strong>${rows.length}</strong> of ${nRanked} ranked · ` : `<strong>${nRanked}</strong> ranked · `;
+    document.getElementById("popnote").innerHTML =
+      `${showing}${BB.esc(idx.populations[pop])} · <strong>${idx.pop_sizes[pop].toLocaleString()}</strong> models` +
+      (asOf !== idx.snapshots[idx.snapshots.length - 1] ? ` · as known on ${BB.date(asOf)}` : "");
   }
-  document.querySelector("#tbl tbody").addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    const tr = e.target.closest("tr[data-id]"); if (tr) location.href = BB.benchUrl(tr.dataset.id);
+
+  const tbodyEl = document.querySelector("#tbl tbody");
+  tbodyEl.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) location.href = BB.benchUrl(tr.dataset.id);
   });
+  tbodyEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a, button")) return;
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) { e.preventDefault(); location.href = BB.benchUrl(tr.dataset.id); }
+  });
+
   render();
 })();

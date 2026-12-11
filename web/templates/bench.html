@@ -1,14 +1,20 @@
 {% extends "base.html" %}
 {% block main %}
-<p class="muted" style="font-size:13px;margin:0 0 6px"><a href="{{ base }}">Rankings</a> / {{ b.name }}</p>
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ base }}">Rankings</a>
+  <svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+  <span>{{ b.name }}</span>
+</nav>
+
 <div class="phead">
-  <div style="flex:1;min-width:280px">
+  <div class="phead-main">
     <h1>{{ b.name }}</h1>
     <div class="meta" id="meta"></div>
-    <div class="controls" style="margin-top:14px"><div id="pop"></div></div>
+    <div class="controls" style="margin:16px 0 0"><div id="pop"></div></div>
   </div>
   <div class="scorebox" id="scorebox"></div>
 </div>
+
 <div class="comps" id="comps"></div>
 
 <div class="panel">
@@ -27,15 +33,15 @@
   </div>
   <div class="panel">
     <h2 class="ph">Was it new when it appeared?</h2>
-    <p id="novelty" style="font-size:14px"></p>
+    <div class="note" id="novelty"></div>
     <h2 class="ph">Nearest and farthest benchmarks</h2>
     <div id="nb"></div>
   </div>
 </div>
 
 <div class="grid2">
-  <div class="panel"><h2 class="ph" style="margin-top:0">Contamination</h2><div id="cont"></div></div>
-  <div class="panel"><h2 class="ph" style="margin-top:0">Who reports it, and do they agree?</h2><div id="xsrc"></div></div>
+  <div class="panel"><h2 class="ph">Contamination</h2><div id="cont"></div></div>
+  <div class="panel"><h2 class="ph">Who reports it, and do they agree?</h2><div id="xsrc"></div></div>
 </div>
 
 <div class="grid2">
@@ -45,7 +51,7 @@
     <div class="chart" id="hist"></div>
     <h2 class="ph">About the benchmark</h2>
     <div class="kv" id="kv"></div>
-    <p style="margin-top:12px;font-size:13px"><a id="dl" href="#">Download this profile (JSON)</a></p>
+    <p style="margin-top:14px;font-size:13px"><a id="dl" href="#">Download this profile (JSON)</a></p>
   </div>
 </div>
 {% endblock %}

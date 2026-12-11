@@ -1,21 +1,74 @@
 {% extends "base.html" %}
 {% block main %}
-<h1>Which AI benchmarks are worth trusting?</h1>
-<p class="lede">BenchmarkBenchmark scores the benchmarks, not the models. Each one is measured on whether it predicts results on benchmarks released after it, whether it can still separate today's best models, how much headroom it has left, how reliable and how redundant it is, and how exposed it is to contamination. Every number comes with its uncertainty and its sources.</p>
-<div class="stats" id="stats"></div>
-<div class="cards" id="findings"></div>
-<h2 style="margin-top:8px">Rankings</h2>
-<div class="controls">
-  <div id="pop"></div>
-  <span class="ctl-label">As of</span><select id="asof" aria-label="As-of date"></select>
-  <select id="cat" aria-label="Category"></select>
-  <input type="search" id="q" placeholder="Search benchmarks" aria-label="Search benchmarks">
-  <button class="btn" id="wbtn">Weights</button>
-  <label class="muted" style="font-size:13px"><input type="checkbox" id="showall"> Unscored (<span id="showall-n">0</span>)</label>
+<section class="hero">
+  <h1>Which AI benchmarks are worth trusting?</h1>
+  <p class="lede">BenchmarkBenchmark scores the benchmarks, not the models. Each one is measured on whether it predicts results on benchmarks released after it, whether it can still separate today's best models, how much headroom it has left, how reliable and how redundant it is, and how exposed it is to contamination. Every number comes with its uncertainty and its sources.</p>
+</section>
+
+<div class="stats" id="stats" aria-label="Dataset summary">
+  <div class="stat"><span class="skel" style="width:120px;height:20px"></span></div>
+  <div class="stat"><span class="skel" style="width:110px;height:20px"></span></div>
+  <div class="stat"><span class="skel" style="width:120px;height:20px"></span></div>
+  <div class="stat"><span class="skel" style="width:90px;height:20px"></span></div>
 </div>
-<div class="drawer" id="weights"></div>
-<p class="muted" id="popnote" style="font-size:13px;margin:0 0 8px"></p>
-<div class="tablewrap"><table class="rank" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
-<p class="caption">BB score: a weighted average of the six properties on fixed 0–100 scales (default weights in the column order: 25/20/15/15/10/15). Use the weights to see how much the ranking depends on them. The grey numbers next to a score are the 90% range of its rank when the weights and the measurements are perturbed. Definitions are in the <a href="methodology/">methodology</a>.</p>
+
+<div class="cards" id="findings" aria-label="Key findings">
+  <div class="card"><span class="skel" style="width:70%;height:14px;margin-bottom:12px"></span><span class="skel" style="width:55%;height:30px;margin-bottom:12px"></span><span class="skel" style="width:100%;height:42px"></span></div>
+  <div class="card"><span class="skel" style="width:60%;height:14px;margin-bottom:12px"></span><span class="skel" style="width:45%;height:30px;margin-bottom:12px"></span><span class="skel" style="width:100%;height:42px"></span></div>
+  <div class="card"><span class="skel" style="width:75%;height:14px;margin-bottom:12px"></span><span class="skel" style="width:50%;height:30px;margin-bottom:12px"></span><span class="skel" style="width:100%;height:42px"></span></div>
+  <div class="card"><span class="skel" style="width:65%;height:14px;margin-bottom:12px"></span><span class="skel" style="width:45%;height:30px;margin-bottom:12px"></span><span class="skel" style="width:100%;height:42px"></span></div>
+</div>
+
+<div class="section-head">
+  <h2>Rankings</h2>
+  <p class="popnote" id="popnote"></p>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-left">
+    <div id="pop"></div>
+    <span class="ctl-group">
+      <label class="ctl-label" for="asof">As of</label>
+      <select id="asof" aria-label="As-of date"><option>Loading…</option></select>
+    </span>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  </div>
+  <div class="toolbar-right">
+    <div class="search-wrap">
+      <svg class="search-ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>
+      <input type="search" id="q" placeholder="Search benchmarks…" aria-label="Search benchmarks">
+    </div>
+    <button class="btn" id="wbtn" type="button" aria-expanded="false" aria-controls="weights">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/><circle cx="5.5" cy="4" r="1.4" fill="var(--surface)"/><circle cx="10.5" cy="8" r="1.4" fill="var(--surface)"/><circle cx="6.5" cy="12" r="1.4" fill="var(--surface)"/></svg>
+      <span>Weights</span>
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+    <label class="check-pill" id="showall-wrap">
+      <input type="checkbox" id="showall">
+      <span>Unscored (<span id="showall-n">–</span>)</span>
+    </label>
+  </div>
+  <div class="mobile-sort">
+    <label class="ctl-label" for="msort">Sort by</label>
+    <select id="msort" aria-label="Sort benchmarks"></select>
+  </div>
+</div>
+
+<div class="drawer" id="weights" aria-label="Score weight adjustments"></div>
+
+<div class="tablewrap attached">
+  <table class="rank cards-mobile" id="tbl">
+    <thead><tr></tr></thead>
+    <tbody>
+      <tr class="skel-row"><td colspan="12"><span class="skel" style="width:100%;height:26px"></span></td></tr>
+      <tr class="skel-row"><td colspan="12"><span class="skel" style="width:100%;height:26px"></span></td></tr>
+      <tr class="skel-row"><td colspan="12"><span class="skel" style="width:100%;height:26px"></span></td></tr>
+      <tr class="skel-row"><td colspan="12"><span class="skel" style="width:100%;height:26px"></span></td></tr>
+      <tr class="skel-row"><td colspan="12"><span class="skel" style="width:100%;height:26px"></span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="caption">BB score: a weighted average of the six properties on fixed 0–100 scales (default weights in column order: 25/20/15/15/10/15). Adjust weights to test how sensitive the ranking is. Grey rank ranges next to scores show the 90% interval when weights and measurements are perturbed. Full definitions are in the <a href="methodology/">methodology</a>.</p>
 {% endblock %}
 {% block scripts %}<script src="{{ base }}assets/rank.js?v={{ ver }}"></script>{% endblock %}

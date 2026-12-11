@@ -5,8 +5,20 @@
   const VER = body.dataset.ver || "dev";
   const cache = {};
 
+  const ICONS = {
+    check: `<svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.5 11.7 12.8 4.8"/></svg>`,
+    cross: `<svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/></svg>`,
+    unknown: `<svg class="ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M6.4 6.3a1.7 1.7 0 1 1 2.2 1.6c-.45.2-.6.5-.6 1"/><circle cx="8" cy="11.2" r="0.6" fill="currentColor" stroke="none"/></svg>`,
+    arrowUp: `<svg class="sort-ic" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 3.5l2.5 3"/></svg>`,
+    arrowDown: `<svg class="sort-ic" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5 5 6.5l2.5-3"/></svg>`,
+    sortIdle: `<svg class="sort-ic idle" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4 5 2l2 2M3 6l2 2 2-2"/></svg>`,
+    chevronRight: `<svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>`,
+    external: `<svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H3.5v9h9v-3M9.5 2.5h4v4M13.5 2.5 7 9"/></svg>`,
+  };
+
   const BB = (window.BB = {
     base: BASE,
+    icons: ICONS,
     load(name) {
       if (!cache[name]) cache[name] = fetch(`${BASE}data/${name}?v=${VER}`).then((r) => {
         if (!r.ok) throw new Error(`${name}: ${r.status}`);
@@ -18,7 +30,7 @@
     get pop() { return new URLSearchParams(location.search).get("pop") || localStorage.getItem("bb-pop") || "frontier"; },
     set pop(v) { localStorage.setItem("bb-pop", v); setParam("pop", v); },
     POP_LABEL: { frontier: "Frontier", open: "Open-weights", all: "All models" },
-    // ----- categories: 12 fine categories fold into 4 colour groups + neutral (see dataviz rules: never cycle hues)
+    // ----- categories: 12 fine categories fold into 4 colour groups + neutral
     GROUPS: [
       { key: "knowledge", label: "Knowledge & reasoning", cats: ["knowledge", "reasoning", "multilingual"], color: "var(--s1)", shape: "circle" },
       { key: "math", label: "Math", cats: ["math"], color: "var(--s2)", shape: "square" },
@@ -38,34 +50,47 @@
     date(s) { if (!s) return "–"; const d = new Date(s + "T00:00:00Z"); return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }); },
     esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); },
     benchUrl(id) { return `${BASE}b/${encodeURIComponent(id)}/`; },
-    meter(v, color) {
-      if (v == null) return `<span class="na">–</span>`;
-      return `<span class="meter"><i style="width:${Math.max(2, Math.min(100, 100 * v))}%;${color ? "background:" + color : ""}"></i></span>`;
+    tier(v) {
+      if (v == null) return "";
+      if (v >= 0.65) return "tier-hi";
+      if (v >= 0.38) return "tier-mid";
+      return "tier-lo";
+    },
+    meter(v, cls) {
+      if (v == null) return `<span class="meter empty" aria-hidden="true"></span>`;
+      const t = cls || BB.tier(v);
+      const pct = Math.max(2, Math.min(100, 100 * v));
+      return `<span class="meter ${t}" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`;
     },
     statusHtml(s) {
       if (!s) return `<span class="na">–</span>`;
       const label = { active: "Active", "near-saturation": "Near saturation", saturated: "Saturated" }[s] || s;
-      return `<span class="status ${s}"><i></i>${label}</span>`;
+      return `<span class="status ${s}"><i></i><span>${label}</span></span>`;
     },
     // ----- tooltip
     tip: null,
     showTip(html, ev) {
-      if (!BB.tip) { BB.tip = document.createElement("div"); BB.tip.className = "tip"; document.body.appendChild(BB.tip); }
+      if (!BB.tip) { BB.tip = document.createElement("div"); BB.tip.className = "tip"; BB.tip.setAttribute("role", "tooltip"); document.body.appendChild(BB.tip); }
       BB.tip.innerHTML = html;
       BB.tip.style.display = "block";
       const w = BB.tip.offsetWidth, h = BB.tip.offsetHeight;
       let x = ev.clientX + 14, y = ev.clientY + 14;
-      if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
-      if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+      if (x + w > innerWidth - 10) x = Math.max(10, ev.clientX - w - 14);
+      if (y + h > innerHeight - 10) y = Math.max(10, ev.clientY - h - 14);
       BB.tip.style.left = x + "px"; BB.tip.style.top = y + "px";
     },
     hideTip() { if (BB.tip) BB.tip.style.display = "none"; },
     seg(el, options, value, onChange) {
       el.classList.add("seg");
-      el.innerHTML = options.map(([v, l]) => `<button data-v="${v}" class="${v === value ? "on" : ""}">${l}</button>`).join("");
+      el.setAttribute("role", "group");
+      el.innerHTML = options.map(([v, l]) => `<button type="button" data-v="${v}" class="${v === value ? "on" : ""}" aria-pressed="${v === value}">${l}</button>`).join("");
       el.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        el.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        el.querySelectorAll("button").forEach((x) => {
+          const on = x === b;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-pressed", on);
+        });
         onChange(b.dataset.v);
       });
     },
@@ -74,7 +99,7 @@
       return d3.symbol(t, size)();
     },
     groupLegend(el) {
-      el.innerHTML = BB.GROUPS.map((g) => `<span><svg width="12" height="12" viewBox="-6 -6 12 12"><path d="${BB.symbol(g.shape, 50)}" fill="${g.color}"/></svg>${g.label}</span>`).join("");
+      el.innerHTML = BB.GROUPS.map((g) => `<span><svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="${BB.symbol(g.shape, 48)}" fill="${g.color}"/></svg>${g.label}</span>`).join("");
     },
     timeAxis(x, W) {
       const [a, b] = x.domain(), yrs = (b - a) / 3.15576e10;
@@ -83,6 +108,7 @@
       return ax.ticks(Math.max(3, Math.floor(W / 90))).tickFormat(d3.utcFormat("%b %Y"));
     },
     width(el) { return Math.max(280, el.clientWidth || el.parentNode.clientWidth || 600); },
+    cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); },
   });
 
   function setParam(k, v) {
@@ -102,4 +128,46 @@
     localStorage.setItem("bb-theme", next);
     window.dispatchEvent(new Event("bb-theme"));
   });
+
+  // Prose page enhancements: wrap markdown tables for horizontal scroll, add TOC scroll-spy & code copy button
+  const article = document.querySelector("article.prose");
+  if (article) {
+    article.querySelectorAll("table").forEach((tbl) => {
+      if (tbl.parentElement && tbl.parentElement.classList.contains("prose-table-wrap")) return;
+      const w = document.createElement("div");
+      w.className = "prose-table-wrap";
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    });
+    article.querySelectorAll("pre").forEach((pre) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.replace(/\n?Copy$/, "").trim());
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
+        } catch (e) {}
+      });
+      pre.style.position = "relative";
+      pre.appendChild(btn);
+    });
+    const toc = document.querySelector(".toc");
+    if (toc) {
+      const links = [...toc.querySelectorAll("a[href^='#']")];
+      const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+      if (targets.length && "IntersectionObserver" in window) {
+        const setActive = (id) => links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+        const obs = new IntersectionObserver((entries) => {
+          const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (vis.length) setActive(vis[0].target.id);
+        }, { rootMargin: "-72px 0px -70% 0px", threshold: 0 });
+        targets.forEach((el) => obs.observe(el));
+        setActive(targets[0].id);
+      }
+    }
+  }
 })();

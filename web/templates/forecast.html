@@ -1,21 +1,35 @@
 {% extends "base.html" %}
 {% block main %}
-<h1>Do benchmarks predict the future?</h1>
-<p class="lede">For every benchmark, we go back to the day it was released and use only what was known then: the benchmarks that already existed, and scores published before that day. From those we predict how models would rank on the new benchmark, then check against how they actually ranked. This is a strictly out-of-sample test. Nothing about the new benchmark, and no later scores, are used to fit the model.</p>
+<section class="hero">
+  <h1>Do benchmarks predict the future?</h1>
+  <p class="lede">For every benchmark, we go back to the day it was released and use only what was known then: the benchmarks that already existed, and scores published before that day. From those we predict how models would rank on the new benchmark, then check against how they actually ranked. This is a strictly out-of-sample test. Nothing about the new benchmark, and no later scores, are used to fit the model.</p>
+</section>
+
 <div class="controls"><div id="pop"></div></div>
 <div class="cards" id="summary"></div>
+
 <div class="panel">
   <h2 class="ph">Accuracy for each new benchmark, by release date</h2>
   <div class="legend" id="targets-legend"></div>
   <div class="chart" id="targets"></div>
   <p class="caption">Each dot is one benchmark: the Spearman correlation between predicted and actual model rankings on it. "General factor only" ranks models by a single ability score estimated from the earlier benchmarks. "+ 5 calibration models" also reveals five random models' scores on the new benchmark, which lets the forecast use more than one ability dimension. Results are averaged over 30 random draws. The baseline ranks models by release date alone.</p>
 </div>
+
 <div class="panel">
   <h2 class="ph">Which benchmarks carried information forward?</h2>
   <div class="chart" id="imp"></div>
   <p class="caption">Incremental forward value: how much the calibrated forecast's ρ drops, on average over every later benchmark, when one earlier benchmark is removed from the predictor set. Filled dots have a 95% bootstrap interval (resampling target benchmarks) that excludes zero. Most values are small, because benchmarks overlap heavily and removing any single one costs little.</p>
 </div>
-<h2>All forecast targets</h2>
-<div class="tablewrap"><table class="rank" id="ttable"><thead><tr><th>Benchmark</th><th>Released</th><th>Models</th><th>Earlier benchmarks</th><th>General factor</th><th>+5 models</th><th>+10 models</th><th>Release-date baseline</th></tr></thead><tbody></tbody></table></div>
+
+<div class="section-head">
+  <h2>All forecast targets</h2>
+  <p class="popnote" id="tcount"></p>
+</div>
+<div class="tablewrap scroll-x">
+  <table class="rank" id="ttable">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
 {% endblock %}
 {% block scripts %}<script src="{{ base }}assets/forecast.js?v={{ ver }}"></script>{% endblock %}
