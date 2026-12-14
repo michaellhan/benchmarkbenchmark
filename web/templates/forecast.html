@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
-  <h1>Do benchmarks predict the future?</h1>
-  <p class="lede">For every benchmark, we go back to the day it was released and use only what was known then: the benchmarks that already existed, and scores published before that day. From those we predict how models would rank on the new benchmark, then check against how they actually ranked. This is a strictly out-of-sample test. Nothing about the new benchmark, and no later scores, are used to fit the model.</p>
+  <h1>Forecasting new benchmarks from old ones</h1>
+  <p class="lede">For each benchmark, I go back to the day it came out and use only what was known then, meaning the benchmarks that already existed and the scores published before that day. From those I predict how models would rank on the new benchmark and compare with how they actually ranked. Nothing about the new benchmark and no later scores go into the fit. Across all models the old benchmarks do fine. At the frontier they currently lose to a much dumber predictor, the model's release date.</p>
 </section>
 
 <div class="controls"><div id="pop"></div></div>
@@ -12,13 +12,13 @@
   <h2 class="ph">Accuracy for each new benchmark, by release date</h2>
   <div class="legend" id="targets-legend"></div>
   <div class="chart" id="targets"></div>
-  <p class="caption">Each dot is one benchmark: the Spearman correlation between predicted and actual model rankings on it. "General factor only" ranks models by a single ability score estimated from the earlier benchmarks. "+ 5 calibration models" also reveals five random models' scores on the new benchmark, which lets the forecast use more than one ability dimension. Results are averaged over 30 random draws. The baseline ranks models by release date alone.</p>
+  <p class="caption">Each dot is one benchmark at its release date, showing the Spearman correlation between predicted and actual model rankings. "General factor only" ranks models by one ability score estimated from the earlier benchmarks. "+ 5 calibration models" also gets to see five random models' scores on the new benchmark, so the forecast can use more than one ability dimension (averaged over 30 random draws). The baseline ranks models by release date and nothing else.</p>
 </div>
 
 <div class="panel">
-  <h2 class="ph">Which benchmarks carried information forward?</h2>
+  <h2 class="ph">Which old benchmarks still helped</h2>
   <div class="chart" id="imp"></div>
-  <p class="caption">Incremental forward value: how much the calibrated forecast's ρ drops, on average over every later benchmark, when one earlier benchmark is removed from the predictor set. Filled dots have a 95% bootstrap interval (resampling target benchmarks) that excludes zero. Most values are small, because benchmarks overlap heavily and removing any single one costs little.</p>
+  <p class="caption">Incremental forward value is how much the calibrated forecast's ρ drops, averaged over every later benchmark, when I take one earlier benchmark out of the predictors. Filled dots have a 95% bootstrap interval (resampling target benchmarks) that excludes zero. Most values are tiny. Benchmarks overlap so much that losing any single one barely matters.</p>
 </div>
 
 <div class="section-head">

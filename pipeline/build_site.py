@@ -49,30 +49,56 @@ def findings(data: Path):
     fd, _ = med("frontier", "baseline_release_date")
     az, _ = med("all", "zero_shot")
     ad, _ = med("all", "baseline_release_date")
+    # Each card states one of the takes in docs/STYLE.md, and only while the data still supports it.
     if fz is not None and fd is not None:
-        cards.append({"title": "At the frontier, the calendar beats old benchmarks", "value": f"ρ {fz:.2f} vs {fd:.2f}",
-                      "text": f"Ranking frontier models on each of {n} new benchmarks from their scores on earlier benchmarks, against ranking them by release date (medians). "
-                              + (f"Across all models, earlier benchmarks win: {az:.2f} vs {ad:.2f}. " if az is not None and ad is not None else "")
+        cards.append({"title": "Old benchmarks miss the frontier" if fd > fz else "Old benchmarks vs the calendar",
+                      "value": f"ρ {fz:.2f} vs {fd:.2f}",
+                      "text": f"Across {n} new benchmarks, ranking frontier models by their scores on earlier benchmarks got a median ρ of {fz:.2f}. "
+                              f"Ranking them by release date alone got {fd:.2f}. "
+                              + (f"Across all models the old benchmarks do better ({az:.2f} vs {ad:.2f}). " if az is not None and ad is not None else "")
                               + "<a href='forecast/'>Details</a>"})
     pop = "frontier"
-    sat = [b for b in idx["benchmarks"] if (b["pops"].get(pop) or {}).get("status") == "saturated"]
-    scored = [b for b in idx["benchmarks"] if (b["pops"].get(pop) or {}).get("status")]
+    fp = lambda b: b["pops"].get(pop) or {}
+    sat = [b for b in idx["benchmarks"] if fp(b).get("status") == "saturated"]
+    scored = [b for b in idx["benchmarks"] if fp(b).get("status")]
+    fr = [b for b in idx["benchmarks"] if fp(b).get("tiers") is not None]
+    two = [b for b in fr if fp(b)["tiers"] <= 2]
     if scored:
-        cards.append({"title": "Saturated benchmarks", "value": f"{len(sat)} of {len(scored)}",
-                      "text": "have a best score within 5% of their ceiling (after accounting for estimated label errors), so they can no longer separate the best models."})
-    gaps = [(b["pops"].get(pop) or {}).get("vendor_gap") for b in idx["benchmarks"]]
-    gaps = [g for g in gaps if g is not None]
+        sat_ids = {b["bench_id"] for b in sat}
+        done = "gpqa_diamond" in sat_ids and any(i.startswith("aime_") for i in sat_ids)
+        cards.append({"title": "GPQA Diamond and AIME are done" if done else "Saturated benchmarks", "value": f"{len(sat)} of {len(scored)}",
+                      "text": "benchmarks are within 5% of their ceiling for frontier models, after allowing for label errors. "
+                              + ("GPQA Diamond and AIME are among them, so they can't tell frontier models apart anymore. " if done else "")
+                              + (f"And {len(two)} of {len(fr)} can't split the 10 best recent models into more than two tiers." if fr else "")})
+    gaps = [g for g in (fp(b).get("vendor_gap") for b in idx["benchmarks"]) if g is not None]
     if gaps:
-        import statistics as st
         med = st.median(gaps)
-        cards.append({"title": "Developer-reported vs independent", "value": f"{'+' if med >= 0 else '−'}{abs(100 * med):.1f} pts",
-                      "text": f"Median gap between a lab's own reported score and an independent evaluation of the same model, across {len(gaps)} benchmarks with enough matched pairs."})
-    fr = [b for b in idx["benchmarks"] if (b["pops"].get("frontier") or {}).get("tiers") is not None]
-    if fr:
-        one = [b for b in fr if b["pops"]["frontier"]["tiers"] <= 2]
-        cards.append({"title": "Can't tell the leaders apart", "value": f"{len(one)} of {len(fr)}",
+        title = "Labs mostly report honestly" if abs(med) < 0.02 else ("Labs inflate their own numbers" if med > 0 else "Developer-reported vs independent")
+        cards.append({"title": title, "value": f"{'+' if med >= 0 else '−'}{abs(100 * med):.1f} pts",
+                      "text": f"Median gap between a lab's own score and an independent evaluation of the same model, across {len(gaps)} benchmarks with enough matched pairs."
+                              + (" Small enough that a lab's own number is usually a fair first read." if abs(med) < 0.02 else "")})
+    ranked = sorted((b for b in idx["benchmarks"] if fp(b).get("rank")), key=lambda b: fp(b)["rank"])
+    top = ranked[:5]
+    arenas = [b for b in top if b["bench_id"].startswith("lmarena_") or b["bench_id"] == "chatbot_arena"]
+    if len(arenas) >= 2:
+        cards.append({"title": "Arenas are the best signal right now", "value": f"{len(arenas)} of the top {len(top)}",
+                      "text": "spots go to LMArena's human-preference arenas. Elo ratings can't saturate, and the arenas still separate the newest models well."})
+    elif fr:
+        cards.append({"title": "Can't tell the leaders apart", "value": f"{len(two)} of {len(fr)}",
                       "text": "benchmarks split the 10 best recent frontier models into at most two statistically distinct tiers."})
     return {"cards": cards[:4]}
+
+
+def lint_prose(cards):
+    """Fail the build on AI-writing tells in the hand-written prose or the finding cards (docs/STYLE.md)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from prose_lint import lint
+    extra = {f"findings card {i + 1}": "\n".join(str(c.get(k, "")) for k in ("title", "value", "text"))
+             for i, c in enumerate(cards["cards"])}
+    hits = lint(extra)
+    if hits:
+        raise SystemExit("prose lint failed (rules in docs/STYLE.md):\n" + "\n".join(hits))
 
 
 def main():
@@ -102,11 +128,13 @@ def main():
     import time
     ver = f"{ver}-{int(time.time()) % 100000}"
     idx = json.loads((out / "data" / "index.json").read_text())
-    (out / "data" / "findings.json").write_text(json.dumps(findings(out / "data")))
+    cards = findings(out / "data")
+    lint_prose(cards)
+    (out / "data" / "findings.json").write_text(json.dumps(cards))
     env = Environment(loader=FileSystemLoader(str(ROOT / "web" / "templates")), autoescape=True)
     common = {"ver": ver, "data_through": idx["data_through"]}
-    desc = ("BenchmarkBenchmark ranks AI benchmarks, not models: temporal out-of-sample predictive validity, "
-            "frontier resolution, saturation, reliability, redundancy and contamination resistance, with uncertainty.")
+    desc = ("A ranking of AI benchmarks by how much to trust them: whether they predict later benchmarks, separate "
+            "frontier models, have headroom left, give stable results, add something new and resist contamination.")
 
     def page(tpl, path, **kw):
         p = out / path
@@ -115,13 +143,13 @@ def main():
         base = "../" * depth if depth else "./"
         p.write_text(env.get_template(tpl).render(base=base, **common, **kw))
 
-    page("rank.html", "index.html", title="BenchmarkBenchmark: which AI benchmarks are worth trusting?", description=desc, page="rank")
+    page("rank.html", "index.html", title="BenchmarkBenchmark: which AI benchmarks to trust", description=desc, page="rank")
     page("map.html", "map/index.html", title="Benchmark map · BenchmarkBenchmark", description=desc, page="map")
-    page("forecast.html", "forecast/index.html", title="Do benchmarks predict the future? · BenchmarkBenchmark", description=desc, page="forecast")
+    page("forecast.html", "forecast/index.html", title="Forecasting · BenchmarkBenchmark", description=desc, page="forecast")
     for b in idx["benchmarks"]:
         bid = b["bench_id"]
         page("bench.html", f"b/{bid}/index.html", title=f"{b['name']} · BenchmarkBenchmark",
-             description=f"How good a benchmark is {b['name']}? Predictive validity, saturation, reliability, redundancy and contamination evidence.",
+             description=f"{b['name']} on BenchmarkBenchmark: forward validity, saturation, reliability, redundancy and contamination evidence.",
              page="bench", bench=bid, b=b)
     meth = ROOT / "docs" / "METHODOLOGY.md"
     if meth.exists():

@@ -1,6 +1,6 @@
 # Data and downloads
 
-Everything on this site is computed from the files below. They are rebuilt every week from public sources by a GitHub Action; the code is in the [public repository](https://github.com/michaellhan/benchmarkbenchmark).
+Every number on this site comes from the files below. A GitHub Action rebuilds them from public sources every week, and the code is in the [public repository](https://github.com/michaellhan/benchmarkbenchmark).
 
 ## Files
 
@@ -16,17 +16,17 @@ Everything on this site is computed from the files below. They are rebuilt every
 
 ## Sources
 
-Third-party evaluations form the core. Numbers reported by model developers are kept in a separate, flagged layer: they enter only where no independent number exists for that model and benchmark, and the vendor gap on each profile compares the two where both exist.
+Most of the data is third-party evaluations. Numbers that model developers report about their own models live in a separate, flagged layer. They're used only where no independent number exists for that model and benchmark, and where both exist, the vendor gap on each profile compares them.
 
 {{SOURCES}}
 
-When several sources report the same model on the same benchmark, one primary score is chosen by a fixed rule: official benchmark leaderboards first, then independent aggregators (Epoch AI, HELM, LiveBench, Open LLM Leaderboard and others) in a documented priority order, developer reports last; within a source, the canonical setting and then the latest evaluation date. All other numbers stay in `scores.csv` and feed the cross-source agreement statistic.
+When several sources report the same model on the same benchmark, I pick one primary score with a fixed rule. Official benchmark leaderboards come first, then independent aggregators (Epoch AI, HELM, LiveBench, Open LLM Leaderboard and others) in a documented order, then developer reports. Within a source I take the canonical setting first, then the latest evaluation date. Everything else stays in `scores.csv` and feeds the cross-source agreement numbers.
 
 ## Checking developer-reported numbers
 
-Developer-reported scores were transcribed from technical reports, model cards and launch pages, then checked by
-separate verifier agents against the saved source pages, on seeded random samples (value, model, benchmark and
-setting each had to match):
+I transcribed developer-reported scores from technical reports, model cards and launch pages. Separate verifier
+agents then checked seeded random samples against the saved source pages, and a row only passed if the value, model,
+benchmark and setting all matched:
 
 | Files | Rows checked | Wrong | Rate |
 |---|---|---|---|
@@ -35,25 +35,25 @@ setting each had to match):
 | 17 open-weight developers (first sample) | 51 | 9 | 18% |
 | Worst file of those (Ai2), second sample | 50 | 5 | 10% |
 
-Errors were mostly systematic (transposed tables, a sub-score recorded as the benchmark, a 0–100 value tagged as a
-fraction), so they were fixed at the parser and every corrected row carries a `verification fix` note. The
-open-weight layer is the least reliable part of the data, which is one reason developer-reported numbers are kept
-out of the frontier rule and out of the default population for most statistics. The per-file reports are in
+Most errors were systematic (transposed tables, a sub-score recorded as the whole benchmark, a 0–100 value tagged
+as a fraction), so I fixed them in the parser, and every corrected row carries a `verification fix` note. The
+open-weight layer is the shakiest part of the data. That's one reason developer-reported numbers stay out of the
+frontier rule and out of the default population for most statistics. The per-file reports are in
 `data/raw/vendor_*/`.
 
 ## Entity resolution
 
-Model names are matched across sources through a registry of aliases (dates, version suffixes, provider prefixes and capitalisation are normalised). Community fine-tunes and merges from the Open LLM Leaderboard are kept out of every population, because thousands of near-identical models would swamp the correlations. Benchmarks are matched through registry aliases and a hand-checked mapping file; differently scored variants of one benchmark (for example SWE-bench Full and SWE-bench Verified) are separate benchmarks linked by `version_of`.
+Model names are matched across sources through a registry of aliases, after normalizing dates, version suffixes, provider prefixes and capitalisation. Community fine-tunes and merges from the Open LLM Leaderboard stay out of every population, because thousands of near-identical models would swamp the correlations. Benchmarks are matched through registry aliases and a hand-checked mapping file. Variants of one benchmark that are scored differently (SWE-bench Full and SWE-bench Verified, for example) count as separate benchmarks, linked by `version_of`.
 
 ## Known gaps
 
-- **Missing not at random.** Which models are scored on which benchmarks is not random: developers report benchmarks on which they look good, and new hard benchmarks are run almost only on frontier models. Every correlation is computed only on models actually scored on both benchmarks, and the population is always stated.
-- **Release dates.** A model's release date is its first public availability; a benchmark's is its first preprint or public release. Rows without dates are kept for the cross-sectional statistics but cannot enter the temporal analysis.
-- **Settings.** Shots, chain of thought, tool use and reasoning effort change scores. The primary score uses each source's canonical setting; differences between sources are reported, not corrected.
+- **Missing not at random.** Developers report the benchmarks they look good on, and new hard benchmarks get run almost only on frontier models. Every correlation uses only models actually scored on both benchmarks, and the population is always stated.
+- **Release dates.** A model's release date is its first public availability, and a benchmark's is its first preprint or public release. Rows without dates still count for the cross-sectional statistics but can't enter the temporal analysis.
+- **Settings.** Shots, chain of thought, tool use and reasoning effort all change scores. The primary score uses each source's canonical setting. I report differences between sources but don't correct for them.
 
 ## Licence and citation
 
-Code is MIT-licensed. Derived data are released under CC BY 4.0; the underlying scores remain under their sources' terms, and every row links to its source.
+Code is MIT-licensed and derived data is CC BY 4.0. The underlying scores stay under their sources' terms, and every row links to its source.
 
 ```
 @misc{benchmarkbenchmark,

@@ -2,7 +2,7 @@
 {% block main %}
 <section class="hero">
   <h1>The benchmark map</h1>
-  <p class="lede">If a benchmark predicts later benchmarks well, it is mostly measuring the general factor every benchmark shares. A benchmark that measures something distinct, such as agentic skill or long-context retrieval, will look less predictive by design. So the two are shown as axes, not added into one number.</p>
+  <p class="lede">A benchmark that predicts later benchmarks well is mostly measuring the general factor they all share. One that measures something distinct, like agentic skill or long-context retrieval, will look less predictive for exactly that reason. So this page plots the two against each other.</p>
 </section>
 
 <div class="controls">
@@ -18,11 +18,11 @@
 <div class="panel">
   <div class="legend" id="legend"></div>
   <div class="chart" id="scatter"></div>
-  <p class="caption"><span id="count"></span>. Marker area scales with the number of models scored. Click any benchmark to open its profile.</p>
+  <p class="caption"><span id="count"></span>. Bigger markers mean more models scored. Click a benchmark to open its profile.</p>
 </div>
 
 <h2>How benchmarks cluster</h2>
-<p class="lede" style="margin-bottom:16px">Spearman correlations between benchmarks over the models scored on both, ordered by hierarchical clustering. Deep cobalt blocks indicate benchmarks that rank models almost identically.</p>
+<p class="lede" style="margin-bottom:16px">Spearman correlations between benchmarks over the models scored on both, ordered by hierarchical clustering. The dark blue blocks are benchmarks that rank models almost identically, which usually means you only need one of them.</p>
 <div class="panel" style="overflow-x:auto">
   <div class="legend" id="heat-legend"></div>
   <div class="chart" id="heat"></div>

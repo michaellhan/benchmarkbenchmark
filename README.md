@@ -1,8 +1,13 @@
 # BenchmarkBenchmark
 
-A meta-benchmark that ranks AI **benchmarks**, not models: which benchmarks predict how models will do on benchmarks
-that did not exist yet, separate the models people actually compare, have headroom left, give the same answer
-twice, measure something the others don't, and resist contamination.
+BenchmarkBenchmark ranks AI benchmarks by how much you should trust them. I score each one on whether it predicted
+results on benchmarks that came out later, whether it can still separate the models people actually compare, how much
+room is left at the top, whether it gives the same answer twice, whether it measures anything the others don't, and
+how exposed it is to contamination.
+
+So far, GPQA Diamond and AIME are done, old benchmarks predict the frontier worse than a model's
+release date does, labs' own numbers mostly hold up, and the human-preference arenas are the most useful signal right
+now. The site has the current numbers behind each of those.
 
 Site: **https://michael-han.com/bb/** · Report: [report/report.pdf](report/report.pdf) · Methodology: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 
@@ -27,10 +32,12 @@ uv venv -p 3.12 .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python pipeline/build_site.py     # -> build/site
 ```
 
-Collectors re-download from their sources (`.venv/bin/python -I pipeline/collect/<source>.py`; most take `--offline`
-to re-parse saved raw files). Large raw downloads are not committed.
+Collectors re-download from their sources (`.venv/bin/python -I pipeline/collect/<source>.py`). Most take `--offline`
+to re-parse saved raw files instead. Large raw downloads aren't committed.
 
 ## Licence
 
-Code: MIT. Derived data: CC BY 4.0. Underlying scores remain under their sources' terms; every row of
+Code is MIT and derived data is CC BY 4.0. The underlying scores stay under their sources' terms, and every row of
 `scores.csv` links to its source.
+
+Writing rules for the site, docs and report are in [docs/STYLE.md](docs/STYLE.md).
