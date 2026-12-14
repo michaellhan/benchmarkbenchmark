@@ -15,23 +15,22 @@ Source & Scores \\
 \end{table}
 
 \subsection{Data}
-The harmonised dataset holds \bbNScores{} scores, of which \bbNPrimaryScores{} are primary (one per
-model--benchmark cell), for \bbNModels{} models on \bbNBenchmarks{} benchmarks (Table~\ref{tab:sources}).
-The matrix is extremely sparse and its sparsity is structured: older benchmarks are dense among older and
-smaller models, and new benchmarks are run almost only on frontier models. Where a developer-reported number
-and an independent evaluation exist for the same model and benchmark, the median gap across \bbVendorN{}
-benchmarks is \bbVendorGap{} points in the developer's favour. This is small on average but wide in both
-directions (10th to 90th percentile $-8$ to $+8$ points, maximum $+48$), which is why developer numbers stay in a
-separate layer.
+The harmonised dataset holds \bbNScores{} scores of \bbNModels{} models on \bbNBenchmarks{} benchmarks
+(Table~\ref{tab:sources}), \bbNPrimaryScores{} of them primary (one per model--benchmark cell). The matrix is
+extremely sparse, and its sparsity is structured. Older benchmarks are dense among older and smaller
+models, and new benchmarks are run almost only on frontier models. Where a developer-reported number and an
+independent evaluation exist for the same model and benchmark, the median gap across \bbVendorN{} benchmarks
+is \bbVendorGap{} points in the developer's favour. The gap is small on average but wide in both directions
+(10th to 90th percentile $-8$ to $+8$ points, maximum $+48$), so I keep developer numbers in a separate layer.
 
 \subsection{Forward validity is mostly the time trend}
-For \bbNWithPV{} benchmarks with enough later benchmarks and shared frontier models, we pool Spearman
+For \bbNWithPV{} benchmarks with enough later benchmarks and shared frontier models, I pool Spearman
 correlations with every benchmark released at least 90 days later. The raw pooled correlation has median
 \bbPVRawMedian{}. After partialling out model release date, the median falls to \bbPVMedian{}, a median drop of
-\bbPVDropMedian{}. Newer models are better at nearly everything, so any benchmark, including a saturated or
-noisy one, ``predicts'' later benchmarks by recording which models are newer. This echoes Krakauer's
-observation that much of the general factor across benchmarks is a release-date trend~\cite{krakauer2026g}.
-The partial correlation is the quantity the BB score uses; the raw value is reported alongside it but not scored.
+\bbPVDropMedian{}. Newer models are better at nearly everything, so any benchmark, even a saturated or noisy
+one, ``predicts'' later benchmarks by recording which models are newer. This echoes Krakauer's
+finding that much of the general factor across benchmarks is a release-date trend~\cite{krakauer2026g}. The BB score
+uses the partial correlation. I report the raw value next to it but do not score it.
 
 \subsection{Forecasting each new benchmark at its release}
 
@@ -61,20 +60,19 @@ its release, against the release-date baseline.}
 \label{fig:forecast}
 \end{figure}
 
-Table~\ref{tab:forecast} gives the headline experiment. Across all models, a model's position on the general
+Table~\ref{tab:forecast} gives the main experiment. Across all models, a model's position on the general
 factor estimated from earlier benchmarks predicts its rank on a new benchmark better than its release date
 (paired difference \bbFcAllVsDate{}, 95\% CI \bbFcAllVsDateCI{}; better on \bbFcAllVsDateWin{} targets) and much
-better than training compute (\bbFcAllVsCompute{}, CI \bbFcAllVsComputeCI{}). Among open-weights models the two
-are indistinguishable.
+better than training compute (\bbFcAllVsCompute{}, CI \bbFcAllVsComputeCI{}). Among open-weights models
+the two are indistinguishable.
 
-Among frontier models the result reverses: release date beats the benchmark profile on most targets
-(the profile wins on only \bbFcFrontierVsDateWin{}; paired difference \bbFcFrontierVsDate{}, CI
-\bbFcFrontierVsDateCI{}). Calibrating on ten revealed models does not close the gap. We read this as a
-measurement failure rather than a capability fact. The benchmarks on which frontier models have the most
-scores are the older ones, and these are compressed against their ceilings at the frontier
-(Section~\ref{sec:sat}). Two frontier models a year apart can sit within noise of each other on MMLU and GPQA
-and still be far apart on the next agentic benchmark. Within the frontier, the calendar is a better summary
-of capability than the instruments the field uses to measure it.
+Among frontier models the result reverses. Release date beats the benchmark profile on most targets, and the
+profile wins on only \bbFcFrontierVsDateWin{} (paired difference \bbFcFrontierVsDate{}, CI
+\bbFcFrontierVsDateCI{}). Calibrating on ten revealed models does not close the gap. I read this as a
+measurement failure. The benchmarks on which frontier models have the most scores are the older ones, and at
+the frontier these are compressed against their ceilings (Section~\ref{sec:sat}). Two frontier models a year
+apart can sit within noise of each other on MMLU and GPQA and still be far apart on the next agentic
+benchmark.
 
 \begin{table}[t]
 \centering\small
@@ -91,12 +89,12 @@ Benchmark & $\Delta\rho$ & 95\% CI & $k$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{Which benchmarks carry information about the future?} Leave-one-out importance
-(Table~\ref{tab:importance}) asks how much each benchmark improves forecasts of later benchmarks once all
-others are available. The gains are small: most benchmarks are close substitutes. The largest are for
-long-horizon and open-ended tasks (ALE-Bench, FrontierMath Tier 4, ARC-AGI-2, ForecastBench, Vending-Bench 2),
-which measure something the knowledge-and-reasoning cluster does not. Old broad benchmarks such as MMLU and
-GPQA still add a little, through their coverage: they are the only common scale linking many models.
+\paragraph{Incremental forward value.} Leave-one-out importance (Table~\ref{tab:importance}) measures how
+much each benchmark improves forecasts of later benchmarks once all others are available. The
+gains are small, because most benchmarks are close substitutes. The largest are for long-horizon and
+open-ended tasks (ALE-Bench, FrontierMath Tier 4, ARC-AGI-2, ForecastBench, Vending-Bench 2), which measure
+something the knowledge-and-reasoning cluster does not. Old broad benchmarks such as MMLU and GPQA still add a
+little through their coverage, since they are the only common scale linking many models.
 
 \subsection{Redundancy and forward validity are different axes}
 \begin{figure}[t]
@@ -106,13 +104,13 @@ GPQA still add a little, through their coverage: they are the only common scale 
 predictive of later benchmarks and not substitutable by existing ones.}
 \label{fig:map}
 \end{figure}
-A benchmark that predicts later benchmarks well is usually measuring the shared general factor, and is
-therefore partly redundant. A benchmark that measures something distinct will look less predictive by
-construction. Across frontier benchmarks the rank correlation between unique signal and forward validity is
-\bbMapCorr{} (Figure~\ref{fig:map}). The weak relationship means the two can be traded off, and the site shows
-them as two axes rather than adding them. The six components are nearly orthogonal
-(Table~\ref{tab:compcorr}); only resolution and reliability are clearly related (both depend on sample size),
-so collapsing them into one number discards information. This is why every component is reported.
+A benchmark that predicts later benchmarks well is usually measuring the shared general factor, which makes
+it partly redundant. A benchmark that measures something distinct will look less predictive by construction.
+Across frontier benchmarks the rank correlation between unique signal and forward validity is \bbMapCorr{}
+(Figure~\ref{fig:map}). The relationship is weak, so the two can be traded off, and the site plots them on two
+separate axes. The six components are nearly orthogonal (Table~\ref{tab:compcorr}). Only resolution and
+reliability are clearly related, since both depend on sample size. Collapsing them into one number would discard
+information, so I report every component.
 
 \begin{table}[t]
 \centering\small
@@ -135,11 +133,11 @@ so collapsing them into one number discards information. This is why every compo
 \label{fig:sat}
 \end{figure}
 Of \bbNWithStatus{} benchmarks with a frontier record, \bbNSaturated{} have a best score within 5\% of their
-ceiling, after accounting for estimated label error (Figure~\ref{fig:sat}). By December 2026 this includes
+ceiling after accounting for estimated label error (Figure~\ref{fig:sat}). By December 2026 these include
 GPQA-Diamond, SWE-bench Verified (above its estimated label-error ceiling), AIME 2026 and ARC-AGI-2. Of the
-\bbNWithTiers{} benchmarks run on at least four recent frontier models, \bbNTwoTier{} split the ten best into at most two
-statistically distinct tiers. Benchmark lifetimes are short: of the 54 benchmarks released in 2025 that have a
-frontier record, 40 are already saturated or projected to saturate within a year.
+\bbNWithTiers{} benchmarks run on at least four recent frontier models, \bbNTwoTier{} split the ten best into at
+most two statistically distinct tiers. Benchmark lifetimes are short. Of the 54 benchmarks released in 2025 that
+have a frontier record, 40 are already saturated or projected to saturate within a year.
 
 \subsection{Rankings}
 \begin{table}[t]
@@ -155,12 +153,12 @@ perturbation and component uncertainty. Components are 0--100; ``--'' = not meas
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:top} lists the top of the default ranking. \bbNRanked{} frontier benchmarks are ranked; the rest
-lack frontier resolution because current leading models are not run on them. Three patterns stand out.
-Live preference arenas rank high because ratings are relative, so they cannot saturate, and because their
-large vote counts make them reliable. Where measurable, their forward validity is low, however: they predict later benchmarks
-poorly once release date is removed. Newer specialised benchmarks (HealthBench, SuperGPQA, LongBench v2) combine
-moderate forward validity with high resolution and unique signal. The most widely reported benchmarks of 2024
-and 2025 (GPQA-Diamond, AIME, SWE-bench Verified) rank near the bottom: they are saturated and no longer
-separate the leaders. Rank intervals are wide (typically ten or more places), so adjacent ranks should not be
+Table~\ref{tab:top} lists the top of the default ranking. I rank \bbNRanked{} frontier benchmarks. The rest
+lack frontier resolution because current leading models are not run on them. Live preference arenas rank high.
+Their ratings are relative, so they cannot saturate, and their large vote counts make them reliable. Where
+measurable, though, they predict later benchmarks poorly once release date is removed, so their forward
+validity is low. Newer specialised benchmarks (HealthBench, SuperGPQA, LongBench v2) combine moderate
+forward validity with high resolution and unique signal. The most widely reported benchmarks of 2024 and 2025
+(GPQA-Diamond, AIME, SWE-bench Verified) rank near the bottom because they are saturated and no longer separate
+the leaders. Rank intervals are wide, typically ten or more places, so adjacent ranks should not be
 over-read.

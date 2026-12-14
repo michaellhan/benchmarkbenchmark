@@ -3,125 +3,127 @@
 \paragraph{Sources.} Scores come from independent evaluators: the Epoch AI Benchmarking Hub, the Hugging Face
 Open LLM Leaderboard (v1 and v2), Stanford HELM, LMArena, LiveBench, SWE-bench, LiveCodeBench, Aider,
 BigCodeBench, EvalPlus, MathArena, ARC Prize, Scale SEAL, BFCL, AlpacaEval, Arena-Hard, OSWorld,
-$\tau^2$-bench, Terminal-Bench and others (Table~\ref{tab:sources}). A separate, flagged layer of
-developer-reported numbers is transcribed from technical reports and model cards, each with its source URL.
-Developer numbers enter the primary matrix only for (model, benchmark) pairs that no independent evaluator
-covers. Verifier agents re-checked seeded random samples of developer rows against the saved sources: 3 of 56
-OpenAI and Anthropic rows were wrong, 0 of 50 Google, Meta and xAI rows, and 9 of 51 rows from 17 open-weight
-developers (5 of 50 in a second sample of the worst file); the errors were systematic and were fixed at the
-parser.
+$\tau^2$-bench, Terminal-Bench and others (Table~\ref{tab:sources}). Developer-reported numbers from technical
+reports and model cards go into a separate, flagged layer, each with its source URL. They enter the primary
+matrix only for (model, benchmark) pairs that no independent evaluator covers. Verifier agents re-checked
+seeded random samples of developer rows against the saved sources and found errors in 3 of 56 OpenAI and
+Anthropic rows, 0 of 50 Google, Meta and xAI rows, and 9 of 51 rows from 17 open-weight developers (5 of 50 in
+a second sample of the worst file). The errors were systematic, and I fixed them in the parser.
 
-\paragraph{Entity resolution.} Model and benchmark names are matched to canonical identifiers through alias
-tables, then normalisation rules (case, punctuation, date-stamped API snapshots, \texttt{-instruct} and
-\texttt{-chat} suffixes), then a reviewed manual map. Names that cannot be matched with confidence are dropped. Agent scaffolds and other systems built on top of a
-model are kept as systems and excluded from every population.
-Community fine-tunes and merges on the Open LLM Leaderboard are excluded from every population: many were
-optimised against that leaderboard, and thousands of near-duplicates would dominate every correlation.
+\paragraph{Entity resolution.} I match model and benchmark names to canonical identifiers with alias tables,
+then normalisation rules (case, punctuation, date-stamped API snapshots, \texttt{-instruct} and \texttt{-chat}
+suffixes), then a reviewed manual map. I drop names that cannot be matched with confidence. I keep agent scaffolds and
+other systems built on top of a model as systems and exclude them from every population. I also exclude
+community fine-tunes and merges on the Open LLM Leaderboard. Many were optimised against that leaderboard, and
+thousands of near-duplicates would dominate every correlation.
 
-\paragraph{One primary score per cell.} When several sources report the same (model, benchmark) pair, the
-primary score is taken from an independent evaluator over the developer, from the canonical setting over a
-non-standard one, and from the latest evaluation of that setting. All alternatives are kept for the
-cross-source analyses.
+\paragraph{One primary score per cell.} When several sources report the same (model, benchmark) pair, I prefer
+an independent evaluator to the developer, the canonical setting to a non-standard one, and the latest
+evaluation of that setting. I keep the alternatives for the cross-source analyses.
 
-\paragraph{Dates.} A model's release date is its first public availability; a benchmark's is its first
-preprint or public release. A score is \emph{visible} from its evaluation date when the source gives one, and
-otherwise from the later of the model's and the benchmark's release dates. Every as-of computation hides all
-scores, models and benchmarks not visible at the as-of date, which prevents the leakage of future information
+\paragraph{Dates.} A model's release date is its first public availability. A benchmark's is its first
+preprint or public release. A score becomes \emph{visible} on its evaluation date if the source gives one, and
+otherwise on the later of the model's and the benchmark's release dates. Every as-of computation hides all
+scores, models and benchmarks not visible at the as-of date. This prevents the leakage of future information
 into past estimates that Kapoor and Narayanan~\cite{kapoor2022leakage} document across ML-based science.
 
-\paragraph{Populations.} All statistics are computed for three populations: \emph{frontier} models (flagged
-top-tier at release by a model registry, or otherwise in the top 10\% of general ability, estimated from
-independent scores from at least two evaluators, among models released in the preceding 12 months), \emph{open-weights} models released by developers, and \emph{all} developer-released
-models. Correlations between benchmarks depend strongly on the population~\cite{perlitz2024benchbench}; we
-treat the frontier as the default because it is where benchmark choices are made.
+\paragraph{Populations.} I compute every statistic for three populations: \emph{frontier} models,
+\emph{open-weights} models released by developers, and \emph{all} developer-released models. Frontier models
+are those flagged top-tier at release by a model registry, or otherwise in the top 10\% of general ability
+(estimated from independent scores from at least two evaluators) among models released in the preceding 12
+months. Correlations between benchmarks depend strongly on the
+population~\cite{perlitz2024benchbench}. I use the frontier as the default because that is where benchmark
+choices are made.
 
 \section{Methods}\label{sec:methods}
 
 \subsection{A common scale}
-Proportions $v$ with chance level $c$ are mapped to $y=\operatorname{logit}\big((v-c)/(1-c)\big)$, clipped
-at $\epsilon=0.005$; Elo ratings to $y=v\ln 10/400$. Lower-is-better measures (bits per byte, word error rate,
-toxicity) are negated, quantities spanning orders of magnitude (time horizons, dollars) take $\operatorname{asinh}$,
-and other arbitrary scales are standardised. The logit undoes the
-compression of proportions near 0 and 1, as in item response theory and observational scaling
-laws~\cite{ruan2024observational,ho2025rosetta}. Sampling error for a proportion on $n$ items is the
+I map proportions $v$ with chance level $c$ to $y=\operatorname{logit}\big((v-c)/(1-c)\big)$, clipped at
+$\epsilon=0.005$, and Elo ratings to $y=v\ln 10/400$. I negate lower-is-better measures (bits per byte, word error rate,
+toxicity), take the $\operatorname{asinh}$ of quantities spanning orders of magnitude (time horizons, dollars),
+and standardise other arbitrary scales. The logit undoes the compression of
+proportions near 0 and 1, as in item response theory and observational scaling
+laws~\cite{ruan2024observational,ho2025rosetta}. The sampling error of a proportion on $n$ items is the
 Agresti--Coull standard error unless the source reports its own. This ignores run-to-run variation, which can
-move a single SWE-bench Verified run by 2--6 points~\cite{bjarnason2026randomness}; we did not measure it
-ourselves, so resolution is an upper bound for agentic benchmarks.
+move a single SWE-bench Verified run by 2--6 points~\cite{bjarnason2026randomness}. I did not measure it
+myself, so resolution is an upper bound for agentic benchmarks.
 
 \subsection{Low-rank ability model}
-Let $Z$ be the models $\times$ benchmarks matrix of latent scores, mostly missing. Latent-scale columns share
-one global centre and scale; only arbitrary-scale columns are standardised one by one. Standardising every column
-separately would make a benchmark run only on recent strong models look average. We fit $Z_{mb}\approx c_b+\mathbf u_m^\top\mathbf v_b$, with a
-per-benchmark difficulty $c_b$, by alternating ridge least squares,
+Let $Z$ be the models $\times$ benchmarks matrix of latent scores, most of it missing. Latent-scale columns share
+one global centre and scale, and only arbitrary-scale columns are standardised one by one. Standardising every
+column separately would make a benchmark run only on recent strong models look average. I fit
+$Z_{mb}\approx c_b+\mathbf u_m^\top\mathbf v_b$, with a per-benchmark difficulty $c_b$, by alternating ridge
+least squares,
 \begin{equation}
 \min_{U,V,c}\sum_{(m,b)\in\Omega}\big(Z_{mb}-c_b-\mathbf u_m^\top\mathbf v_b\big)^2+\lambda\big(\lVert U\rVert_F^2+\lVert V\rVert_F^2+\lVert c\rVert^2/100\big),
 \end{equation}
-choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries. Abilities
-are centred and the factors rotated so that the first axis points along the mean loading (the positive
-manifold); without this, the first principal axis of a sparse, era-blocked matrix is an era contrast. The general
-ability $g$ used for the frontier rule, $g$-loadings and zero-shot forecasts is a separate one-factor fit with
-non-negative loadings, $v_b\ge 0$. Because old and new models are scored on largely disjoint benchmarks, an
-unconstrained one-factor fit can flip sign within an era block; in our data it gave MMLU a negative loading and
+choosing rank $k\in\{1,\dots,4\}$ and $\lambda$ by five-fold cross-validation over observed entries. I centre the
+abilities and rotate the factors so that the first axis points along the mean loading (the positive manifold).
+Without the rotation, the first principal axis of a sparse, era-blocked matrix is an era contrast. The general
+ability $g$ used for the frontier rule, $g$-loadings and zero-shot forecasts comes from a separate one-factor fit
+with non-negative loadings, $v_b\ge 0$. Old and new models are scored on largely disjoint benchmarks, so an
+unconstrained one-factor fit can flip sign within an era block. In my data it gave MMLU a negative loading and
 ranked Pythia-70M above GPT-4. The constraint pins the sign in every block.
 
 \subsection{Forward validity}
 For predictor $B$ and each target $T$ released at least 90 days after $B$, let $\rho_{BT}$ be Spearman's
-correlation over the $n_{BT}\ge 8$ models scored on both. Correlations are pooled across targets with a
+correlation over the $n_{BT}\ge 8$ models scored on both. I pool the correlations across targets with a
 DerSimonian--Laird random-effects model on Fisher's $z$,
 \begin{equation}
 \hat\rho_B=\tanh\!\Big(\frac{\sum_T w_T z_T}{\sum_T w_T}\Big),\qquad w_T=\frac{1}{1/(n_{BT}-3)+\hat\tau^2}.
 \end{equation}
-Because newer models are better at almost everything, any two benchmarks correlate partly through model
-release date alone~\cite{krakauer2026g}. The headline estimate is therefore a partial Spearman correlation,
-with the ranks of $B$ and $T$ each residualised on the rank of model release date. We report two sensitivity
-analyses that do not enter the score: \emph{pre-exposure}, restricted to models released before $T$ existed,
-which removes any effect of training on $T$ or on its task~\cite{dominguezolmedo2025testtask}; and
-\emph{reasoning era}, restricted to models released on or after 12 September 2024, which tests for a
-structural break in the correlation structure.
+Newer models are better at almost everything, so any two benchmarks correlate partly through model release
+date alone~\cite{krakauer2026g}. The headline estimate is therefore a partial Spearman correlation, with the
+ranks of $B$ and $T$ each residualised on the rank of model release date. I report two sensitivity analyses that
+do not enter the score. \emph{Pre-exposure} keeps only models released before $T$ existed, which removes any
+effect of training on $T$ or on its task~\cite{dominguezolmedo2025testtask}. \emph{Reasoning era} keeps only
+models released on or after 12 September 2024 and tests for a structural break in the correlation structure.
 
 \subsection{Origin-at-release forecasting}
-For each target $T$ we freeze time at its release date $t_T$, take as predictors every benchmark released at
-least 90 days earlier, and fit the low-rank model on predictor scores visible before $t_T$. Each model scored
-on $T$ gets an ability vector by ridge projection onto the frozen loadings. \emph{Zero-shot} forecasts rank
-models by $g$. \emph{Few-shot} forecasts reveal $K\in\{5,10\}$ random models' scores on $T$, fit $T$'s loadings
-by ridge regression, and predict the rest; accuracy is Spearman's $\rho$ on held-out models, averaged over 30
-draws. Baselines rank models by release date and by log training compute. A predictor's \emph{incremental
+For each target $T$ I freeze time at its release date $t_T$, take as predictors every benchmark released at
+least 90 days earlier, and fit the low-rank model on predictor scores visible before $t_T$. Each model scored on
+$T$ gets an ability vector by ridge projection onto the frozen loadings. \emph{Zero-shot} forecasts rank models
+by $g$. \emph{Few-shot} forecasts reveal $K\in\{5,10\}$ random models' scores on $T$, fit $T$'s loadings by
+ridge regression, and predict the rest. Accuracy is Spearman's $\rho$ on held-out models, averaged over 30
+draws. The baselines rank models by release date and by log training compute. A predictor's \emph{incremental
 forward value} is the drop in few-shot $\rho$ when it is removed, averaged over later targets with a bootstrap
 over targets. A target's \emph{novelty at release} is $1-\rho_{\text{few-shot}}$.
 
 \subsection{Frontier resolution}
 Among the 10 best-scoring models released in the 18 months before the as-of date, a pair is separated when
-$|p_i-p_j|>1.96\sqrt{\mathrm{SE}_i^2+\mathrm{SE}_j^2}$. Resolution is the share of the 45 pairs separated. We also
-count statistically distinct tiers greedily from the top.
+$|p_i-p_j|>1.96\sqrt{\mathrm{SE}_i^2+\mathrm{SE}_j^2}$. Resolution is the share of the 45 pairs separated.
+I also count statistically distinct tiers greedily from the top.
 
 \subsection{Headroom and saturation}
-We fit $\operatorname{logit}(s(t)/L)=r(t-t_0)$ to record-setting chance-corrected scores, with ceiling
-$L=1-\hat e$ for literature label-error rate $\hat e$ (e.g.\ 6.5\% for MMLU~\cite{gema2024mmlu}). The saturation
-date is when the fit reaches $0.95L$, with a bootstrap interval over record points; headroom is years to
-saturation capped at five, divided by five.
+I fit $\operatorname{logit}(s(t)/L)=r(t-t_0)$ to record-setting chance-corrected scores, with ceiling
+$L=1-\hat e$ for the literature label-error rate $\hat e$ (e.g.\ 6.5\% for MMLU~\cite{gema2024mmlu}). The
+saturation date is when the fit reaches $0.95L$, with a bootstrap interval over record points. Headroom is
+years to saturation, capped at five and divided by five.
 
 \subsection{Reliability}
-With per-item results we report split-half reliability over 100 random splits with the Spearman--Brown
-correction, KR-20, and item health (shares of items solved by all models, by none, and with point-biserial
-below 0.1). Otherwise, sampling reliability is $1-\overline{\mathrm{SE}^2}/\operatorname{Var}(p)$, the share of
-between-model variance that is not sampling noise~\cite{heineman2025signal,miller2024errorbars}.
+With per-item results I report split-half reliability over 100 random splits with the Spearman--Brown
+correction, KR-20, and item health (the shares of items solved by all models, by none, and with point-biserial
+below 0.1). Otherwise I use sampling reliability, $1-\overline{\mathrm{SE}^2}/\operatorname{Var}(p)$,
+the share of between-model variance that is not sampling noise~\cite{heineman2025signal,miller2024errorbars}.
 
 \subsection{Unique signal}
 For benchmark $b$, five-fold cross-validation over its models gives the out-of-sample $R^2_b$ of predicting $b$
-from all other benchmarks via the low-rank model. With noise ceiling $\rho_b$, the unique share of reliable
-variance is $U_b=\max(\rho_b-R^2_b,0)/\rho_b$, left blank when $\rho_b<0.5$.
+from all other benchmarks with the low-rank model. With noise ceiling $\rho_b$, the unique share of reliable
+variance is $U_b=\max(\rho_b-R^2_b,0)/\rho_b$. I leave it blank when $\rho_b<0.5$.
 
 \subsection{Contamination resistance}
-Three strands are reported separately: a design rubric (private test set 0.4, regular refresh 0.4, canary
-string 0.1, reported contamination analysis 0.1), measured gaps from the literature (original minus clean or
-post-cutoff items~\cite{zhang2024gsm1k,jain2024livecodebench}), and our own post-release overperformance test,
-which compares cross-validated residuals of models trained after $b$'s release with those trained before it,
-in the spirit of ConStat~\cite{dekoninck2024constat}. A positive difference means exposed models beat their
-general ability on $b$; the test cannot separate leakage from targeted optimisation.
+I report three strands of evidence separately: a design rubric (private test set 0.4, regular refresh 0.4,
+canary string 0.1, reported contamination analysis 0.1), measured gaps from the literature (original minus
+clean or post-cutoff items~\cite{zhang2024gsm1k,jain2024livecodebench}), and my own post-release
+overperformance test. In the spirit of ConStat~\cite{dekoninck2024constat}, the test compares cross-validated
+residuals of models trained after $b$'s release with those trained before it. A positive difference
+means exposed models beat their general ability on $b$. The test cannot separate leakage from targeted
+optimisation.
 
 \subsection{Composite}
 The BB score is a weighted mean of absolute 0--1 anchors: forward validity 0.25, resolution 0.20, headroom 0.15,
-reliability 0.15, unique signal 0.10, contamination resistance 0.15, renormalised over available components
-(at least four, one of which must be frontier resolution, so a benchmark is ranked only if current leading models have been run on it). Composite rankings are unstable to weighting
+reliability 0.15, unique signal 0.10, contamination resistance 0.15, renormalised over the
+available components. A benchmark needs at least four components, including frontier resolution, so it is
+ranked only if current leading models have been run on it. Composite rankings are unstable to weighting
 choices~\cite{zhang2024tradeoffs}, so each rank carries a 90\% interval over 2{,}000 draws of Dirichlet($20w$)
-weights and component jitter, and the site lets readers set their own weights.
+weights and component jitter. The site also lets readers set their own weights.
