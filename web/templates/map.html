@@ -2,7 +2,7 @@
 {% block main %}
 <section class="hero">
   <h1>The benchmark map</h1>
-  <p class="lede">A benchmark that predicts later benchmarks well is mostly measuring the general factor they all share. One that measures something distinct, like agentic skill or long-context retrieval, will look less predictive for exactly that reason. So this page plots the two against each other.</p>
+  <p class="lede">A benchmark that predicts later benchmarks well is mostly just measuring shared general ability, while a benchmark measuring something different (e.g. agentic skill or long-context retrieval) looks less predictive. This page plots those two things against each other. They aren't folded into one number.</p>
 </section>
 
 <div class="controls">
@@ -22,7 +22,7 @@
 </div>
 
 <h2>How benchmarks cluster</h2>
-<p class="lede" style="margin-bottom:16px">Spearman correlations between benchmarks over the models scored on both, ordered by hierarchical clustering. The dark blue blocks are benchmarks that rank models almost identically, which usually means you only need one of them.</p>
+<p class="lede" style="margin-bottom:16px">These are Spearman correlations between benchmarks (computed over the models that were scored on both). Benchmarks are ordered by hierarchical clustering. Dark blue blocks indicate groups of benchmarks that rank the models almost in the same way (so usually you only need one benchmark from each block).</p>
 <div class="panel" style="overflow-x:auto">
   <div class="legend" id="heat-legend"></div>
   <div class="chart" id="heat"></div>

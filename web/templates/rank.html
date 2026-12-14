@@ -2,7 +2,8 @@
 {% block main %}
 <section class="hero">
   <h1>Which AI benchmarks to trust</h1>
-  <p class="lede">BenchmarkBenchmark ranks AI benchmarks by how much you should trust them. For each one I check whether it predicted results on benchmarks that came out later, whether it can still separate today's best models, how much room is left at the top, how noisy it is, how much it repeats the others, and how exposed it is to contamination. Every number has an error bar and a source. My read so far is that a lot of the famous benchmarks are finished, and at the frontier a model's release date predicts new results better than old benchmarks do.</p>
+  <p class="lede">I collected every public benchmark result I could find, and graded the benchmarks themselves, the way you'd grade a model. When new models launch, they'll almost always have a table of benchmark scores, usually with most of the results bunched near the top. I just wanted to know which benchmarks are still worth paying attention to. I built BenchmarkBenchmark to answer this question.</p>
+  <p class="lede">I checked if the benchmark's ranking of models held up on benchmarks that came out after it, if the benchmark still distinguishes the top models, and how much room there is at the top. I checked how noisy the benchmark is, and if the benchmark mostly repeats other benchmarks. I checked how likely models saw the questions in training. I found that a lot of the famous benchmarks are done. I also found that for the newest models, release date predicts rank on a new benchmark better than old benchmark scores.</p>
 </section>
 
 <div class="stats" id="stats" aria-label="Dataset summary">
@@ -69,6 +70,6 @@
   </table>
 </div>
 
-<p class="caption">The BB score is a weighted average of the six properties, each on a fixed 0–100 scale. The default weights, in column order, are 25/20/15/15/10/15. If you think I got them wrong, change them under Weights. The grey range under each score is its 90% rank interval when I jitter the weights and measurements. Definitions are in the <a href="methodology/">methodology</a>.</p>
+<p class="caption">The BB score on the rankings table is a weighted average of the six properties, with weights set to 25, 20, 15, 15, 10, 15 percent by default. (These weights can be changed under Weights, and the ranking will update.) Each property is scored from 0 to 100 on a fixed scale. The grey bar under each score indicates the range of rankings that the score would land in 90% of the time, if I jitter the weights and the measurements. Definitions are in the <a href="methodology/">methodology</a>.</p>
 {% endblock %}
 {% block scripts %}<script src="{{ base }}assets/rank.js?v={{ ver }}"></script>{% endblock %}

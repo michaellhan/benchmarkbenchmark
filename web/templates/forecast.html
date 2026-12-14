@@ -2,7 +2,7 @@
 {% block main %}
 <section class="hero">
   <h1>Forecasting new benchmarks from old ones</h1>
-  <p class="lede">For each benchmark, I go back to the day it came out and use only what was known then, meaning the benchmarks that already existed and the scores published before that day. From those I predict how models would rank on the new benchmark and compare with how they actually ranked. Nothing about the new benchmark and no later scores go into the fit. Across all models the old benchmarks do fine. At the frontier they currently lose to a much dumber predictor, the model's release date.</p>
+  <p class="lede">For each benchmark I go back to the day the benchmark came out and use only information which was public at the time (earlier benchmarks, and any scores that were published before that day), to predict how the models rank on the new benchmark. Then I compare those predictions with how the models actually ranked on the benchmark. No information about the new benchmark or any scores released after that day is used. For all the models, the old benchmarks are doing ok. But for the frontier models, the old benchmarks now lose to a much simpler predictor: release date.</p>
 </section>
 
 <div class="controls"><div id="pop"></div></div>
@@ -12,13 +12,13 @@
   <h2 class="ph">Accuracy for each new benchmark, by release date</h2>
   <div class="legend" id="targets-legend"></div>
   <div class="chart" id="targets"></div>
-  <p class="caption">Each dot is one benchmark at its release date, showing the Spearman correlation between predicted and actual model rankings. "General factor only" ranks models by one ability score estimated from the earlier benchmarks. "+ 5 calibration models" also gets to see five random models' scores on the new benchmark, so the forecast can use more than one ability dimension (averaged over 30 random draws). The baseline ranks models by release date and nothing else.</p>
+  <p class="caption">Each dot is one benchmark at the date it was released. The height is the Spearman correlation between the predicted model rankings and the actual model rankings. The general factor version ranks models by a single ability score estimated from earlier benchmarks. The calibration version also uses the scores of five random models on the new benchmark. The calibration version allows for more than one kind of ability. Results are averaged over 30 random draws. The baseline ranks models by release date.</p>
 </div>
 
 <div class="panel">
   <h2 class="ph">Which old benchmarks still helped</h2>
   <div class="chart" id="imp"></div>
-  <p class="caption">Incremental forward value is how much the calibrated forecast's ρ drops, averaged over every later benchmark, when I take one earlier benchmark out of the predictors. Filled dots have a 95% bootstrap interval (resampling target benchmarks) that excludes zero. Most values are tiny. Benchmarks overlap so much that losing any single one barely matters.</p>
+  <p class="caption">Incremental forward value is the drop in the calibrated forecast's correlation when one earlier benchmark is removed from the set of predictors. The drop is averaged over every later benchmark. Filled dots mean that the 95% bootstrap interval excludes zero. Most of the values are very small, as there is a lot of overlap among the benchmarks. So losing any one benchmark makes little difference.</p>
 </div>
 
 <div class="section-head">

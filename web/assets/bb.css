@@ -289,6 +289,7 @@ code { font: 12.5px var(--mono); background: var(--wash); border: 1px solid var(
 main { max-width: var(--max-w); margin: 0 auto; padding: 36px 28px 88px; }
 .hero { max-width: 820px; }
 .lede { font-size: 16.5px; line-height: 1.62; color: var(--ink-2); max-width: 68ch; margin: 0 0 24px; }
+.lede + .lede { margin-top: -12px; }
 .prose { max-width: 68ch; }
 .prose p, .prose li { font-size: 15.5px; line-height: 1.7; color: var(--ink); }
 .prose li { margin-bottom: 5px; }

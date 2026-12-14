@@ -1,13 +1,17 @@
 # BenchmarkBenchmark
 
-BenchmarkBenchmark ranks AI benchmarks by how much you should trust them. I score each one on whether it predicted
-results on benchmarks that came out later, whether it can still separate the models people actually compare, how much
-room is left at the top, whether it gives the same answer twice, whether it measures anything the others don't, and
-how exposed it is to contamination.
+I collected every public benchmark result I could find, and graded the benchmarks themselves, the way you'd grade a
+model. When new models launch, they'll almost always have a table of benchmark scores, usually with most of the
+results bunched near the top. I just wanted to know which benchmarks are still worth paying attention to. I built
+BenchmarkBenchmark to answer this question.
 
-So far, GPQA Diamond and AIME are done, old benchmarks predict the frontier worse than a model's
-release date does, labs' own numbers mostly hold up, and the human-preference arenas are the most useful signal right
-now. The site has the current numbers behind each of those.
+I checked if the benchmark's ranking of models held up on benchmarks that came out after it, if the benchmark still
+distinguishes the top models, and how much room there is at the top. I checked how noisy the benchmark is, and if the
+benchmark mostly repeats other benchmarks. I checked how likely models saw the questions in training.
+
+GPQA Diamond and AIME are done for frontier models. The old benchmarks seem to be poor predictors of the frontier
+compared to the date of release of a model. The labs' own numbers mostly hold up. The most useful signal right now
+seems to be human preference arenas. The site has the current numbers behind each of these.
 
 Site: **https://michael-han.com/bb/** · Report: [report/report.pdf](report/report.pdf) · Methodology: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 
