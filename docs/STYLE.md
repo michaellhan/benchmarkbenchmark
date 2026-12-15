@@ -17,8 +17,8 @@ the mechanical ones on every site build.
 ## The takes (backed by the data; say them plainly)
 
 1. GPQA Diamond and AIME are done. They can't separate frontier models anymore, so stop quoting them for that.
-2. Old benchmarks miss the frontier. For frontier models, release date predicts the ranking on a new benchmark
-   better than earlier benchmarks do. This only holds when models released after the new benchmark are counted. Among
+2. A launch date beats dozens of old benchmarks. For frontier models, release date predicts the ranking on a new
+   benchmark better than earlier benchmarks do. This only holds when models released after the new benchmark are counted. Among
    models already out, the two are about even, so always say which set is meant.
 3. Labs mostly report honestly. Their own numbers sit close to independent ones.
 4. Human-preference arenas are the best signal right now.

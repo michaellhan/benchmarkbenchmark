@@ -47,15 +47,19 @@ def findings(data: Path):
         return (st.median(v), len(v)) if v else (None, 0)
     fz, n = med("frontier", "zero_shot")
     fd, _ = med("frontier", "baseline_release_date")
-    az, _ = med("all", "zero_shot")
-    ad, _ = med("all", "baseline_release_date")
     # Each card states one of the takes in docs/STYLE.md, and only while the data still supports it.
     if fz is not None and fd is not None:
-        cards.append({"title": "Old benchmarks miss the frontier" if fd > fz else "Old benchmarks vs the calendar",
-                      "value": f"ρ {fz:.2f} vs {fd:.2f}",
-                      "text": f"Across {n} new benchmarks, ranking frontier models (including ones released later) by their scores on earlier benchmarks got a median ρ of {fz:.2f}. "
-                              f"Ranking them by release date alone got {fd:.2f}. "
-                              + (f"Across all models the old benchmarks do better ({az:.2f} vs {ad:.2f}). " if az is not None and ad is not None else "")
+        k, _ = med("frontier", "n_predictors")
+        # the same forecasts, ranking only models that were out before the new benchmark (pipeline/report_robustness.py)
+        rb = ROOT / "report" / "robustness.json"
+        pr = json.loads(rb.read_text())["frontier"]["prior_models"] if rb.exists() else []
+        pz, pd_ = (st.median(t[c] for t in pr if t.get(c) is not None) if pr else None for c in ("zero_shot", "baseline_release_date"))
+        cards.append({"title": f"A launch date beats {k:.0f} old benchmarks" if fd > fz else "Old benchmarks vs the calendar",
+                      "value": f"ρ {fd:.2f} vs {fz:.2f}",
+                      "text": f"I ranked frontier models on {n} new benchmarks. Sorting them by release date alone got a median ρ of {fd:.2f}. "
+                              f"Using their scores on all the earlier benchmarks (typically {k:.0f} of them) got {fz:.2f}. "
+                              + (f"The date wins because of models that came out after the new benchmark. With only the models already out, it's too close to call ({pd_:.2f} vs {pz:.2f}). "
+                                 if fd > fz and pr and pz > pd_ else "")
                               + "<a href='forecast/'>Details</a>"})
     pop = "frontier"
     fp = lambda b: b["pops"].get(pop) or {}
