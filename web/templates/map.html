@@ -2,13 +2,13 @@
 {% block main %}
 <section class="split">
   <h1>The benchmark map</h1>
-  <p class="lede">A benchmark that predicts later benchmarks well is mostly just measuring shared general ability, while a benchmark measuring something different (e.g. agentic skill or long-context retrieval) looks less predictive. This page plots those two things against each other. They aren't folded into one number.</p>
+  <p class="lede">A benchmark that predicts later benchmarks well is mostly measuring general ability, the same thing most other benchmarks measure. One that tests something different (like using tools or finding facts in a long document) will look worse at predicting. So I plot the two against each other here. The best spot is the top right.</p>
 </section>
 
 <div class="toolbar">
   <div id="pop"></div>
-  <div class="ctl-group"><span class="ctl-label">X axis</span><div id="xk"></div></div>
-  <div class="ctl-group"><span class="ctl-label">Y axis</span><div id="yk"></div></div>
+  <div class="ctl-group"><span class="ctl-label">Across</span><div id="xk"></div></div>
+  <div class="ctl-group"><span class="ctl-label">Up</span><div id="yk"></div></div>
   <div class="search-wrap" id="find-wrap">
     <svg class="search-ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>
     <input type="search" id="find-bench" placeholder="Highlight a benchmark" aria-label="Highlight benchmark on map">
@@ -23,8 +23,8 @@
 
 <section class="cluster">
   <div>
-    <h2>How benchmarks cluster</h2>
-    <p class="lede">These are Spearman correlations between benchmarks (computed over the models that were scored on both). Benchmarks are ordered by hierarchical clustering. Dark blue blocks indicate groups of benchmarks that rank the models almost in the same way (so usually you only need one benchmark from each block).</p>
+    <h2>Which benchmarks repeat each other</h2>
+    <p class="lede">Each cell shows how closely two benchmarks agree on the ranking of the models they share. 1 is the same order, 0 is unrelated and −1 is the reverse order (it's a Spearman correlation). Similar benchmarks sit next to each other. Dark blue blocks are groups that rank models almost the same way, so usually you only need one benchmark from each block.</p>
     <div class="near">
       <div class="near-pick"><label for="near-sel">Closest to</label><select id="near-sel"></select></div>
       <div id="near"></div>

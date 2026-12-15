@@ -5,28 +5,28 @@
     <h1>Forecasting new benchmarks from old ones</h1>
     <div id="pop"></div>
   </div>
-  <p class="lede">For each benchmark I go back to the day it came out, take the benchmarks that already existed, and fit my model using only scores published before that day. Then I place every model using its scores on those older benchmarks, and compare the predicted ranking with how the models actually ranked on the new one. Some of those models came out later, so this isn't a real-time forecast. For all the models, the old benchmarks are doing ok. But for the frontier models, the old benchmarks now lose to a much simpler predictor: release date. That loss comes from the models released after the new benchmark. When I ranked only the models that were already out, the two were about even (the <a href="{{ base }}report.pdf">report</a> has the numbers).</p>
+  <p class="lede">For each benchmark I go back to the day it came out and guess how models would rank on it, using only the benchmarks that already existed. Then I check the guess against the real ranking. For all the models together, old benchmarks do ok. For the frontier models they lose to a much simpler guess, which is that newer models rank higher. That loss comes from models that came out after the new benchmark, so this isn't a real-time forecast. When I ranked only the models that were already out, the two were about even (the <a href="{{ base }}report.pdf">report</a> has the numbers).</p>
 </section>
 
 <div class="cards row4" id="summary"></div>
 
 <div class="duo">
 <div class="panel">
-  <h2 class="ph">Accuracy for each new benchmark, by release date</h2>
+  <h2 class="ph">How good each guess was, by benchmark release date</h2>
   <div class="legend" id="targets-legend"></div>
   <div class="chart" id="targets"></div>
-  <p class="caption">Each dot is one benchmark at the date it was released. The height is the Spearman correlation between the predicted model rankings and the actual model rankings. The general factor version ranks models by a single ability score estimated from earlier benchmarks. The calibration version also uses the scores of five random models on the new benchmark. The calibration version allows for more than one kind of ability. Results are averaged over 30 random draws. The baseline ranks models by release date.</p>
+  <p class="caption">Each dot is one benchmark on the day it came out. Higher means the guessed ranking was closer to the real one: 1 is the same order and 0 is no better than shuffling the models (it's a Spearman correlation). The first guess also gets to see how five random models scored on the new benchmark, averaged over 30 random picks. The second only sees old benchmarks. The third puts the newest model first.</p>
 </div>
 
 <div class="panel">
   <h2 class="ph">Which old benchmarks still helped</h2>
   <div class="chart" id="imp"></div>
-  <p class="caption">Incremental forward value is the drop in the calibrated forecast's correlation when one earlier benchmark is removed from the set of predictors. The drop is averaged over every later benchmark. Filled dots mean that the 95% bootstrap interval excludes zero. Most of the values are very small, as there is a lot of overlap among the benchmarks. So losing any one benchmark makes little difference.</p>
+  <p class="caption">How much worse the guesses get when I take one old benchmark away, averaged over every benchmark that came later. Further right means it helped more. A filled dot means the effect is clear of the noise (its 95% range doesn't include zero). Most of these are tiny because old benchmarks overlap so much, so losing any one of them makes little difference.</p>
 </div>
 </div>
 
 <div class="section-head" style="margin-top:16px">
-  <h2>All forecast targets</h2>
+  <h2>Every benchmark I tried to predict</h2>
   <p class="popnote" id="tcount"></p>
 </div>
 <div class="tablewrap">

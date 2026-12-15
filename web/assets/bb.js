@@ -52,6 +52,10 @@
     date(s) { if (!s) return "–"; const d = new Date(s + "T00:00:00Z"); return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }); },
     esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); },
     benchUrl(id) { return `${BASE}b/${encodeURIComponent(id)}/`; },
+    // "Ranking match" is the site's plain name for Spearman correlation: 1 = same order, 0 = unrelated
+    orderLike(r) {
+      return r >= 0.8 ? "almost the same order as" : r >= 0.5 ? "a similar order to" : r >= 0.25 ? "a loosely similar order to" : r > -0.25 ? "an order mostly unrelated to" : "nearly the opposite order to";
+    },
     tier(v) {
       if (v == null) return "";
       if (v >= 0.65) return "tier-hi";
@@ -66,7 +70,7 @@
     },
     statusHtml(s) {
       if (!s) return `<span class="na">–</span>`;
-      const label = { active: "Active", "near-saturation": "Near saturation", saturated: "Saturated" }[s] || s;
+      const label = { active: "Has room", "near-saturation": "Nearly maxed out", saturated: "Maxed out" }[s] || s;
       return `<span class="status ${s}"><i></i><span>${label}</span></span>`;
     },
     // ----- tooltip

@@ -12,20 +12,20 @@
   });
 
   const SER = [
-    { k: "few_shot_5", l: "Existing benchmarks + 5 calibration models", c: "var(--s1)" },
-    { k: "zero_shot", l: "Existing benchmarks, general factor only", c: "var(--s2)" },
-    { k: "baseline_release_date", l: "Baseline: newer model ranks higher", c: "var(--neutral)" },
+    { k: "few_shot_5", l: "Old benchmarks + 5 known scores", c: "var(--s1)" },
+    { k: "zero_shot", l: "Old benchmarks only", c: "var(--s2)" },
+    { k: "baseline_release_date", l: "Release date only", c: "var(--neutral)" },
   ];
 
   const TCOLS = [
     { k: "name", l: "Benchmark", cls: "nm" },
     { k: "release_date", l: "Released", cls: "opt" },
     { k: "n", l: "Models", cls: "col-num opt" },
-    { k: "n_predictors", l: "Earlier benchmarks", cls: "col-num opt" },
-    { k: "zero_shot", l: "General factor", cls: "col-num" },
-    { k: "few_shot_5", l: "+5 models", cls: "col-num" },
-    { k: "few_shot_10", l: "+10 models", cls: "col-num opt" },
-    { k: "baseline_release_date", l: "Release-date baseline", cls: "col-num" },
+    { k: "n_predictors", l: "Old benchmarks used", cls: "col-num opt" },
+    { k: "zero_shot", l: "Old benchmarks", cls: "col-num" },
+    { k: "few_shot_5", l: "+5 known scores", cls: "col-num" },
+    { k: "few_shot_10", l: "+10 known scores", cls: "col-num opt" },
+    { k: "baseline_release_date", l: "Release date", cls: "col-num" },
   ];
   const theadRow = document.querySelector("#ttable thead tr");
   theadRow.innerHTML = TCOLS.map((c) =>
@@ -64,7 +64,7 @@
       th.setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none");
       th.querySelector(".arr").innerHTML = on ? (sortDir > 0 ? BB.icons.arrowUp : BB.icons.arrowDown) : BB.icons.sortIdle;
     });
-    document.getElementById("tcount").innerHTML = `<strong>${T.length}</strong> target benchmarks`;
+    document.getElementById("tcount").innerHTML = `<strong>${T.length}</strong> benchmarks. 1 means the guess got the order exactly right, 0 is no better than shuffling.`;
     const more = document.getElementById("more");
     more.hidden = expanded || T.length <= ROWS + 5;
     more.textContent = `Show all ${T.length}`;
@@ -96,25 +96,27 @@
 
     // summary ledger
     const sm = SER.map((s) => ({ ...s, b: boot(T.map((t) => t[s.k])) }));
-    const paired = T.filter((t) => t.few_shot_5 != null && t.baseline_release_date != null);
-    const gain = boot(paired.map((t) => t.few_shot_5 - t.baseline_release_date));
+    const paired = T.filter((t) => t.zero_shot != null && t.baseline_release_date != null);
+    const dateWins = paired.filter((t) => t.baseline_release_date > t.zero_shot).length;
+    const oldWins = paired.filter((t) => t.zero_shot > t.baseline_release_date).length;
+    const who = { frontier: "frontier models", open: "open-weights models", all: "all models" }[pop] || "models";
     document.getElementById("summary").innerHTML =
-      sm.map((s, i) => s.b ? `<div class="card${i === 0 ? " lead" : ""}">
+      (paired.length ? `<div class="card lead">
+        <div class="card-head"><h2>${dateWins > oldWins ? "Release date beats old benchmarks" : oldWins > dateWins ? "Old benchmarks beat release date" : "Release date ties old benchmarks"}</h2>
+        <div class="big">${Math.max(dateWins, oldWins)} of ${paired.length}</div></div>
+        <p>${dateWins === oldWins ? `new benchmarks went to each, for guessing how ${who} would rank` : `new benchmarks where it was better at guessing how ${who} would rank`}</p>
+      </div>` : "") +
+      sm.map((s) => s.b ? `<div class="card">
         <div class="card-head"><h2><span class="series-dot" style="background:${s.c}"></span>${s.l}</h2>
-        <div class="big">ρ = ${BB.f(s.b.mean)}</div></div>
-        <p>95% CI ${BB.f(s.b.lo)}–${BB.f(s.b.hi)} across ${s.b.n} later benchmarks</p>
-      </div>` : "").join("") +
-      (gain ? `<div class="card">
-        <div class="card-head"><h2>Gain over the release-date baseline</h2>
-        <div class="big" style="color:${gain.mean >= 0 ? "var(--good-ink)" : "var(--serious-ink)"}">${gain.mean >= 0 ? "+" : "−"}${Math.abs(gain.mean).toFixed(2)}</div></div>
-        <p>95% CI ${BB.f(gain.lo)} to ${BB.f(gain.hi)}, paired over ${gain.n} benchmarks</p>
-      </div>` : "");
+        <div class="big">${BB.f(s.b.mean)} <span class="unit">out of 1</span></div></div>
+        <p>average match with the real ranking, where 0 is no better than shuffling (95% range ${BB.f(s.b.lo)} to ${BB.f(s.b.hi)})</p>
+      </div>` : "").join("");
 
     // per-target chart
     const el = document.getElementById("targets");
     el.innerHTML = "";
     if (!T.length) {
-      el.innerHTML = `<p class="muted">No targets for this population.</p>`;
+      el.innerHTML = `<p class="muted">No benchmarks to predict for this group.</p>`;
     } else {
       const W = BB.width(el), H = innerWidth >= 1080 ? 600 : W < 520 ? 300 : 400, mg = { l: 38, r: 10, t: 10, b: 26 };
       const dot = W < 520 ? 2.6 : 3.8;
@@ -141,14 +143,14 @@
           .style("cursor", "pointer")
           .on("mouseenter", function () { d3.select(this).attr("r", 6).attr("fill-opacity", 1); })
           .on("mousemove", (ev, p) => BB.showTip(
-            `<b>${BB.esc(nm(p.t.bench_id))}</b><span class="tip-meta">Released ${BB.date(p.t.release_date)} · ${p.t.n} models · ${p.t.n_predictors} predictors</span>
-             <div class="tip-row"><span>${s.l}</span><strong>ρ = ${BB.f(p.v)}</strong></div>`, ev))
+            `<b>${BB.esc(nm(p.t.bench_id))}</b><span class="tip-meta">Released ${BB.date(p.t.release_date)} · ${p.t.n} models · ${p.t.n_predictors} old benchmarks used</span>
+             <div class="tip-row"><span>${s.l}</span><strong>${BB.f(p.v)}</strong></div>`, ev))
           .on("mouseleave", function () { d3.select(this).attr("r", dot).attr("fill-opacity", 0.62); BB.hideTip(); })
           .on("click", (ev, p) => (location.href = BB.benchUrl(p.t.bench_id)));
       });
       document.getElementById("targets-legend").innerHTML =
         SER.map((s) => `<span><i style="background:${s.c}"></i>${s.l}</span>`).join("") +
-        `<span><i class="ln" style="background:var(--ink-2)"></i>Rolling mean (9 targets)</span>`;
+        `<span><i class="ln" style="background:var(--ink-2)"></i>Average of 9 neighbors</span>`;
     }
 
     // importance chart
@@ -156,7 +158,7 @@
     const el2 = document.getElementById("imp");
     el2.innerHTML = "";
     if (!imp.length) {
-      el2.innerHTML = `<p class="muted">Not enough targets to estimate incremental value.</p>`;
+      el2.innerHTML = `<p class="muted">Not enough benchmarks to tell which ones helped.</p>`;
     } else {
       const show = imp.length > 30 ? [...imp.slice(0, 22), null, ...imp.slice(-6)] : imp;
       const W = BB.width(el2), narrow = W < 560, rowH = 22, mg = { l: Math.min(200, Math.round(W * 0.42)), r: 56, t: 24, b: 4 };
@@ -167,7 +169,7 @@
       svg.append("g").attr("class", "grid").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5).tickSize(-(H - mg.t)).tickFormat(""));
       svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5));
       svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", mg.t - 6).attr("y2", H).attr("stroke", "var(--axis)").attr("stroke-width", 1.2);
-      svg.append("text").attr("x", W).attr("y", mg.t - 13).attr("text-anchor", "end").text("targets");
+      svg.append("text").attr("x", W).attr("y", mg.t - 13).attr("text-anchor", "end").text("used for");
       show.forEach((d, i) => {
         const yy = mg.t + i * rowH + rowH / 2;
         if (!d) { svg.append("text").attr("x", mg.l - 10).attr("y", yy).attr("dy", "0.32em").attr("text-anchor", "end").text("⋯"); return; }
@@ -183,9 +185,9 @@
         g.append("text").attr("x", W).attr("text-anchor", "end").attr("dy", "0.32em").style("font-family", "var(--mono)").style("font-size", "10.5px").text(d.k);
         g.on("mouseenter", () => bg.attr("fill", "var(--wash)"))
           .on("mousemove", (ev) => BB.showTip(
-            `<b>${BB.esc(nm(d.bench_id))}</b><span class="tip-meta">Evaluated across ${d.k} later benchmarks</span>
-             <div class="tip-row"><span>Δρ when removed</span><strong>${BB.f(-d.delta, 3)}</strong></div>
-             <div class="tip-row"><span>95% CI</span><strong>${BB.f(d.lo, 3)} to ${BB.f(d.hi, 3)}</strong></div>`, ev))
+            `<b>${BB.esc(nm(d.bench_id))}</b><span class="tip-meta">Checked on ${d.k} later benchmarks</span>
+             <div class="tip-row"><span>Change in match without it</span><strong>${BB.f(-d.delta, 3)}</strong></div>
+             <div class="tip-row"><span>95% range of the help</span><strong>${BB.f(d.lo, 3)} to ${BB.f(d.hi, 3)}</strong></div>`, ev))
           .on("mouseleave", () => { bg.attr("fill", "transparent"); BB.hideTip(); })
           .on("click", () => (location.href = BB.benchUrl(d.bench_id)));
       });

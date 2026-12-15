@@ -14,6 +14,8 @@ from pathlib import Path
 import markdown
 from jinja2 import Environment, FileSystemLoader
 
+from bb.composite import COMPONENTS
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -36,30 +38,35 @@ def md_with_math(text):
 
 
 def findings(data: Path):
-    """Headline numbers for the front page, computed from the analysis output (never hand-written)."""
+    """Headline numbers for the front page, computed from the analysis output (never hand-written).
+
+    Title, value and unit are what people read first, so they use plain words and no symbols (docs/STYLE.md)."""
     idx = json.loads((data / "index.json").read_text())
     tj = json.loads((data / "temporal.json").read_text())
     cards = []
     import statistics as st
 
-    def med(pop, key):
-        v = [t[key] for t in tj.get(pop, {}).get("targets", []) if t.get(key) is not None]
-        return (st.median(v), len(v)) if v else (None, 0)
-    fz, n = med("frontier", "zero_shot")
-    fd, _ = med("frontier", "baseline_release_date")
+    def duel(targets):
+        """(benchmarks where release date guessed the ranking better, benchmarks compared)"""
+        v = [(t["baseline_release_date"], t["zero_shot"]) for t in targets
+             if t.get("baseline_release_date") is not None and t.get("zero_shot") is not None]
+        return sum(d > z for d, z in v), len(v)
     # Each card states one of the takes in docs/STYLE.md, and only while the data still supports it.
-    if fz is not None and fd is not None:
-        k, _ = med("frontier", "n_predictors")
+    targets = tj.get("frontier", {}).get("targets", [])
+    won, n = duel(targets)
+    if n:
+        k = st.median(t["n_predictors"] for t in targets)
         # the same forecasts, ranking only models that were out before the new benchmark (pipeline/report_robustness.py)
         rb = ROOT / "report" / "robustness.json"
-        pr = json.loads(rb.read_text())["frontier"]["prior_models"] if rb.exists() else []
-        pz, pd_ = (st.median(t[c] for t in pr if t.get(c) is not None) if pr else None for c in ("zero_shot", "baseline_release_date"))
-        cards.append({"title": f"A launch date beats {k:.0f} old benchmarks" if fd > fz else "Old benchmarks vs the calendar",
-                      "value": f"ρ {fd:.2f} vs {fz:.2f}",
-                      "text": f"I ranked frontier models on {n} new benchmarks. Sorting them by release date alone got a median ρ of {fd:.2f}. "
-                              f"Using their scores on all the earlier benchmarks (typically {k:.0f} of them) got {fz:.2f}. "
-                              + (f"The date wins because of models that came out after the new benchmark. With only the models already out, it's too close to call ({pd_:.2f} vs {pz:.2f}). "
-                                 if fd > fz and pr and pz > pd_ else "")
+        pwon, pn = duel(json.loads(rb.read_text())["frontier"]["prior_models"]) if rb.exists() else (0, 0)
+        ahead = won > n / 2
+        cards.append({"title": f"A launch date beats {k:.0f} old benchmarks" if ahead else "Old benchmarks beat the launch date",
+                      "value": f"Wins {won if ahead else n - won} of {n}", "unit": "ranking predictions",
+                      "text": f"I tried to guess how the top models would rank on {n} new benchmarks. "
+                              + (f"Putting the newest model first usually beat using their scores on all the earlier benchmarks (typically {k:.0f}). " if ahead
+                                 else "Scores on the earlier benchmarks usually worked better than putting the newest model first. ")
+                              + (f"The date wins because of models that came out after the new benchmark. With only the models already out, old benchmarks did better on {pn - pwon} of {pn}, too few to be sure. "
+                                 if ahead and pn and pwon < pn / 2 else "")
                               + "<a href='forecast/'>Details</a>"})
     pop = "frontier"
     fp = lambda b: b["pops"].get(pop) or {}
@@ -70,26 +77,32 @@ def findings(data: Path):
     if scored:
         sat_ids = {b["bench_id"] for b in sat}
         done = "gpqa_diamond" in sat_ids and any(i.startswith("aime_") for i in sat_ids)
-        cards.append({"title": "GPQA Diamond and AIME are done" if done else "Saturated benchmarks", "value": f"{len(sat)} of {len(scored)}",
-                      "text": "benchmarks are within 5% of their ceiling for frontier models, after allowing for label errors. "
-                              + ("GPQA Diamond and AIME are among them, so they can't tell frontier models apart anymore. " if done else "")
-                              + (f"And {len(two)} of {len(fr)} can't split the 10 best recent models into more than two tiers." if fr else "")})
+        cards.append({"title": "GPQA Diamond and AIME are done" if done else "A lot of benchmarks are done",
+                      "value": f"{len(sat)} of {len(scored)}", "unit": "benchmarks are maxed out",
+                      "text": "The best model is within 5% of the highest possible score, allowing for mistakes in the answer key. "
+                              + ("That includes GPQA Diamond (PhD-level science questions) and AIME (a high school math contest), so they can't tell the top models apart anymore." if done
+                                 else "Once that happens, a benchmark can't tell the top models apart anymore.")})
     gaps = [g for g in (fp(b).get("vendor_gap") for b in idx["benchmarks"]) if g is not None]
     if gaps:
         med = st.median(gaps)
-        title = "Labs mostly report honestly" if abs(med) < 0.02 else ("Labs inflate their own numbers" if med > 0 else "Developer-reported vs independent")
-        cards.append({"title": title, "value": f"{'+' if med >= 0 else '−'}{abs(100 * med):.1f} pts",
-                      "text": f"Median gap between a lab's own score and an independent evaluation of the same model, across {len(gaps)} benchmarks with enough matched pairs."
-                              + (" Small enough that a lab's own number is usually a fair first read." if abs(med) < 0.02 else "")})
+        small = abs(med) < 0.02
+        title = "Labs mostly report honestly" if small else ("Labs inflate their own numbers" if med > 0 else "Labs score themselves low")
+        side = "higher" if med >= 0 else "lower"
+        cards.append({"title": title, "value": f"{abs(100 * med):.1f} points", "unit": f"{side} than outside testers",
+                      "text": f"When a lab and an outside tester both score the same model, the lab's number is typically {abs(100 * med):.1f} points {side} on a 100-point scale. "
+                              f"That's across {len(gaps)} benchmarks."
+                              + (" It's small enough that a lab's own number is usually a fair first read." if small else "")})
     ranked = sorted((b for b in idx["benchmarks"] if fp(b).get("rank")), key=lambda b: fp(b)["rank"])
     top = ranked[:5]
     arenas = [b for b in top if b["bench_id"].startswith("lmarena_") or b["bench_id"] == "chatbot_arena"]
     if len(arenas) >= 2:
-        cards.append({"title": "Arenas are the best signal right now", "value": f"{len(arenas)} of the top {len(top)}",
-                      "text": "spots go to LMArena's human-preference arenas. Elo ratings can't saturate, and the arenas still separate the newest models well."})
+        cards.append({"title": "Human votes are the best signal right now", "value": f"{len(arenas)} of the top {len(top)}",
+                      "unit": "are human votes",
+                      "text": "Those are from LMArena, where people see two models' answers and vote for the better one. There's no perfect score to hit, and the votes still separate the newest models well."})
     elif fr:
-        cards.append({"title": "Can't tell the leaders apart", "value": f"{len(two)} of {len(fr)}",
-                      "text": "benchmarks split the 10 best recent frontier models into at most two statistically distinct tiers."})
+        cards.append({"title": "Most benchmarks can't separate the leaders" if len(two) > len(fr) / 2 else "Some benchmarks can't separate the leaders",
+                      "value": f"{len(two)} of {len(fr)}", "unit": "benchmarks",
+                      "text": "put the 10 best recent models into one or two groups, with everyone inside a group too close to call."})
     return {"cards": cards[:4]}
 
 
@@ -98,7 +111,7 @@ def lint_prose(cards):
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     from prose_lint import lint
-    extra = {f"findings card {i + 1}": "\n".join(str(c.get(k, "")) for k in ("title", "value", "text"))
+    extra = {f"findings card {i + 1}": "\n".join(str(c.get(k, "")) for k in ("title", "value", "unit", "text"))
              for i, c in enumerate(cards["cards"])}
     hits = lint(extra)
     if hits:
@@ -132,13 +145,15 @@ def main():
     import time
     ver = f"{ver}-{int(time.time()) % 100000}"
     idx = json.loads((out / "data" / "index.json").read_text())
+    idx["components"] = [{"key": k, "label": l, "weight": w, "desc": d} for k, l, w, d in COMPONENTS]  # wording changes need no rerun
+    (out / "data" / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
     cards = findings(out / "data")
     lint_prose(cards)
     (out / "data" / "findings.json").write_text(json.dumps(cards))
     env = Environment(loader=FileSystemLoader(str(ROOT / "web" / "templates")), autoescape=True)
     common = {"ver": ver, "data_through": idx["data_through"]}
     desc = ("A ranking of AI benchmarks by how much to trust them: whether they predict later benchmarks, separate "
-            "frontier models, have headroom left, give stable results, add something new and resist contamination.")
+            "the top models, have room left at the top, give stable results, add something new and are safe from leaks.")
 
     def page(tpl, path, **kw):
         p = out / path
@@ -153,7 +168,7 @@ def main():
     for b in idx["benchmarks"]:
         bid = b["bench_id"]
         page("bench.html", f"b/{bid}/index.html", title=f"{b['name']} · BenchmarkBenchmark",
-             description=f"{b['name']} on BenchmarkBenchmark: forward validity, saturation, reliability, redundancy and contamination evidence.",
+             description=f"{b['name']} on BenchmarkBenchmark: whether it predicts later benchmarks, how much room is left, how noisy it is, what it adds and whether it leaked.",
              page="bench", bench=bid, b=b)
     meth = ROOT / "docs" / "METHODOLOGY.md"
     if meth.exists():

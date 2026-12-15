@@ -4,6 +4,7 @@
   const [prof, idx] = await Promise.all([BB.load(`bench/${id}.json`), BB.load("index.json")]);
   const names = Object.fromEntries(idx.benchmarks.map((b) => [b.bench_id, b.name]));
   const nm = (b) => names[b] || b;
+  const COMP_LABEL = Object.fromEntries(idx.components.map((c) => [c.key, c.label]));
   const meta = prof.meta;
   const pops = Object.keys(prof.metrics).filter((p) => prof.metrics[p]);
   let pop = pops.includes(BB.pop) ? BB.pop : pops[0];
@@ -29,7 +30,7 @@
   const facts = [
     `<span><span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span>${BB.esc(BB.CAT_LABEL[meta.category] || meta.category || "Other")}</span>`,
     meta.release_date ? `<span>${BB.date(meta.release_date)}</span>` : null,
-    meta.n_items ? `<span class="num">${(+meta.n_items).toLocaleString()} items</span>` : null,
+    meta.n_items ? `<span class="num">${(+meta.n_items).toLocaleString()} questions</span>` : null,
     fmt(meta.answer_format) ? `<span>${BB.esc(fmt(meta.answer_format))}</span>` : null,
     meta.paper_url ? `<span><a href="${BB.esc(meta.paper_url)}" rel="noopener" target="_blank">Paper ${BB.icons.external}</a></span>` : null,
   ].filter(Boolean);
@@ -46,41 +47,56 @@
     document.getElementById("scorebox").innerHTML = m.bb_score == null
       ? `<div class="v na">–</div>
          <div><div class="l"><b>No BB score</b> for ${BB.POP_LABEL[pop].toLowerCase()}${pop === "all" ? "" : " models"}</div>
-         <div class="l">Needs 4 of the 6 properties</div></div>`
+         <div class="l">Needs 4 of the 6 scores below</div></div>`
       : `<div class="v">${Math.round(m.bb_score)}</div>
          <div><div class="l"><b>BB score</b> out of 100</div>
          ${BB.meter(m.bb_score / 100, "primary")}
-         <div class="l">Rank <b>${m.rank}</b> of ${nRanked}${m.rank_range ? ` <span title="90% range under weight and measurement uncertainty">(90% range ${m.rank_range[0]}–${m.rank_range[1]})</span>` : ""}</div></div>`;
+         <div class="l">Rank <b>${m.rank}</b> of ${nRanked}${m.rank_range ? ` <span title="Where its rank lands 90% of the time when I vary the weights and measurements">(90% range ${m.rank_range[0]}–${m.rank_range[1]})</span>` : ""}</div></div>`;
 
     // component cards
     const pv = (m.predictive || {});
     const pvp = pv.partial || {}, pva = pv.all || {}, pvq = pv.pre_exposure || {}, pve = pv.reasoning_era || {};
     const sens = [
-      pvq.rho != null ? `models released before each target: ${BB.f(pvq.rho)}` : null,
-      pve.rho != null ? `reasoning-era models only: ${BB.f(pve.rho)}` : null,
+      pva.rho != null ? `${BB.f(pva.rho)} before that adjustment` : null,
+      pvq.rho != null ? `${BB.f(pvq.rho)} with only models that were already out` : null,
+      pve.rho != null ? `${BB.f(pve.rho)} with only reasoning-era models` : null,
     ].filter(Boolean);
     const r = m.resolution || {}, s = m.saturation || {}, u = m.unique || {}, it = m.items || {}, ct = m.contamination || {};
-    const card = (label, value, detail) => {
-      const t = BB.tier(value);
+    // a plain sentence first, then the numbers behind it in small print
+    const card = (key, detail, fine) => {
+      const value = comp[key], t = BB.tier(value);
       return `<div class="comp">
-        <div class="comp-top"><div class="l">${label}</div><div class="v ${value == null ? "na" : t}">${value == null ? "–" : Math.round(100 * value)}</div></div>
+        <div class="comp-top"><div class="l">${COMP_LABEL[key]}</div><div class="v ${value == null ? "na" : t}">${value == null ? "–" : Math.round(100 * value)}</div></div>
         ${BB.meter(value, t)}
-        <div class="d">${detail}</div>
+        <div class="d">${detail}</div>${fine ? `<div class="d2">${fine}</div>` : ""}
       </div>`;
     };
+    const halves = (v) => (v >= 0.95 ? "almost perfectly" : v >= 0.8 ? "closely" : v >= 0.6 ? "roughly" : "poorly");
+    const yrs = s.saturation_year ? `${Math.floor(s.saturation_year)}${s.saturation_year_lo && Math.floor(s.saturation_year_lo) !== Math.floor(s.saturation_year_hi) ? ` (${Math.floor(s.saturation_year_lo)} to ${Math.floor(s.saturation_year_hi)})` : ""}` : null;
+    const now = +idx.data_through.slice(0, 4) + (+idx.data_through.slice(5, 7) - 1) / 12;
+    const BASIS = { rubric: "how it was built", literature: "published tests for leaks", overperformance: "my own check on later models" };
     document.getElementById("comps").innerHTML = [
-      card("Forward validity", comp.predictive,
-        pvp.rho != null ? `ρ = ${BB.f(pvp.rho)} [${BB.f(pvp.lo)}, ${BB.f(pvp.hi)}] with ${pvp.k} later benchmarks, release date partialled out (raw ρ ${BB.f(pva.rho)}${sens.length ? "; " + sens.join("; ") : ""})` : "No later benchmark shares enough models with it yet"),
-      card("Frontier resolution", comp.resolution,
-        r.n_frontier ? `${r.tiers_frontier} statistically distinct tier${r.tiers_frontier === 1 ? "" : "s"} among the top ${r.n_frontier} recent models; median SE ${isFrac ? BB.pct(r.frontier_median_se, 1) : BB.f(r.frontier_median_se, 1)}` : "Too few recent models"),
-      card("Headroom", comp.headroom,
-        s.status ? `${BB.statusHtml(s.status)} · best ${fmtV(s.frontier_raw)}${s.saturation_year ? ` · 95% of ceiling ≈ ${Math.floor(s.saturation_year)}${s.saturation_year_lo ? ` (${Math.floor(s.saturation_year_lo)}–${Math.floor(s.saturation_year_hi)})` : ""}` : ""}` : (meta.scale === "elo" ? "Relative rating: cannot saturate" : "–")),
-      card("Reliability", comp.reliability,
-        it.split_half != null ? `Split-half ${BB.f(it.split_half)} over ${it.items} items × ${it.item_models} models; ${BB.pct(it.frac_items_low_discrimination)} of items barely discriminate` : r.sampling_reliability != null ? `Sampling reliability from item count (SNR ${BB.f(r.snr, 1)})` : "No item count or standard errors"),
-      card("Unique signal", comp.unique,
-        u.r2_oos != null ? `Other benchmarks predict ${BB.pct(Math.max(0, u.r2_oos))} of its variance out of sample${u.latent_reliability == null ? "" : ` (noise ceiling ${BB.pct(u.latent_reliability)})`}` : "Not estimable"),
-      card("Contamination resistance", comp.contamination,
-        ct.basis && ct.basis.length ? `Based on: ${ct.basis.join(", ")}` : "No design or evidence data"),
+      pvp.rho != null
+        ? card("predictive", `Tells you ${pvp.rho >= 0.6 ? "a lot" : pvp.rho >= 0.35 ? "a fair amount" : pvp.rho >= 0.15 ? "a little" : "almost nothing"} about how models rank on later benchmarks, beyond what their release dates already tell you.`,
+          `Match ${BB.f(pvp.rho)} (95% range ${BB.f(pvp.lo)} to ${BB.f(pvp.hi)}) over ${pvp.k} later benchmark${pvp.k === 1 ? "" : "s"}, adjusted for release date${sens.length ? "; " + sens.join("; ") : ""}`)
+        : card("predictive", "No later benchmark shares enough models with it yet."),
+      r.n_frontier
+        ? card("resolution", r.tiers_frontier === 1 ? `Its ${r.n_frontier} best recent models land in one group, too close to call.` : `Its ${r.n_frontier} best recent models fall into ${r.tiers_frontier} groups. Models in the same group are too close to call.`,
+          r.frontier_median_se != null ? `Typical margin of error ±${isFrac ? (196 * r.frontier_median_se).toFixed(1) + " points" : BB.f(1.96 * r.frontier_median_se, 0)}` : "")
+        : card("resolution", "Too few recent models to tell."),
+      s.status
+        ? card("headroom", `${BB.statusHtml(s.status)} · best score ${fmtV(s.frontier_raw)}`, !yrs ? "" : s.status === "saturated" ? (s.saturation_year <= now ? `Reached 95% of its highest possible score around ${yrs}` : "") : s.saturation_year > now ? `On track to reach 95% of its highest possible score around ${yrs}` : "The trend says it should have maxed out by now")
+        : card("headroom", meta.scale === "elo" ? "Scores are relative to other models, so it can't max out." : "–"),
+      it.split_half != null
+        ? card("reliability", `Two random halves of the questions agree ${halves(it.split_half)}.`,
+          `Agreement ${BB.f(it.split_half)} over ${it.items} questions and ${it.item_models} models; ${BB.pct(it.frac_items_low_discrimination)} of questions barely tell models apart`)
+        : r.sampling_reliability != null ? card("reliability", "Estimated from the number of questions, since I don't have per-question results.", `Signal-to-noise ratio ${BB.f(r.snr, 1)}`)
+        : card("reliability", "No question count or error bars to judge it by."),
+      u.r2_oos != null
+        ? card("unique", `Other benchmarks already predict ${BB.pct(Math.max(0, u.r2_oos))} of the differences between its scores.`,
+          u.latent_reliability == null || u.latent_reliability >= 0.995 ? "" : u.r2_oos >= u.latent_reliability ? "That's as much as anything could predict, given how noisy it is" : `At most ${BB.pct(u.latent_reliability)} could be predicted; the rest is noise`)
+        : card("unique", "Not enough data to tell."),
+      card("contamination", ct.basis && ct.basis.length ? `Based on ${ct.basis.map((k) => BASIS[k] || k).join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "No evidence either way."),
     ].join("");
 
     timeChart(m);
@@ -118,13 +134,13 @@
     if (isFrac && meta.chance) {
       svg.append("line").attr("x1", mg.l).attr("x2", W - mg.r).attr("y1", y(meta.chance)).attr("y2", y(meta.chance))
         .attr("stroke", "var(--axis)").attr("stroke-dasharray", "3 3");
-      svg.append("text").attr("x", W - mg.r).attr("y", y(meta.chance) - 5).attr("text-anchor", "end").text("chance");
+      svg.append("text").attr("x", W - mg.r).attr("y", y(meta.chance) - 5).attr("text-anchor", "end").text("random guessing");
     }
     const ceil = sat.ceiling;
     if (isFrac && ceil && ceil < 1) {
       const c = (meta.chance || 0) + (1 - (meta.chance || 0)) * ceil;
       svg.append("line").attr("x1", mg.l).attr("x2", W - mg.r).attr("y1", y(c)).attr("y2", y(c)).attr("stroke", "var(--critical)").attr("stroke-dasharray", "2 4");
-      svg.append("text").attr("x", mg.l + 6).attr("y", y(c) - 5).style("fill", "var(--serious-ink)").text(`ceiling (est. label errors ${BB.pct(1 - ceil, 0)})`);
+      svg.append("text").attr("x", mg.l + 6).attr("y", y(c) - 5).style("fill", "var(--serious-ink)").text(`highest possible (about ${BB.pct(1 - ceil, 0)} of answers are wrong)`);
     }
 
     // frontier step + soft wash fill
@@ -168,7 +184,7 @@
       `<span><i style="background:var(--s1)"></i>${BB.POP_LABEL[pop]}</span>
        <span><i style="background:var(--neutral)"></i>Other models</span>
        <span><i class="ln" style="background:var(--ink)"></i>Best so far</span>` +
-      (sat.logit_rate_per_year && sat.status !== "saturated" ? `<span><i class="ln-dash"></i>Logistic projection</span>` : "");
+      (sat.logit_rate_per_year && sat.status !== "saturated" ? `<span><i class="ln-dash"></i>Where it's heading</span>` : "");
   }
 
   // ---------------------------------------------------------------- BB score history
@@ -177,7 +193,7 @@
     el.innerHTML = "";
     const h = prof.history[pop] || {};
     const pts = Object.entries(h).filter(([, v]) => v && v.bb != null).map(([d, v]) => ({ d: new Date(d + "T00:00:00Z"), v: v.bb }));
-    if (pts.length < 2) { el.innerHTML = `<p class="fine muted" style="margin:0">Not enough history for this population.</p>`; return; }
+    if (pts.length < 2) { el.innerHTML = `<p class="fine muted" style="margin:0">Not enough history for this group of models.</p>`; return; }
     const W = BB.width(el), H = 190, mg = { l: 32, r: 12, t: 8, b: 26 };
     const x = d3.scaleUtc().domain(d3.extent(pts, (d) => d.d)).range([mg.l, W - mg.r]);
     const y = d3.scaleLinear().domain([0, 100]).range([H - mg.b, mg.t]);
@@ -202,7 +218,7 @@
     el.innerHTML = "";
     const rows = (prof.forward[pop] || []).map((r) => ({ t: r[0], n: r[1], rho: r[2], rp: r[3], lag: r[4] })).sort((a, b) => b.rho - a.rho);
     if (!rows.length) {
-      el.innerHTML = `<p class="fine muted" style="margin:0">No later-released benchmark shares at least 8 models with it in this population.</p>`;
+      el.innerHTML = `<p class="fine muted" style="margin:0">No later benchmark shares at least 8 of these models with it.</p>`;
       document.getElementById("fwd-legend").innerHTML = "";
     } else {
       const W = BB.width(el), narrow = W < 460;
@@ -221,23 +237,24 @@
       g.append("line").attr("x1", (d) => x(Math.min(d.rho, d.rp ?? d.rho))).attr("x2", (d) => x(Math.max(d.rho, d.rp ?? d.rho))).attr("stroke", "var(--axis)").attr("stroke-width", 2);
       g.append("circle").attr("cx", (d) => x(d.rho)).attr("r", 4.5).attr("fill", "var(--s1)");
       g.filter((d) => d.rp != null).append("circle").attr("cx", (d) => x(d.rp)).attr("r", 4.5).attr("fill", "var(--surface)").attr("stroke", "var(--s2)").attr("stroke-width", 2);
-      g.append("text").attr("x", W - mg.r + 6).attr("dy", "0.32em").style("font-family", "var(--mono)").style("font-size", "10.5px").text((d) => `n=${d.n}`);
+      g.append("text").attr("x", W - mg.r + 6).attr("dy", "0.32em").style("font-family", "var(--mono)").style("font-size", "10.5px").text((d) => d.n);
+      svg.append("text").attr("x", W).attr("y", mg.t - 13).attr("text-anchor", "end").text("models");
       g.on("mouseenter", function () { d3.select(this).select("rect").attr("fill", "var(--wash)"); })
         .on("mousemove", (ev, d) => BB.showTip(
           `<b>${BB.esc(nm(d.t))}</b><span class="tip-meta">Released ${Math.round(d.lag / 30.4)} months later · ${d.n} shared models</span>
-           <div class="tip-row"><span>Spearman ρ</span><strong>${BB.f(d.rho)}</strong></div>
-           <div class="tip-row"><span>Release date partialled</span><strong>${BB.f(d.rp)}</strong></div>`, ev))
+           <div class="tip-row"><span>Ranking match</span><strong>${BB.f(d.rho)}</strong></div>
+           <div class="tip-row"><span>Adjusted for release date</span><strong>${BB.f(d.rp)}</strong></div>`, ev))
         .on("mouseleave", function () { d3.select(this).select("rect").attr("fill", "transparent"); BB.hideTip(); })
         .on("click", (ev, d) => (location.href = BB.benchUrl(d.t)));
       document.getElementById("fwd-legend").innerHTML =
-        `<span><i style="background:var(--s1)"></i>Spearman ρ</span>
-         <span><i style="background:var(--surface);border:2px solid var(--s2);width:9px;height:9px"></i>Release date partialled out</span>` +
+        `<span><i style="background:var(--s1)"></i>Ranking match</span>
+         <span><i style="background:var(--surface);border:2px solid var(--s2);width:9px;height:9px"></i>Adjusted for release date</span>` +
         (rows.length > show.length ? `<span class="muted">Showing top ${show.length} of ${rows.length}</span>` : "");
     }
 
     const nov = (prof.metrics[pop] || {}).novelty_at_release;
     document.getElementById("novelty").innerHTML = nov && nov.few_shot_5 != null
-      ? `When released, the ${nov.n_predictors} existing benchmarks predicted its model ranking with <b>ρ = ${BB.f(nov.few_shot_5)}</b> (5 calibration models; ${BB.f(nov.zero_shot)} with none). Novelty at release: <b>${Math.round(100 * nov.novelty)}</b>.`
+      ? `I tried to guess its ranking from the ${nov.n_predictors} benchmarks that already existed. The guess was in ${BB.orderLike(nov.few_shot_5)} the real one, so it scores <b>${Math.round(100 * nov.novelty)} out of 100</b> for newness. (Match ${BB.f(nov.few_shot_5)} when I also got to see five models' scores, ${BB.f(nov.zero_shot)} without them.)`
       : `Not enough overlap with earlier benchmarks to measure how predictable it was at release.`;
   }
 
@@ -246,8 +263,8 @@
     const nb = (prof.neighbors || []).find((x) => x.pop === pop);
     if (!nb) { el.innerHTML = `<p class="fine muted">Not enough overlap.</p>`; return; }
     const row = (r) => `<tr><td><a href="${BB.benchUrl(r[0])}">${BB.esc(nm(r[0]))}</a></td><td class="num">${BB.f(r[1])}</td><td class="num muted">${r[2]}</td></tr>`;
-    el.innerHTML = `<div class="pair"><table class="mini"><thead><tr><th>Most similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.nearest.map(row).join("")}</tbody></table>
-      <table class="mini"><thead><tr><th>Least similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.farthest.slice().reverse().map(row).join("")}</tbody></table></div>`;
+    el.innerHTML = `<div class="pair"><table class="mini"><thead><tr><th>Most similar</th><th class="num">Match</th><th class="num">Models</th></tr></thead><tbody>${nb.nearest.map(row).join("")}</tbody></table>
+      <table class="mini"><thead><tr><th>Least similar</th><th class="num">Match</th><th class="num">Models</th></tr></thead><tbody>${nb.farthest.slice().reverse().map(row).join("")}</tbody></table></div>`;
   }
 
   function contamination(m) {
@@ -256,21 +273,21 @@
     const d = ct.design;
     let h = "";
     const LAB = {
-      secret_test: "Test items are not public",
-      dynamic_refresh: "Refreshed with new items",
-      canary_string: "Canary string",
-      contamination_checks: "Authors report a contamination analysis",
+      secret_test: "Questions are kept private",
+      dynamic_refresh: "Gets new questions over time",
+      canary_string: "Marked so labs can filter it out of training data",
+      contamination_checks: "Authors checked for leaks",
     };
     if (d) {
-      h += `<h3 style="margin-top:4px">Design rubric <span class="muted" style="font-weight:400;font-size:13px">(not a measurement)</span></h3><div class="check-list">` +
+      h += `<h3 style="margin-top:4px">How it was built <span class="muted" style="font-weight:400;font-size:13px">(not a measurement)</span></h3><div class="check-list">` +
         Object.keys(LAB).map((k) => k in d.parts
           ? `<div class="check"><span class="${d.parts[k] ? "y" : "n"}">${d.parts[k] ? BB.icons.check : BB.icons.cross}</span><span>${LAB[k]}</span></div>`
           : `<div class="check"><span class="u">${BB.icons.unknown}</span><span class="muted">${LAB[k]}: unknown</span></div>`).join("") + `</div>`;
     }
     const lit = ct.literature;
-    if (lit && lit.mean_gap != null) h += `<h3>Measured inflation in the literature</h3><p class="fine">Original items score <b>${BB.pts(lit.mean_gap)} points</b> higher than clean or rewritten items on average (${lit.n} measurement${lit.n === 1 ? "" : "s"}; max ${BB.pts(lit.max_gap)}).</p>`;
+    if (lit && lit.mean_gap != null) h += `<h3>What published tests found</h3><p class="fine">Models score <b>${Math.abs(100 * lit.mean_gap).toFixed(1)} points ${lit.mean_gap >= 0 ? "higher" : "lower"}</b> on the original questions than on fresh or rewritten ones, on average (${lit.n} measurement${lit.n === 1 ? "" : "s"}, biggest gap ${BB.pts(lit.max_gap)}).</p>`;
     const ov = ct.overperformance;
-    if (ov) h += `<h3>Post-release overperformance</h3><p class="fine">Models trained after this benchmark was public score <b>${ov.diff_sd >= 0 ? "+" : "−"}${Math.abs(ov.diff_sd).toFixed(2)} SD</b> [${BB.f(ov.lo)}, ${BB.f(ov.hi)}] relative to what their other benchmarks predict, compared with models trained before it existed (${ov.n_exposed} vs ${ov.n_unexposed} models, p = ${ov.p < 0.001 ? "<0.001" : BB.f(ov.p, 3)}).</p>`;
+    if (ov) h += `<h3>Models trained after it came out</h3><p class="fine">They score <b>${ov.lo > 0 ? "higher than" : ov.hi < 0 ? "lower than" : "about what"}</b> their other benchmarks predict, compared with models trained before it existed${ov.lo > 0 ? ". That can mean leaked questions or training aimed at the test" : ""}. (${BB.f(ov.diff_sd)} standard deviations, 95% range ${BB.f(ov.lo)} to ${BB.f(ov.hi)}, ${ov.n_exposed} vs ${ov.n_unexposed} models.)</p>`;
     const ev = prof.contamination_evidence || [];
     if (ev.length) {
       const val = (k) => ev.some((e) => e[k] != null && e[k] !== "");
@@ -287,19 +304,19 @@
     const el = document.getElementById("xsrc");
     const x = m.cross_source || {};
     let h = "";
-    if (x.vendor_gap != null) h += `<p class="fine">On ${x.vendor_pairs} models scored by both their developer and an independent evaluator, developer-reported numbers are <b>${BB.pts(x.vendor_gap)} points</b> (± ${(196 * x.vendor_gap_se).toFixed(1)}) ${x.vendor_gap >= 0 ? "higher" : "lower"}; rank agreement ρ = ${BB.f(x.vendor_rank_agreement)}.</p>`;
-    if (x.source_rank_agreement != null) h += `<p class="fine">Independent evaluators agree on model ranking with ρ = ${BB.f(x.source_rank_agreement)} (mean absolute difference ${isFrac ? (100 * x.source_mean_abs_diff).toFixed(1) + " pts" : BB.f(x.source_mean_abs_diff, 1)}, ${x.source_pairs} paired scores).</p>`;
+    if (x.vendor_gap != null) h += `<p class="fine">On the ${x.vendor_pairs} models scored by both the lab that made them and an outside tester, the lab's number is <b>${Math.abs(100 * x.vendor_gap).toFixed(1)} points ${x.vendor_gap >= 0 ? "higher" : "lower"}</b> (± ${(196 * x.vendor_gap_se).toFixed(1)}). ${x.vendor_rank_agreement == null ? "" : `They rank the models in ${BB.orderLike(x.vendor_rank_agreement)} each other (match ${BB.f(x.vendor_rank_agreement)}).`}</p>`;
+    if (x.source_rank_agreement != null) h += `<p class="fine">Outside testers rank the models in ${BB.orderLike(x.source_rank_agreement)} each other (match ${BB.f(x.source_rank_agreement)}). Their scores for the same model are ${isFrac ? (100 * x.source_mean_abs_diff).toFixed(1) + " points" : BB.f(x.source_mean_abs_diff, 1)} apart on average, over ${x.source_pairs} pairs.</p>`;
     const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul class="srcs">${rows.sort((a, b) => b.n - a.n).map((s) =>
       `<li><span title="${BB.esc(s.source)}">${BB.esc(s.source.replace(/^vendor_/, ""))}</span><b>${s.n.toLocaleString()}</b></li>`).join("")}</ul>` : "";
-    h += list("Scores from independent sources", prof.sources.filter((s) => !s.vendor)) +
-      list("Scores from developers' own reports", prof.sources.filter((s) => s.vendor));
+    h += list("Scores from outside testers", prof.sources.filter((s) => !s.vendor)) +
+      list("Scores from the labs themselves", prof.sources.filter((s) => s.vendor));
     el.innerHTML = h;
   }
 
   function topModels() {
     const el = document.getElementById("top");
     const rows = scores.filter(inPop).filter((d) => d.v != null).sort((a, b) => b.v - a.v).slice(0, BB.phone.matches ? 10 : 14);
-    if (!rows.length) { el.innerHTML = `<p class="fine muted">No scores in this population.</p>`; return; }
+    if (!rows.length) { el.innerHTML = `<p class="fine muted">No scores for this group of models.</p>`; return; }
     const day = (d) => (d.rel ? BB.date(d.rel.toISOString().slice(0, 10)) : "–");
     el.innerHTML = `<table class="mini"><thead><tr><th>Model</th><th class="opt">Developer</th><th class="opt">Released</th><th class="num">Score</th></tr></thead><tbody>${rows.map((d) =>
       `<tr><td style="font-weight:500">${BB.esc(d.name)}<span class="sub">${BB.esc(d.org || "Unknown developer")} · ${day(d)}</span></td><td class="muted opt">${BB.esc(d.org || "")}</td><td class="muted date opt">${day(d)}</td><td class="num">${fmtV(d.v)}${d.se ? ` <span class="muted">± ${isFrac ? (196 * d.se).toFixed(1) : BB.f(1.96 * d.se, 0)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
@@ -310,11 +327,11 @@
     ["Benchmark ID", `<code>${BB.esc(meta.bench_id)}</code>`],
     ["Category", BB.CAT_LABEL[meta.category] || meta.category],
     ["Released", meta.release_date ? BB.date(meta.release_date) : null],
-    ["Test items", meta.n_items ? (+meta.n_items).toLocaleString() : null],
+    ["Questions", meta.n_items ? (+meta.n_items).toLocaleString() : null],
     ["Answer format", fmt(meta.answer_format)],
-    ["Chance level", meta.chance != null ? BB.pct(meta.chance) : null],
-    ["Human baseline", meta.human_baseline],
-    ["Label error rate (est.)", meta.label_error != null ? BB.pct(meta.label_error, 1) + (meta.label_error_source ? ` (<a href="${BB.esc(meta.label_error_source)}" rel="noopener" target="_blank">source</a>)` : "") : null],
+    ["Score from guessing", meta.chance != null ? BB.pct(meta.chance) : null],
+    ["Human score", meta.human_baseline],
+    ["Wrong answers in the key (est.)", meta.label_error != null ? BB.pct(meta.label_error, 1) + (meta.label_error_source ? ` (<a href="${BB.esc(meta.label_error_source)}" rel="noopener" target="_blank">source</a>)` : "") : null],
     ["Variant of", meta.version_of ? `<a href="${BB.benchUrl(meta.version_of)}">${BB.esc(nm(meta.version_of))}</a>` : null],
     ["Known issues", meta.known_flaws ? BB.esc(meta.known_flaws) + (meta.known_flaws_source ? ` (<a href="${BB.esc(meta.known_flaws_source)}" rel="noopener" target="_blank">source</a>)` : "") : null],
     ["Licence", meta.license],

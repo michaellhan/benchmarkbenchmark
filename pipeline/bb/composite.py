@@ -7,16 +7,16 @@ from __future__ import annotations
 import numpy as np
 
 COMPONENTS = [
-    # key, label, weight, description
-    ("predictive", "Forward validity", 0.25,
-     "Random-effects Spearman correlation with benchmarks released later, after partialling out model release date"),
-    ("resolution", "Frontier resolution", 0.20,
-     "Share of pairs among today's top-10 recent models whose scores differ beyond sampling noise"),
-    ("headroom", "Headroom", 0.15, "Years until the frontier reaches 95% of the ceiling (capped at 5), else remaining headroom"),
-    ("reliability", "Reliability", 0.15, "Split-half reliability from per-item data, else sampling reliability"),
-    ("unique", "Unique signal", 0.10,
-     "Share of reliable variance NOT predictable from all other benchmarks (cross-validated, noise-corrected)"),
-    ("contamination", "Contamination resistance", 0.15, "Design rubric, literature-measured inflation and post-release overperformance"),
+    # key, label, weight, description. Labels and descriptions are the plain ones shown on the site (docs/STYLE.md).
+    ("predictive", "Predicts later benchmarks", 0.25,
+     "How closely its ranking of models matches the benchmarks that came out after it, adjusted for release date"),
+    ("resolution", "Separates top models", 0.20,
+     "How many pairs among its 10 best recent models have scores too far apart to be luck"),
+    ("headroom", "Room at the top", 0.15, "How long until the best models max it out (5 years or more gets full marks)"),
+    ("reliability", "Low noise", 0.15, "How little the scores depend on which questions happened to be picked"),
+    ("unique", "Adds something new", 0.10,
+     "How much it measures that the other benchmarks don't already tell you"),
+    ("contamination", "Safe from leaks", 0.15, "How unlikely it is that models saw the questions in training"),
 ]
 WEIGHTS = {k: w for k, _, w, _ in COMPONENTS}
 MIN_COMPONENTS = 4

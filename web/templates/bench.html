@@ -22,9 +22,9 @@
     <h2 class="ph">Scores over time</h2>
     <div class="legend" id="time-legend"></div>
     <div class="chart" id="time"></div>
-    <p class="caption">One dot per model, at its release date. The step line is the best score so far, and the dashed line (when there is one) is a logistic fit to the record scores, projected out to 95% of the ceiling.</p>
+    <p class="caption">One dot per model, at its release date. The solid line is the best score so far. The dashed line (when there is one) is where I expect the record to go until it's maxed out.</p>
   </div>
-  <div class="panel"><h2 class="ph">Top models in this population</h2><div id="top"></div></div>
+  <div class="panel"><h2 class="ph">Top models</h2><div id="top"></div></div>
 </div>
 
 <div class="flow">
@@ -32,14 +32,14 @@
     <h2 class="ph">How well it predicts later benchmarks</h2>
     <div class="legend" id="fwd-legend"></div>
     <div class="chart" id="fwd"></div>
-    <p class="caption">Spearman correlation with each benchmark released at least 90 days after this one, over the models scored on both.</p>
+    <p class="caption">How closely the ranking here matches each benchmark that came out at least 90 days later, over the models scored on both. 1 is the same order, 0 is unrelated (it's a Spearman correlation).</p>
   </div>
   <div class="panel">
     <h2 class="ph">How new it was at release</h2>
     <p class="fine" id="novelty" style="margin:0"></p>
   </div>
-  <div class="panel"><h2 class="ph">Nearest and farthest benchmarks</h2><div id="nb"></div></div>
-  <div class="panel"><h2 class="ph">Contamination</h2><div id="cont"></div></div>
+  <div class="panel"><h2 class="ph">Most and least similar benchmarks</h2><div id="nb"></div></div>
+  <div class="panel"><h2 class="ph">Leaked questions</h2><div id="cont"></div></div>
   <div class="panel"><h2 class="ph">Who reports it, and how well they agree</h2><div id="xsrc"></div></div>
   <div class="panel"><h2 class="ph">BB score over time</h2><div class="chart" id="hist"></div></div>
   <div class="panel">

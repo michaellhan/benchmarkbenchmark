@@ -13,6 +13,11 @@ the mechanical ones on every site build.
 - Short sentences, mixed with the occasional long one when the content needs it. Say what was done, then why, in
   that order. Concrete numbers and names beat adjectives.
 - If a sentence would sound odd said out loud to a smart friend, rewrite it.
+- **Site: plain words first.** Anything big or bold (card titles, headline numbers, column names, chart titles) has to make
+  sense to someone who has never taken statistics. No symbols (ρ, σ, p), no "95% CI", no "partialled", "calibration"
+  or "saturated". A big number always carries a few words saying what it counts ("Wins 107 of 150 ranking predictions").
+  State the takeaway in a plain sentence, then put the statistics under it in small print. The site calls Spearman
+  correlation the "ranking match" and gives the six scores plain names; `docs/METHODOLOGY.md` maps them to the report's.
 
 ## The takes (backed by the data; say them plainly)
 
@@ -21,7 +26,7 @@ the mechanical ones on every site build.
    benchmark better than earlier benchmarks do. This only holds when models released after the new benchmark are counted. Among
    models already out, the two are about even, so always say which set is meant.
 3. Labs mostly report honestly. Their own numbers sit close to independent ones.
-4. Human-preference arenas are the best signal right now.
+4. Human votes (the LMArena arenas) are the best signal right now.
 
 Numbers that change with the weekly refresh are computed in `pipeline/build_site.py`, never typed into prose. Each
 take on the front page only shows while the data still supports it.

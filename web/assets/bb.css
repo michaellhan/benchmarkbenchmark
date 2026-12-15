@@ -331,6 +331,8 @@ footer .in {
   line-height: 1.08; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .card.lead .big { color: var(--accent); }
+.card .unit { font: 500 14px/1.3 var(--sans); letter-spacing: 0; color: var(--ink); white-space: normal; margin-left: 3px; }
+@media (min-width: 761px) { #findings .unit { display: block; margin: 3px 0 0; } }
 .card p { font-size: 13.5px; line-height: 1.48; color: var(--ink-2); margin: 0; }
 .card p a { font-weight: 500; white-space: nowrap; }
 .card .series-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
@@ -735,7 +737,8 @@ td.empty-cell { padding: 32px 16px; text-align: center; color: var(--ink-2); }
 .comp .v.tier-lo { color: var(--tier-lo-ink); }
 .comp .meter { height: 5px; margin-bottom: 8px; }
 .comp .meter.empty { background: var(--grid); opacity: 0.5; }
-.comp .d { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.comp .d { font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+.comp .d2 { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin-top: 3px; }
 
 table.mini { border-collapse: collapse; width: 100%; font-size: 13px; }
 table.mini th { text-align: left; color: var(--ink-2); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--rule-strong); padding: 5px 8px 5px 0; }
@@ -866,16 +869,16 @@ table.mini .sub { display: none; color: var(--ink-2); font-weight: 400; font-siz
 
   .cards, .cards.row4 { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 0 14px; }
-  .card-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; margin: 0; min-height: 50px; }
-  .card h2 { font-size: 14.5px; color: var(--ink); }
-  .card .big { font-size: 20px; }
+  .card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px 12px; margin: 0; padding: 10px 0 11px; }
+  .card h2 { font-size: 13.5px; }
+  .card .big { font-size: 21px; line-height: 1.2; white-space: normal; }
+  .card-head .chev { grid-column: 2; grid-row: 1 / 3; }
   .card p { font-size: 14.5px; padding-bottom: 14px; }
-  .cards.row4 .card-head { min-height: 0; padding-top: 11px; }
+  .cards.row4 .card-head { padding-bottom: 0; }
   .cards.row4 .card p { font-size: 13px; padding: 2px 0 11px; }
   details.card > summary { cursor: pointer; }
   .card .chev { display: block; flex: none; color: var(--ink-3); margin-left: -4px; transition: transform 180ms var(--ease); }
   .card[open] .chev { transform: rotate(180deg); }
-  .card h2 { flex: 1; }
 
   .stats { gap: 2px 14px; font-size: 13.5px; }
 

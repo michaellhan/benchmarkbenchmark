@@ -4,17 +4,17 @@
   const COMPS = idx.components;
   const DEF_W = Object.fromEntries(COMPS.map((c) => [c.key, c.weight]));
   const SHORT_LABEL = {
-    predictive: "Forward",
-    resolution: "Resol.",
+    predictive: "Predicts",
+    resolution: "Separates",
     headroom: "Room",
-    reliability: "Reliab.",
-    unique: "Unique",
-    contamination: "Contam.",
+    reliability: "Steady",
+    unique: "New info",
+    contamination: "Unleaked",
   };
   const PRESETS = [
     { key: "default", label: "Default", w: { ...DEF_W } },
     { key: "forecast", label: "Forecasting", w: { predictive: 0.45, resolution: 0.20, headroom: 0.15, reliability: 0.10, unique: 0.05, contamination: 0.05 } },
-    { key: "clean", label: "Contamination-strict", w: { predictive: 0.15, resolution: 0.20, headroom: 0.15, reliability: 0.15, unique: 0.05, contamination: 0.30 } },
+    { key: "clean", label: "Strict on leaks", w: { predictive: 0.15, resolution: 0.20, headroom: 0.15, reliability: 0.15, unique: 0.05, contamination: 0.30 } },
     { key: "equal", label: "Equal", w: Object.fromEntries(COMPS.map((c) => [c.key, 1 / COMPS.length])) },
   ];
 
@@ -38,7 +38,7 @@
   if (findings && findings.cards) {
     const box = document.getElementById("findings");
     box.innerHTML = findings.cards.map((f, i) =>
-      `<details class="card${i === 0 ? " lead" : ""}"><summary class="card-head"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div>${BB.icons.chev}</summary><p>${f.text}</p></details>`).join("");
+      `<details class="card${i === 0 ? " lead" : ""}"><summary class="card-head"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}${f.unit ? ` <span class="unit">${BB.esc(f.unit)}</span>` : ""}</div>${BB.icons.chev}</summary><p>${f.text}</p></details>`).join("");
     const sync = () => box.querySelectorAll("details").forEach((d) => {
       d.open = !BB.phone.matches;
       d.firstElementChild.tabIndex = BB.phone.matches ? 0 : -1;
@@ -114,7 +114,7 @@
     const ap = activePreset();
     wbtn.classList.toggle("custom", !isDefault());
     drawer.innerHTML = `<div class="drawer-head">
-        <p class="drawer-note">Weights renormalize to 100%. Rank intervals are shown only for the default weights.</p>
+        <p class="drawer-note">Weights always add up to 100%. Rank ranges only show with the default weights.</p>
         <div class="presets">
           ${PRESETS.map((p) => `<button type="button" class="preset-btn${ap === p.key ? " on" : ""}" data-preset="${p.key}">${p.label}</button>`).join("")}
         </div>
@@ -183,12 +183,13 @@
       cls: "col-comp",
     })),
     { k: "status", l: "Status", cls: "col-status" },
-    { k: "frontier", l: "Best score", cls: "col-num col-best", title: "Best score by any model in this population" },
+    { k: "frontier", l: "Best score", cls: "col-num col-best", title: "Best score by any model in this group" },
     { k: "n", l: "Models", cls: "col-num col-models" },
   ];
 
+  const tie = (s) => s.replace(/at the top|from leaks|top models/, (m) => m.replace(/ /g, "\u00a0")); // keep headers to three lines
   head.innerHTML = COLS.map((col) =>
-    `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span class="lg">${col.l}</span>${col.short ? `<span class="sm">${col.short}</span>` : ""}<span class="arr"></span></span></th>`
+    `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span class="lg">${tie(col.l)}</span>${col.short ? `<span class="sm">${col.short}</span>` : ""}<span class="arr"></span></span></th>`
   ).join("");
 
   const msort = document.getElementById("msort");
@@ -278,7 +279,7 @@
         const catLabel = BB.CAT_LABEL[b.category] || b.category || "Other";
         const yr = b.release_date ? BB.yr(b.release_date) : null;
         const rr = showRR && p.rank_range
-          ? `<span class="rr" title="90% range of rank under weight and measurement uncertainty">${p.rank_range[0]}–${p.rank_range[1]}</span>`
+          ? `<span class="rr" title="Where its rank lands 90% of the time when I vary the weights and measurements">${p.rank_range[0]}–${p.rank_range[1]}</span>`
           : "";
         const dot = `<span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span>`;
         return `<tr data-id="${BB.esc(b.bench_id)}">

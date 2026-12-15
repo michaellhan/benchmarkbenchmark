@@ -6,16 +6,16 @@
   let xKey = "uniq", yKey = "pv", query = "";
 
   BB.seg(document.getElementById("pop"), Object.keys(mp).map((p) => [p, BB.POP_LABEL[p]]), pop, (v) => { pop = v; BB.pop = v; draw(); });
-  BB.seg(document.getElementById("xk"), [["uniq", "Unique signal now"], ["novelty", "Novelty at release"]], xKey, (v) => { xKey = v; draw(); });
-  BB.seg(document.getElementById("yk"), [["pv", "Release date partialled"], ["pv_raw", "Raw ρ"]], yKey, (v) => { yKey = v; draw(); });
+  BB.seg(document.getElementById("xk"), [["uniq", "Something new today"], ["novelty", "Something new at release"]], xKey, (v) => { xKey = v; draw(); });
+  BB.seg(document.getElementById("yk"), [["pv", "Adjusted for release date"], ["pv_raw", "Not adjusted"]], yKey, (v) => { yKey = v; draw(); });
   BB.groupLegend(document.getElementById("legend"));
 
   const findInput = document.getElementById("find-bench");
   if (findInput) findInput.addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); scatter(); });
 
   const XL = {
-    uniq: "Unique signal: share of reliable variance other benchmarks cannot predict",
-    novelty: "Novelty at release: 1 − ρ when predicted from benchmarks that existed then",
+    uniq: "Adds something new: how much of it other benchmarks can't predict",
+    novelty: "New at release: how much the benchmarks that existed then couldn't predict",
   };
 
   function scatter() {
@@ -24,8 +24,8 @@
     const pts = idx.benchmarks.map((b) => ({ b, p: b.pops[pop] }))
       .filter((d) => d.p && d.p[xKey] != null && d.p[yKey] != null)
       .map((d) => ({ ...d, x: d.p[xKey], y: d.p[yKey], n: d.p.n || 1 }));
-    document.getElementById("count").textContent = `${pts.length} benchmarks have both measures in this population`;
-    if (!pts.length) { el.innerHTML = `<p class="muted">No benchmark has both measures for this population.</p>`; return; }
+    document.getElementById("count").textContent = `${pts.length} benchmarks have both measures for this group of models`;
+    if (!pts.length) { el.innerHTML = `<p class="muted">No benchmark has both measures for this group of models.</p>`; return; }
 
     const W = BB.width(el), narrow = W < 520, H = narrow ? 380 : Math.min(600, Math.max(420, W * 0.44)),
       mg = { l: narrow ? 52 : 54, r: narrow ? 10 : 22, t: 18, b: 42 };
@@ -39,14 +39,14 @@
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(6));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(6));
     svg.append("text").attr("x", (mg.l + W - mg.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").style("font-size", "11.5px").text(narrow ? XL[xKey].split(":")[0] : XL[xKey]);
-    svg.append("text").attr("transform", `translate(${narrow ? 10 : 14},${(mg.t + H - mg.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").style("font-size", "11.5px").text("Forward validity: ρ with later benchmarks");
+    svg.append("text").attr("transform", `translate(${narrow ? 10 : 14},${(mg.t + H - mg.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").style("font-size", "11.5px").text("Predicts later benchmarks");
 
     // quadrant notes
     const xm = x.domain()[1];
     const qNote = (tx, ty, a, t) => svg.append("text").attr("class", "quad-label").attr("x", x(tx)).attr("y", y(ty)).attr("text-anchor", a).text(t);
-    qNote(xm * 0.98, 0.96, "end", "distinct and predictive");
-    qNote(xm * 0.015, 0.96, "start", narrow ? "redundant" : "predictive but redundant");
-    qNote(xm * 0.98, y.domain()[0] + 0.04, "end", "distinct, not predictive");
+    qNote(xm * 0.98, 0.96, "end", "new and predictive");
+    qNote(xm * 0.015, 0.96, "start", narrow ? "repeats others" : "predictive but repeats others");
+    qNote(xm * 0.98, y.domain()[0] + 0.04, "end", "new but not predictive");
 
     const matches = (d) => !query || (d.b.name + " " + d.b.bench_id + " " + (d.b.aliases || "")).toLowerCase().includes(query);
     const g = svg.append("g");
@@ -64,8 +64,8 @@
       })
       .on("mousemove", (ev, d) => BB.showTip(
         `<b>${BB.esc(d.b.name)}</b><span class="tip-meta">${BB.CAT_LABEL[d.b.category] || ""} · ${BB.yr(d.b.release_date)} · ${d.n} models</span>
-         <div class="tip-row"><span>Forward validity</span><strong>${BB.f(d.y)}</strong></div>
-         <div class="tip-row"><span>${xKey === "uniq" ? "Unique signal" : "Novelty at release"}</span><strong>${BB.f(d.x)}</strong></div>
+         <div class="tip-row"><span>Predicts later benchmarks</span><strong>${BB.f(d.y)}</strong></div>
+         <div class="tip-row"><span>${xKey === "uniq" ? "Adds something new" : "New at release"}</span><strong>${BB.f(d.x)}</strong></div>
          ${d.p.bb != null ? `<div class="tip-row"><span>BB score</span><strong>${Math.round(d.p.bb)}</strong></div>` : ""}`, ev))
       .on("mouseleave", function (ev, d) {
         d3.select(this)
@@ -121,7 +121,7 @@
     cv.width = cv.height = Math.round(S * dpr);
     cv.style.width = cv.style.height = S + "px";
     cv.setAttribute("role", "img");
-    cv.setAttribute("aria-label", `Correlations between ${n} benchmarks, ordered so that similar ones sit together`);
+    cv.setAttribute("aria-label", `Ranking match between ${n} benchmarks, ordered so that similar ones sit together`);
     el.appendChild(cv);
     const cx = cv.getContext("2d"), px = cv.width / n;
     const col = d3.scaleLinear().domain([-1, 0, 1]).range([BB.cssVar("--div-neg"), BB.cssVar("--div-mid"), BB.cssVar("--div-pos")]);
@@ -147,7 +147,7 @@
       const v = m.R[order[c[0]]][order[c[1]]];
       BB.showTip(`<b>${name(c[0])}</b> × <b>${name(c[1])}</b>` + (v == null
         ? `<div class="tip-row" style="margin-top:4px"><span>Fewer than 8 shared models</span></div>`
-        : `<div class="tip-row" style="margin-top:4px"><span>Spearman ρ</span><strong>${BB.f(v)}</strong></div>
+        : `<div class="tip-row" style="margin-top:4px"><span>Ranking match</span><strong>${BB.f(v)}</strong></div>
            <div class="tip-row"><span>Shared models</span><strong>${m.N[order[c[0]]][order[c[1]]]}</strong></div>`), ev);
     };
     cv.addEventListener("mousemove", show);
@@ -160,7 +160,7 @@
     sel.value = pick;
     mark(); nearest();
     document.getElementById("heat-legend").innerHTML =
-      `<span>ρ = −1 <span class="grad-bar" aria-hidden="true"></span> +1</span><span>Blank: fewer than 8 shared models</span>`;
+      `<span>Reverse order <span class="grad-bar" aria-hidden="true"></span> Same order</span><span>Blank: fewer than 8 shared models</span>`;
   }
 
   // outline the chosen benchmark's row and column
@@ -175,7 +175,7 @@
     const rows = m.ids.map((id, j) => ({ id, v: m.R[i][j], n: m.N[i][j] })).filter((d, j) => j !== i && d.v != null)
       .sort((a, b) => b.v - a.v).slice(0, BB.phone.matches ? 6 : 12);
     document.getElementById("near").innerHTML = rows.length
-      ? `<table class="mini"><thead><tr><th>Benchmark</th><th class="num">ρ</th><th class="num">Shared models</th></tr></thead><tbody>${rows.map((d) =>
+      ? `<table class="mini"><thead><tr><th>Benchmark</th><th class="num">Match</th><th class="num">Shared models</th></tr></thead><tbody>${rows.map((d) =>
         `<tr><td><a href="${BB.benchUrl(d.id)}">${BB.esc(byId[d.id]?.name || d.id)}</a></td><td class="num">${BB.f(d.v)}</td><td class="num muted">${d.n}</td></tr>`).join("")}</tbody></table>`
       : `<p class="fine muted">No other benchmark shares at least 8 models with it here.</p>`;
   }

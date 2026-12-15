@@ -65,6 +65,6 @@
   <button type="button" class="more" id="more" hidden></button>
 </div>
 
-<p class="caption">The BB score on the rankings table is a weighted average of the six properties, with weights set to 25, 20, 15, 15, 10, 15 percent by default. (These weights can be changed under Weights, and the ranking will update.) Each property is scored from 0 to 100 on a fixed scale. The small range by each score indicates the rankings that the score would land in 90% of the time, if I jitter the weights and the measurements. Definitions are in the <a href="methodology/">methodology</a>.</p>
+<p class="caption">The BB score is an average of the six columns next to it, each scored from 0 to 100, where higher is better. Some columns count more than others, and you can change how much under Weights. The small range by each score is where the benchmark's rank lands 90% of the time when I vary the weights and the measurements. The <a href="methodology/">methodology</a> says how each one is worked out.</p>
 {% endblock %}
 {% block scripts %}<script src="{{ base }}assets/rank.js?v={{ ver }}"></script>{% endblock %}

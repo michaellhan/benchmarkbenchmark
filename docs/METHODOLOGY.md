@@ -43,7 +43,8 @@ constraint, the fit ranked Pythia-70M above GPT-4.
 
 I compare each benchmark with every benchmark that was released at least three months later. I find the Spearman rank
 correlation between the rankings of models, restricted to models present in both benchmarks with at least 8 models in
-common. I adjust for release date before comparing the rankings, because newer models are better at almost everything,
+common. The site calls this number the ranking match. A match of 1 is the same order, 0 is unrelated and −1 is the
+reverse order. I adjust for release date before comparing the rankings, because newer models are better at almost everything,
 so an old benchmark would otherwise look like it predicts a newer one just because both track time. Then I pool all
 the correlation scores across all later benchmarks into a single score, with an error bar. The number I report is the
 release-date-adjusted correlation score, with the raw score displayed alongside it.
@@ -67,9 +68,9 @@ standard errors). The resolution score is the share of pairs separated. I also c
 
 I fit an S-curve to the record of scores over time (with each new model beating all earlier models). The ceiling is
 not 100% because some of the benchmark's answers are wrong. I lower the ceiling by the measured label-error rate
-(MMLU-Redux for MMLU). A benchmark is saturated when the best score is within 5% of the adjusted ceiling. A benchmark
-is near saturation when the curve says that it will reach the ceiling within a year. The arenas are Elo-based
-benchmarks that cannot saturate, because the scores are relative to one another.
+(MMLU-Redux for MMLU). A benchmark is maxed out when the best score is within 5% of the adjusted ceiling. A benchmark
+is nearly maxed out when the curve says that it will reach the ceiling within a year. The arenas are Elo-based
+benchmarks that can't max out, because the scores are relative to one another.
 
 ## Noise
 
@@ -101,13 +102,23 @@ benchmark. The test can't tell whether the inflation is from leakage or targeted
 
 ## The BB score
 
-The BB score combines six components, each on a scale of 0 to 100, with different weightings. Forward validity is
-weighted at 25%, resolution at 20%, headroom at 15%, reliability and contamination resistance each at 15%, and unique
-signal at 10%. Each benchmark must have at least four components, including resolution, to have a BB score. Resolution
-means at least four models ran it in the last 18 months. Benchmarks which the field has stopped running, like ARC-Easy
+The BB score combines six components, each on a scale of 0 to 100, with different weightings. The report and the data
+files use the technical names.
+
+| On the site | In the report | Weight |
+|---|---|---|
+| Predicts later benchmarks | Forward validity | 25% |
+| Separates top models | Resolution | 20% |
+| Room at the top | Headroom | 15% |
+| Low noise | Reliability | 15% |
+| Safe from leaks | Contamination resistance | 15% |
+| Adds something new | Unique signal | 10% |
+
+Each benchmark must have at least four components, including the one for separating top models, to have a BB score.
+That one needs at least four models that came out in the last 18 months. Benchmarks which the field has stopped running, like ARC-Easy
 and BoolQ, are still in the benchmark profile but are not given any rank. Each rank comes with a range from doing
-2,000 runs, jittering the weights and measurements each time. Forward validity and unique signal work against each
-other, so they are plotted as two axes on [the map](../map/).
+2,000 runs, jittering the weights and measurements each time. Predicting later benchmarks and adding something new
+work against each other, so they are plotted as two axes on [the map](../map/).
 
 ## Looking back in time
 
