@@ -53,20 +53,14 @@
     pop = v; BB.pop = v; render();
   });
 
-  const dateSel = document.getElementById("asof");
-  dateSel.innerHTML = idx.snapshots.slice().reverse().map((s, i) =>
-    `<option value="${s}">${i === 0 ? "Now (" + BB.date(s) + ")" : BB.date(s)}</option>`).join("");
-  dateSel.addEventListener("change", async () => {
-    asOf = dateSel.value;
+  BB.dropdown(document.getElementById("asof"), idx.snapshots.slice().reverse().map((d, i) => [d, i === 0 ? `Now (${BB.date(d)})` : BB.date(d)]), asOf, async (v) => {
+    asOf = v;
     if (asOf !== idx.snapshots[idx.snapshots.length - 1] && !history) history = await BB.load("history.json");
     render();
   });
 
   const cats = [...new Set(idx.benchmarks.map((b) => b.category).filter(Boolean))].sort();
-  const catSel = document.getElementById("cat");
-  catSel.innerHTML = `<option value="">All</option>` +
-    cats.map((k) => `<option value="${k}">${BB.CAT_LABEL[k] || k}</option>`).join("");
-  catSel.addEventListener("change", () => { cat = catSel.value; render(); });
+  const catSel = BB.dropdown(document.getElementById("cat"), [["", "All"], ...cats.map((k) => [k, BB.CAT_LABEL[k] || k])], "", (v) => { cat = v; render(); });
 
   const qInput = document.getElementById("q");
   qInput.addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); render(); });
@@ -192,23 +186,18 @@
     `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span class="lg">${tie(col.l)}</span>${col.short ? `<span class="sm">${col.short}</span>` : ""}<span class="arr"></span></span></th>`
   ).join("");
 
-  const msort = document.getElementById("msort");
-  if (msort) {
-    msort.innerHTML = COLS.filter((c) => c.k !== "rank").map((c) => `<option value="${c.k}">${c.l}</option>`).join("");
-    msort.value = sortKey;
-    msort.addEventListener("change", () => {
-      sortKey = msort.value;
-      sortDir = sortKey === "name" || sortKey === "cat" ? 1 : -1;
-      render();
-    });
-  }
+  const msort = BB.dropdown(document.getElementById("msort"), COLS.filter((c) => c.k !== "rank").map((c) => [c.k, c.l]), sortKey, (v) => {
+    sortKey = v;
+    sortDir = sortKey === "name" || sortKey === "cat" ? 1 : -1;
+    render();
+  });
 
   head.addEventListener("click", (e) => {
     const th = e.target.closest("th"); if (!th) return;
     const k = th.dataset.k;
     if (sortKey === k) sortDir *= -1;
     else { sortKey = k; sortDir = k === "name" || k === "rank" || k === "cat" ? 1 : -1; }
-    if (msort && k !== "rank") msort.value = sortKey;
+    if (k !== "rank") msort.value = sortKey;
     render();
   });
 

@@ -104,9 +104,8 @@
   }
 
   // ---------------- clustered matrix: one canvas, so 80,000 cells stay quick and fit any width
-  const sel = document.getElementById("near-sel");
   let pick = "gpqa_diamond";
-  sel.addEventListener("change", () => { pick = sel.value; mark(); nearest(); });
+  const sel = BB.dropdown(document.getElementById("near-sel"), [], pick, (v) => { pick = v; mark(); nearest(); });
   let grid = null;
 
   function heat() {
@@ -155,9 +154,7 @@
     cv.addEventListener("click", (ev) => { const c = at(ev); if (c) { pick = ids[c[0]]; sel.value = pick; mark(); nearest(); show(ev); } });
 
     if (!ids.includes(pick)) pick = ids[0];
-    sel.innerHTML = ids.slice().sort((a, b) => (byId[a]?.name || a).localeCompare(byId[b]?.name || b))
-      .map((id) => `<option value="${BB.esc(id)}">${BB.esc(byId[id]?.name || id)}</option>`).join("");
-    sel.value = pick;
+    sel.setOptions(ids.map((id) => [id, byId[id]?.name || id]).sort((a, b) => a[1].localeCompare(b[1])), pick);
     mark(); nearest();
     document.getElementById("heat-legend").innerHTML =
       `<span>Reverse order <span class="grad-bar" aria-hidden="true"></span> Same order</span><span>Blank: fewer than 8 shared models</span>`;

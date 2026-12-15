@@ -100,6 +100,62 @@
         onChange(b.dataset.v);
       });
     },
+    // Themed replacement for <select>. `el` is an empty .dd element; `options` are [value, label] pairs.
+    // Returns an object whose .value can be read and set (setting it doesn't call onChange), like a select.
+    dropdown(el, options, value, onChange) {
+      const id = el.id, lab = el.dataset.label;
+      el.innerHTML = `<button type="button" class="dd-btn" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${lab} ${id}-btn"><span></span>${ICONS.chev}</button>
+        <div class="dd-pop" id="${id}-pop" role="listbox" tabindex="-1" aria-labelledby="${lab}" hidden></div>`;
+      const [btn, pop] = el.children;
+      let i = 0, typed = "", typedAt = 0;
+      const label = () => { btn.firstElementChild.textContent = (options.find(([v]) => v === value) || options[0] || ["", ""])[1]; };
+      const mark = (scroll) => {
+        [...pop.children].forEach((o, j) => o.classList.toggle("at", j === i));
+        pop.setAttribute("aria-activedescendant", `${id}-o${i}`);
+        if (scroll && pop.children[i]) pop.children[i].scrollIntoView({ block: "nearest" });
+      };
+      const close = (refocus) => {
+        if (pop.hidden) return;
+        pop.hidden = true; btn.setAttribute("aria-expanded", "false");
+        if (refocus) btn.focus();
+      };
+      const open = () => {
+        i = Math.max(0, options.findIndex(([v]) => v === value));
+        pop.innerHTML = options.map(([v, l], j) => `<div class="dd-opt" role="option" id="${id}-o${j}" data-i="${j}" aria-selected="${v === value}"><span>${BB.esc(l)}</span>${v === value ? ICONS.check : ""}</div>`).join("");
+        pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+        pop.classList.remove("up", "end");
+        const r = btn.getBoundingClientRect(), h = pop.offsetHeight + 12;
+        pop.classList.toggle("up", r.bottom + h > innerHeight && r.top > h);
+        pop.classList.toggle("end", r.left + pop.offsetWidth > document.documentElement.clientWidth - 8);
+        pop.focus({ preventScroll: true });
+        pop.scrollTop = pop.children[i] ? pop.children[i].offsetTop - pop.clientHeight / 2 + 18 : 0;
+        mark();
+      };
+      const pick = () => { const v = options[i][0], changed = v !== value; value = v; label(); close(true); if (changed) onChange(v); };
+      btn.addEventListener("click", () => (pop.hidden ? open() : close()));
+      btn.addEventListener("keydown", (e) => { if (/^Arrow(Down|Up)$/.test(e.key) && pop.hidden) { e.preventDefault(); open(); } });
+      pop.addEventListener("click", (e) => { const o = e.target.closest(".dd-opt"); if (o) { i = +o.dataset.i; pick(); } });
+      pop.addEventListener("pointermove", (e) => { const o = e.target.closest(".dd-opt"); if (o && +o.dataset.i !== i) { i = +o.dataset.i; mark(); } });
+      pop.addEventListener("keydown", (e) => {
+        const n = options.length, go = { ArrowDown: Math.min(n - 1, i + 1), ArrowUp: Math.max(0, i - 1), PageDown: Math.min(n - 1, i + 7), PageUp: Math.max(0, i - 7), Home: 0, End: n - 1 }[e.key];
+        if (go != null) { e.preventDefault(); i = go; mark(true); return; }
+        if (e.key === "Enter" || (e.key === " " && Date.now() - typedAt > 700)) { e.preventDefault(); pick(); return; }
+        if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+        if (e.key.length !== 1 || e.metaKey || e.ctrlKey || e.altKey) return;
+        e.preventDefault(); // type a few letters to jump
+        typed = (Date.now() - typedAt > 700 ? "" : typed) + e.key.toLowerCase(); typedAt = Date.now();
+        const hit = options.findIndex(([, l]) => l.toLowerCase().startsWith(typed));
+        if (hit >= 0) { i = hit; mark(true); }
+      });
+      document.addEventListener("pointerdown", (e) => { if (!el.contains(e.target)) close(); });
+      el.addEventListener("focusout", (e) => { if (e.relatedTarget && !el.contains(e.relatedTarget)) close(); });
+      label();
+      return {
+        get value() { return value; },
+        set value(v) { value = v; label(); },
+        setOptions(o, v) { options = o; value = v; close(); label(); },
+      };
+    },
     symbol(shape, size = 64) {
       const t = { circle: d3.symbolCircle, square: d3.symbolSquare, triangle: d3.symbolTriangle, diamond: d3.symbolDiamond, cross: d3.symbolCross }[shape] || d3.symbolCircle;
       return d3.symbol(t, size)();
