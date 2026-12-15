@@ -13,12 +13,14 @@
     arrowDown: `<svg class="sort-ic" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5 5 6.5l2.5-3"/></svg>`,
     sortIdle: `<svg class="sort-ic idle" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4 5 2l2 2M3 6l2 2 2-2"/></svg>`,
     chevronRight: `<svg class="ic" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>`,
+    chev: `<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5l4-4"/></svg>`,
     external: `<svg class="ic" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H3.5v9h9v-3M9.5 2.5h4v4M13.5 2.5 7 9"/></svg>`,
   };
 
   const BB = (window.BB = {
     base: BASE,
     icons: ICONS,
+    phone: matchMedia("(max-width: 760px)"), // keep in step with the phone breakpoint in bb.css
     load(name) {
       if (!cache[name]) cache[name] = fetch(`${BASE}data/${name}?v=${VER}`).then((r) => {
         if (!r.ok) throw new Error(`${name}: ${r.status}`);
@@ -43,7 +45,7 @@
       long_context: "Long context", multimodal: "Multimodal", safety: "Safety", instruction_following: "Instruction following",
       preference: "Preference", multilingual: "Multilingual", other: "Other" },
     // ----- formatting
-    f(v, d = 2) { return v == null || Number.isNaN(v) ? "–" : (+v).toFixed(d); },
+    f(v, d = 2) { return v == null || Number.isNaN(v) ? "–" : (+v).toFixed(d).replace("-", "−"); },
     pct(v, d = 0) { return v == null ? "–" : (100 * v).toFixed(d) + "%"; },
     pts(v, d = 1) { return v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(100 * v).toFixed(d); },
     yr(s) { return s ? s.slice(0, 4) : "–"; },
@@ -104,10 +106,18 @@
     timeAxis(x, W) {
       const [a, b] = x.domain(), yrs = (b - a) / 3.15576e10;
       const ax = d3.axisBottom(x);
-      if (yrs > 2.5) return ax.ticks(d3.utcYear.every(yrs > 9 ? 2 : 1)).tickFormat(d3.utcFormat("%Y"));
-      return ax.ticks(Math.max(3, Math.floor(W / 90))).tickFormat(d3.utcFormat("%b %Y"));
+      if (yrs > 2.5) return ax.ticks(d3.utcYear.every(Math.ceil((yrs * 44) / W))).tickFormat(d3.utcFormat("%Y"));
+      return ax.ticks(Math.max(3, Math.floor(W / 100))).tickFormat(d3.utcFormat("%b %Y"));
     },
-    width(el) { return Math.max(280, el.clientWidth || el.parentNode.clientWidth || 600); },
+    // ----- shorten a label to fit `px` at roughly `ch` px per character
+    fit(s, px, ch = 6.1) { const n = Math.max(6, Math.floor(px / ch)); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; },
+    textWidth(s, font) { const c = (BB.ruler ||= document.createElement("canvas").getContext("2d")); c.font = font; return c.measureText(s).width; },
+    // redraw charts only when the width really changes (phones fire resize while scrolling)
+    onResize(fn) {
+      let w = innerWidth, t;
+      addEventListener("resize", () => { if (innerWidth === w) return; clearTimeout(t); t = setTimeout(() => { w = innerWidth; fn(); }, 150); });
+    },
+    width(el) { return Math.max(240, el.clientWidth || el.parentNode.clientWidth || 600); },
     cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); },
   });
 
@@ -116,6 +126,9 @@
     u.searchParams.set(k, v);
     history.replaceState(null, "", u);
   }
+
+  // a tapped tooltip closes on the next scroll
+  addEventListener("scroll", () => BB.hideTip(), { passive: true });
 
   // theme toggle
   const tbtn = document.getElementById("theme");
@@ -135,7 +148,7 @@
     article.querySelectorAll("table").forEach((tbl) => {
       if (tbl.parentElement && tbl.parentElement.classList.contains("prose-table-wrap")) return;
       const w = document.createElement("div");
-      w.className = "prose-table-wrap";
+      w.className = "prose-table-wrap" + (tbl.querySelectorAll("thead th").length === 2 ? " two" : "");
       tbl.parentNode.insertBefore(w, tbl);
       w.appendChild(tbl);
     });
@@ -155,7 +168,7 @@
       pre.style.position = "relative";
       pre.appendChild(btn);
     });
-    const toc = document.querySelector(".toc");
+    const toc = document.querySelector("nav.toc");
     if (toc) {
       const links = [...toc.querySelectorAll("a[href^='#']")];
       const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);

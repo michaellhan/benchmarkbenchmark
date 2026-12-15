@@ -10,21 +10,24 @@
   <div class="phead-main">
     <h1>{{ b.name }}</h1>
     <div class="meta" id="meta"></div>
-    <div class="controls" style="margin:16px 0 0"><div id="pop"></div></div>
+    <div id="pop"></div>
   </div>
   <div class="scorebox" id="scorebox"></div>
 </div>
 
 <div class="comps" id="comps"></div>
 
-<div class="panel">
-  <h2 class="ph">Scores over time</h2>
-  <div class="legend" id="time-legend"></div>
-  <div class="chart" id="time"></div>
-  <p class="caption">One dot per model, at its release date. The step line is the best score so far, and the dashed line (when there is one) is a logistic fit to the record scores, projected out to 95% of the ceiling.</p>
+<div class="duo">
+  <div class="panel">
+    <h2 class="ph">Scores over time</h2>
+    <div class="legend" id="time-legend"></div>
+    <div class="chart" id="time"></div>
+    <p class="caption">One dot per model, at its release date. The step line is the best score so far, and the dashed line (when there is one) is a logistic fit to the record scores, projected out to 95% of the ceiling.</p>
+  </div>
+  <div class="panel"><h2 class="ph">Top models in this population</h2><div id="top"></div></div>
 </div>
 
-<div class="grid2">
+<div class="flow">
   <div class="panel">
     <h2 class="ph">How well it predicts later benchmarks</h2>
     <div class="legend" id="fwd-legend"></div>
@@ -33,25 +36,16 @@
   </div>
   <div class="panel">
     <h2 class="ph">How new it was at release</h2>
-    <div class="note" id="novelty"></div>
-    <h2 class="ph">Nearest and farthest benchmarks</h2>
-    <div id="nb"></div>
+    <p class="fine" id="novelty" style="margin:0"></p>
   </div>
-</div>
-
-<div class="grid2">
+  <div class="panel"><h2 class="ph">Nearest and farthest benchmarks</h2><div id="nb"></div></div>
   <div class="panel"><h2 class="ph">Contamination</h2><div id="cont"></div></div>
   <div class="panel"><h2 class="ph">Who reports it, and how well they agree</h2><div id="xsrc"></div></div>
-</div>
-
-<div class="grid2">
-  <div class="panel"><h2 class="ph">Top models in this population</h2><div id="top"></div></div>
+  <div class="panel"><h2 class="ph">BB score over time</h2><div class="chart" id="hist"></div></div>
   <div class="panel">
-    <h2 class="ph">BB score over time</h2>
-    <div class="chart" id="hist"></div>
     <h2 class="ph">About the benchmark</h2>
     <div class="kv" id="kv"></div>
-    <p style="margin-top:14px;font-size:13px"><a id="dl" href="#">Download this profile (JSON)</a></p>
+    <p class="fine" style="margin:14px 0 0"><a id="dl" href="#">Download this profile (JSON)</a></p>
   </div>
 </div>
 {% endblock %}

@@ -20,14 +20,20 @@
 
   // static header pills
   const grp = BB.group(meta.category);
-  const pills = [
-    `<span class="meta-pill"><span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span>${BB.esc(BB.CAT_LABEL[meta.category] || meta.category || "Other")}</span>`,
-    meta.release_date ? `<span class="meta-pill">Released ${BB.date(meta.release_date)}</span>` : null,
-    meta.n_items ? `<span class="meta-pill num">${(+meta.n_items).toLocaleString()} items</span>` : null,
-    meta.answer_format ? `<span class="meta-pill">${BB.esc(meta.answer_format.replace(/_/g, " "))}</span>` : null,
-    meta.paper_url ? `<span class="meta-pill"><a href="${BB.esc(meta.paper_url)}" rel="noopener" target="_blank">Paper ${BB.icons.external}</a></span>` : null,
+  const fmt = (f) => {
+    if (!f || f === "other") return null;
+    const mc = /^mc(\d+)$/.exec(f);
+    return mc ? `${mc[1]}-way multiple choice` : ({ exact: "exact match", code_exec: "code execution", llm_judge: "LLM judge",
+      human_pref: "human preference", agentic_env: "agentic environment" }[f] || f.replace(/_/g, " "));
+  };
+  const facts = [
+    `<span><span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span>${BB.esc(BB.CAT_LABEL[meta.category] || meta.category || "Other")}</span>`,
+    meta.release_date ? `<span>${BB.date(meta.release_date)}</span>` : null,
+    meta.n_items ? `<span class="num">${(+meta.n_items).toLocaleString()} items</span>` : null,
+    fmt(meta.answer_format) ? `<span>${BB.esc(fmt(meta.answer_format))}</span>` : null,
+    meta.paper_url ? `<span><a href="${BB.esc(meta.paper_url)}" rel="noopener" target="_blank">Paper ${BB.icons.external}</a></span>` : null,
   ].filter(Boolean);
-  document.getElementById("meta").innerHTML = pills.join("");
+  document.getElementById("meta").innerHTML = facts.join("");
 
   function inPop(s) { return pop === "all" || (pop === "frontier" ? s.frontier : s.open); }
 
@@ -38,13 +44,13 @@
     // score box
     const nRanked = idx.benchmarks.filter((b) => b.pops[pop] && b.pops[pop].bb != null).length;
     document.getElementById("scorebox").innerHTML = m.bb_score == null
-      ? `<div class="l">BB score · ${BB.POP_LABEL[pop]}</div>
-         <div class="score-row"><span class="v na">–</span></div>
-         <div class="rank-meta">Insufficient data (needs 4 of 6 properties)</div>`
-      : `<div class="l">BB score · ${BB.POP_LABEL[pop]}</div>
-         <div class="score-row"><span class="v">${Math.round(m.bb_score)}</span><span class="of">/ 100</span></div>
+      ? `<div class="v na">–</div>
+         <div><div class="l"><b>No BB score</b> for ${BB.POP_LABEL[pop].toLowerCase()}${pop === "all" ? "" : " models"}</div>
+         <div class="l">Needs 4 of the 6 properties</div></div>`
+      : `<div class="v">${Math.round(m.bb_score)}</div>
+         <div><div class="l"><b>BB score</b> out of 100</div>
          ${BB.meter(m.bb_score / 100, "primary")}
-         <div class="rank-meta">Rank <strong>#${m.rank}</strong> of ${nRanked}${m.rank_range ? ` <span class="muted" title="90% range under weight and measurement uncertainty">(90% CI: ${m.rank_range[0]}–${m.rank_range[1]})</span>` : ""}</div>`;
+         <div class="l">Rank <b>${m.rank}</b> of ${nRanked}${m.rank_range ? ` <span title="90% range under weight and measurement uncertainty">(90% range ${m.rank_range[0]}–${m.rank_range[1]})</span>` : ""}</div></div>`;
 
     // component cards
     const pv = (m.predictive || {});
@@ -72,7 +78,7 @@
       card("Reliability", comp.reliability,
         it.split_half != null ? `Split-half ${BB.f(it.split_half)} over ${it.items} items × ${it.item_models} models; ${BB.pct(it.frac_items_low_discrimination)} of items barely discriminate` : r.sampling_reliability != null ? `Sampling reliability from item count (SNR ${BB.f(r.snr, 1)})` : "No item count or standard errors"),
       card("Unique signal", comp.unique,
-        u.r2_oos != null ? `Other benchmarks predict ${BB.pct(Math.max(0, u.r2_oos))} of its variance out of sample (noise ceiling ${BB.pct(u.latent_reliability)})` : "Not estimable"),
+        u.r2_oos != null ? `Other benchmarks predict ${BB.pct(Math.max(0, u.r2_oos))} of its variance out of sample${u.latent_reliability == null ? "" : ` (noise ceiling ${BB.pct(u.latent_reliability)})`}` : "Not estimable"),
       card("Contamination resistance", comp.contamination,
         ct.basis && ct.basis.length ? `Based on: ${ct.basis.join(", ")}` : "No design or evidence data"),
     ].join("");
@@ -92,7 +98,7 @@
     el.innerHTML = "";
     const pts = scores.filter((d) => d.rel && d.v != null);
     if (!pts.length) { el.innerHTML = `<p class="muted">No dated scores.</p>`; return; }
-    const W = BB.width(el), H = 330, mg = { l: 48, r: 16, t: 12, b: 30 };
+    const W = BB.width(el), H = W < 520 ? 280 : 400, mg = { l: 42, r: 12, t: 10, b: 26 };
     const x = d3.scaleUtc().domain(d3.extent(pts, (d) => d.rel)).nice().range([mg.l, W - mg.r]);
     const sat = m.saturation || {};
     let xmax = x.domain()[1];
@@ -171,8 +177,8 @@
     el.innerHTML = "";
     const h = prof.history[pop] || {};
     const pts = Object.entries(h).filter(([, v]) => v && v.bb != null).map(([d, v]) => ({ d: new Date(d + "T00:00:00Z"), v: v.bb }));
-    if (pts.length < 2) { el.innerHTML = `<p class="muted" style="font-size:13px">Not enough history for this population.</p>`; return; }
-    const W = BB.width(el), H = 200, mg = { l: 36, r: 12, t: 10, b: 28 };
+    if (pts.length < 2) { el.innerHTML = `<p class="fine muted" style="margin:0">Not enough history for this population.</p>`; return; }
+    const W = BB.width(el), H = 190, mg = { l: 32, r: 12, t: 8, b: 26 };
     const x = d3.scaleUtc().domain(d3.extent(pts, (d) => d.d)).range([mg.l, W - mg.r]);
     const y = d3.scaleLinear().domain([0, 100]).range([H - mg.b, mg.t]);
     const svg = d3.select(el).append("svg").attr("width", W).attr("height", H);
@@ -196,20 +202,22 @@
     el.innerHTML = "";
     const rows = (prof.forward[pop] || []).map((r) => ({ t: r[0], n: r[1], rho: r[2], rp: r[3], lag: r[4] })).sort((a, b) => b.rho - a.rho);
     if (!rows.length) {
-      el.innerHTML = `<p class="muted" style="font-size:13.5px">No later-released benchmark shares at least 8 models with it in this population.</p>`;
+      el.innerHTML = `<p class="fine muted" style="margin:0">No later-released benchmark shares at least 8 models with it in this population.</p>`;
+      document.getElementById("fwd-legend").innerHTML = "";
     } else {
-      const show = rows.slice(0, 30);
-      const W = BB.width(el), rowH = 22, mg = { l: Math.min(200, W * 0.42), r: 54, t: 24, b: 8 };
+      const W = BB.width(el), narrow = W < 460;
+      const show = rows.slice(0, narrow ? 15 : 30);
+      const rowH = 22, mg = { l: narrow ? Math.round(W * 0.42) : 200, r: 44, t: 24, b: 4 };
       const H = mg.t + mg.b + show.length * rowH;
       const x = d3.scaleLinear().domain([Math.min(-0.2, d3.min(show, (d) => Math.min(d.rho, d.rp ?? 1))), 1]).range([mg.l, W - mg.r]);
       const svg = d3.select(el).append("svg").attr("width", W).attr("height", H);
-      svg.append("g").attr("class", "grid").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(5).tickSize(-(H - mg.t)).tickFormat(""));
-      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(5));
+      svg.append("g").attr("class", "grid").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5).tickSize(-(H - mg.t)).tickFormat(""));
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5));
       svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", mg.t - 6).attr("y2", H).attr("stroke", "var(--axis)");
       const g = svg.selectAll("g.r").data(show).join("g").attr("transform", (d, i) => `translate(0,${mg.t + i * rowH + rowH / 2})`).style("cursor", "pointer");
       const bg = g.append("rect").attr("x", 0).attr("y", -rowH / 2).attr("width", W).attr("height", rowH).attr("rx", 4).attr("fill", "transparent");
       g.append("text").attr("x", mg.l - 10).attr("dy", "0.32em").attr("text-anchor", "end").style("fill", "var(--ink)")
-        .text((d) => (nm(d.t).length > 28 ? nm(d.t).slice(0, 27) + "…" : nm(d.t)));
+        .text((d) => BB.fit(nm(d.t), mg.l - 12));
       g.append("line").attr("x1", (d) => x(Math.min(d.rho, d.rp ?? d.rho))).attr("x2", (d) => x(Math.max(d.rho, d.rp ?? d.rho))).attr("stroke", "var(--axis)").attr("stroke-width", 2);
       g.append("circle").attr("cx", (d) => x(d.rho)).attr("r", 4.5).attr("fill", "var(--s1)");
       g.filter((d) => d.rp != null).append("circle").attr("cx", (d) => x(d.rp)).attr("r", 4.5).attr("fill", "var(--surface)").attr("stroke", "var(--s2)").attr("stroke-width", 2);
@@ -236,10 +244,10 @@
   function neighbors() {
     const el = document.getElementById("nb");
     const nb = (prof.neighbors || []).find((x) => x.pop === pop);
-    if (!nb) { el.innerHTML = `<p class="muted" style="font-size:13.5px">Not enough overlap.</p>`; return; }
+    if (!nb) { el.innerHTML = `<p class="fine muted">Not enough overlap.</p>`; return; }
     const row = (r) => `<tr><td><a href="${BB.benchUrl(r[0])}">${BB.esc(nm(r[0]))}</a></td><td class="num">${BB.f(r[1])}</td><td class="num muted">${r[2]}</td></tr>`;
-    el.innerHTML = `<table class="mini"><thead><tr><th>Most similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.nearest.map(row).join("")}</tbody></table>
-      <table class="mini" style="margin-top:14px"><thead><tr><th>Least similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.farthest.slice().reverse().map(row).join("")}</tbody></table>`;
+    el.innerHTML = `<div class="pair"><table class="mini"><thead><tr><th>Most similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.nearest.map(row).join("")}</tbody></table>
+      <table class="mini"><thead><tr><th>Least similar</th><th class="num">ρ</th><th class="num">n</th></tr></thead><tbody>${nb.farthest.slice().reverse().map(row).join("")}</tbody></table></div>`;
   }
 
   function contamination(m) {
@@ -254,37 +262,47 @@
       contamination_checks: "Authors report a contamination analysis",
     };
     if (d) {
-      h += `<h3 style="margin-top:4px">Design rubric <span class="muted" style="font-weight:400;font-size:13px">(rubric, not a measurement)</span></h3><div class="check-list">` +
+      h += `<h3 style="margin-top:4px">Design rubric <span class="muted" style="font-weight:400;font-size:13px">(not a measurement)</span></h3><div class="check-list">` +
         Object.keys(LAB).map((k) => k in d.parts
           ? `<div class="check"><span class="${d.parts[k] ? "y" : "n"}">${d.parts[k] ? BB.icons.check : BB.icons.cross}</span><span>${LAB[k]}</span></div>`
           : `<div class="check"><span class="u">${BB.icons.unknown}</span><span class="muted">${LAB[k]}: unknown</span></div>`).join("") + `</div>`;
     }
     const lit = ct.literature;
-    if (lit && lit.mean_gap != null) h += `<h3>Measured inflation in the literature</h3><p>Original items score <b>${BB.pts(lit.mean_gap)} points</b> higher than clean or rewritten items on average (${lit.n} measurement${lit.n === 1 ? "" : "s"}; max ${BB.pts(lit.max_gap)}).</p>`;
+    if (lit && lit.mean_gap != null) h += `<h3>Measured inflation in the literature</h3><p class="fine">Original items score <b>${BB.pts(lit.mean_gap)} points</b> higher than clean or rewritten items on average (${lit.n} measurement${lit.n === 1 ? "" : "s"}; max ${BB.pts(lit.max_gap)}).</p>`;
     const ov = ct.overperformance;
-    if (ov) h += `<h3>Post-release overperformance</h3><p>Models trained after this benchmark was public score <b>${ov.diff_sd >= 0 ? "+" : "−"}${Math.abs(ov.diff_sd).toFixed(2)} SD</b> [${BB.f(ov.lo)}, ${BB.f(ov.hi)}] relative to what their other benchmarks predict, compared with models trained before it existed (${ov.n_exposed} vs ${ov.n_unexposed} models, p = ${ov.p < 0.001 ? "<0.001" : BB.f(ov.p, 3)}).</p>`;
+    if (ov) h += `<h3>Post-release overperformance</h3><p class="fine">Models trained after this benchmark was public score <b>${ov.diff_sd >= 0 ? "+" : "−"}${Math.abs(ov.diff_sd).toFixed(2)} SD</b> [${BB.f(ov.lo)}, ${BB.f(ov.hi)}] relative to what their other benchmarks predict, compared with models trained before it existed (${ov.n_exposed} vs ${ov.n_unexposed} models, p = ${ov.p < 0.001 ? "<0.001" : BB.f(ov.p, 3)}).</p>`;
     const ev = prof.contamination_evidence || [];
-    if (ev.length) h += `<table class="mini"><thead><tr><th>Evidence</th><th>Model</th><th class="num">Original</th><th class="num">Clean</th><th>Source</th></tr></thead><tbody>${ev.slice(0, 25).map((e) =>
-      `<tr><td>${BB.esc((e.evidence_type || "").replace(/_/g, " "))}</td><td>${BB.esc(e.model || "")}</td><td class="num">${BB.esc(e.value_original ?? "")}</td><td class="num">${BB.esc(e.value_clean ?? "")}</td><td>${e.source_url ? `<a href="${BB.esc(e.source_url)}" rel="noopener" target="_blank">link</a>` : ""}</td></tr>`).join("")}</tbody></table>`;
-    el.innerHTML = h || `<p class="muted" style="font-size:13.5px">No contamination information.</p>`;
+    if (ev.length) {
+      const val = (k) => ev.some((e) => e[k] != null && e[k] !== "");
+      const o = val("value_original"), c = val("value_clean");
+      const lim = 10;
+      h += `<h3>Evidence</h3><div class="scroll-x"><table class="mini"><thead><tr><th>Type</th><th>Model</th>${o ? `<th class="num">Original</th>` : ""}${c ? `<th class="num">Clean</th>` : ""}<th class="num">Source</th></tr></thead><tbody>${ev.slice(0, lim).map((e) =>
+        `<tr><td>${BB.esc((e.evidence_type || "").replace(/_/g, " "))}</td><td>${BB.esc(e.model || "")}</td>${o ? `<td class="num">${BB.esc(e.value_original ?? "")}</td>` : ""}${c ? `<td class="num">${BB.esc(e.value_clean ?? "")}</td>` : ""}<td class="num">${e.source_url ? `<a href="${BB.esc(e.source_url)}" rel="noopener" target="_blank" aria-label="Source">${BB.icons.external}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>` +
+        (ev.length > lim ? `<p class="fine muted" style="margin:8px 0 0">First ${lim} of ${ev.length}. The rest are in the JSON file.</p>` : "");
+    }
+    el.innerHTML = h || `<p class="fine muted">No contamination information.</p>`;
   }
 
   function crossSource(m) {
     const el = document.getElementById("xsrc");
     const x = m.cross_source || {};
     let h = "";
-    if (x.vendor_gap != null) h += `<p>On ${x.vendor_pairs} models scored by both their developer and an independent evaluator, developer-reported numbers are <b>${BB.pts(x.vendor_gap)} points</b> (± ${(196 * x.vendor_gap_se).toFixed(1)}) ${x.vendor_gap >= 0 ? "higher" : "lower"}; rank agreement ρ = ${BB.f(x.vendor_rank_agreement)}.</p>`;
-    if (x.source_rank_agreement != null) h += `<p>Independent evaluators agree on model ranking with ρ = ${BB.f(x.source_rank_agreement)} (mean absolute difference ${isFrac ? (100 * x.source_mean_abs_diff).toFixed(1) + " pts" : BB.f(x.source_mean_abs_diff, 1)}, ${x.source_pairs} paired scores).</p>`;
-    h += `<table class="mini"><thead><tr><th>Source</th><th class="num">Scores</th><th>Developer-reported</th></tr></thead><tbody>${prof.sources.map((s) =>
-      `<tr><td>${BB.esc(s.source)}</td><td class="num">${s.n}</td><td>${s.vendor ? "some" : "no"}</td></tr>`).join("")}</tbody></table>`;
+    if (x.vendor_gap != null) h += `<p class="fine">On ${x.vendor_pairs} models scored by both their developer and an independent evaluator, developer-reported numbers are <b>${BB.pts(x.vendor_gap)} points</b> (± ${(196 * x.vendor_gap_se).toFixed(1)}) ${x.vendor_gap >= 0 ? "higher" : "lower"}; rank agreement ρ = ${BB.f(x.vendor_rank_agreement)}.</p>`;
+    if (x.source_rank_agreement != null) h += `<p class="fine">Independent evaluators agree on model ranking with ρ = ${BB.f(x.source_rank_agreement)} (mean absolute difference ${isFrac ? (100 * x.source_mean_abs_diff).toFixed(1) + " pts" : BB.f(x.source_mean_abs_diff, 1)}, ${x.source_pairs} paired scores).</p>`;
+    const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul class="srcs">${rows.sort((a, b) => b.n - a.n).map((s) =>
+      `<li><span title="${BB.esc(s.source)}">${BB.esc(s.source.replace(/^vendor_/, ""))}</span><b>${s.n.toLocaleString()}</b></li>`).join("")}</ul>` : "";
+    h += list("Scores from independent sources", prof.sources.filter((s) => !s.vendor)) +
+      list("Scores from developers' own reports", prof.sources.filter((s) => s.vendor));
     el.innerHTML = h;
   }
 
   function topModels() {
     const el = document.getElementById("top");
-    const rows = scores.filter(inPop).filter((d) => d.v != null).sort((a, b) => b.v - a.v).slice(0, 15);
-    el.innerHTML = `<table class="mini"><thead><tr><th>Model</th><th>Developer</th><th>Released</th><th class="num">Score</th></tr></thead><tbody>${rows.map((d) =>
-      `<tr><td style="font-weight:500">${BB.esc(d.name)}</td><td class="muted">${BB.esc(d.org || "")}</td><td class="muted num">${d.rel ? BB.date(d.rel.toISOString().slice(0, 10)) : "–"}</td><td class="num">${fmtV(d.v)}${d.se ? ` <span class="muted">± ${isFrac ? (196 * d.se).toFixed(1) : BB.f(1.96 * d.se, 0)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
+    const rows = scores.filter(inPop).filter((d) => d.v != null).sort((a, b) => b.v - a.v).slice(0, BB.phone.matches ? 10 : 14);
+    if (!rows.length) { el.innerHTML = `<p class="fine muted">No scores in this population.</p>`; return; }
+    const day = (d) => (d.rel ? BB.date(d.rel.toISOString().slice(0, 10)) : "–");
+    el.innerHTML = `<table class="mini"><thead><tr><th>Model</th><th class="opt">Developer</th><th class="opt">Released</th><th class="num">Score</th></tr></thead><tbody>${rows.map((d) =>
+      `<tr><td style="font-weight:500">${BB.esc(d.name)}<span class="sub">${BB.esc(d.org || "Unknown developer")} · ${day(d)}</span></td><td class="muted opt">${BB.esc(d.org || "")}</td><td class="muted date opt">${day(d)}</td><td class="num">${fmtV(d.v)}${d.se ? ` <span class="muted">± ${isFrac ? (196 * d.se).toFixed(1) : BB.f(1.96 * d.se, 0)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
   }
 
   // metadata
@@ -293,7 +311,7 @@
     ["Category", BB.CAT_LABEL[meta.category] || meta.category],
     ["Released", meta.release_date ? BB.date(meta.release_date) : null],
     ["Test items", meta.n_items ? (+meta.n_items).toLocaleString() : null],
-    ["Answer format", meta.answer_format ? meta.answer_format.replace(/_/g, " ") : null],
+    ["Answer format", fmt(meta.answer_format)],
     ["Chance level", meta.chance != null ? BB.pct(meta.chance) : null],
     ["Human baseline", meta.human_baseline],
     ["Label error rate (est.)", meta.label_error != null ? BB.pct(meta.label_error, 1) + (meta.label_error_source ? ` (<a href="${BB.esc(meta.label_error_source)}" rel="noopener" target="_blank">source</a>)` : "") : null],
@@ -306,6 +324,6 @@
   document.getElementById("dl").href = `${BB.base}data/bench/${id}.json`;
 
   draw();
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  BB.onResize(draw);
   addEventListener("bb-theme", draw);
 })();

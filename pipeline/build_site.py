@@ -153,16 +153,16 @@ def main():
              page="bench", bench=bid, b=b)
     meth = ROOT / "docs" / "METHODOLOGY.md"
     if meth.exists():
-        html, toc = md_with_math(meth.read_text())
+        txt = meth.read_text()
+        html, toc = md_with_math(txt)
         page("prose.html", "methodology/index.html", title="Methodology · BenchmarkBenchmark", description=desc, page="method",
-             body=html, toc=toc, katex=True)
+             body=html, toc=toc, katex="$$" in txt or "\\(" in txt)
     dl = ROOT / "docs" / "DATA.md"
     if dl.exists():
         txt = dl.read_text()
-        src = "\n".join(f"| `{k}` | {v:,} |" for k, v in idx["sources"].items())
-        txt = txt.replace("{{SOURCES}}", "| Source | Scores |\n|---|---|\n" + src)
-        html, _ = md_with_math(txt)
-        page("prose.html", "downloads/index.html", title="Data · BenchmarkBenchmark", description=desc, page="downloads", body=html, toc=None)
+        src = "".join(f'<li><code title="{k}">{k}</code><b>{v:,}</b></li>' for k, v in idx["sources"].items())
+        html, toc = md_with_math(txt.replace("{{SOURCES}}", f'<ul class="srcs">{src}</ul>'))
+        page("prose.html", "downloads/index.html", title="Data · BenchmarkBenchmark", description=desc, page="downloads", body=html, toc=toc)
     pdf = ROOT / "report" / "report.pdf"
     if pdf.exists():
         shutil.copy(pdf, out / "report.pdf")

@@ -4,12 +4,12 @@
   const COMPS = idx.components;
   const DEF_W = Object.fromEntries(COMPS.map((c) => [c.key, c.weight]));
   const SHORT_LABEL = {
-    predictive: "Forward val.",
-    resolution: "Resolution",
-    headroom: "Headroom",
-    reliability: "Reliability",
-    unique: "Unique sig.",
-    contamination: "Contam. res.",
+    predictive: "Forward",
+    resolution: "Resol.",
+    headroom: "Room",
+    reliability: "Reliab.",
+    unique: "Unique",
+    contamination: "Contam.",
   };
   const PRESETS = [
     { key: "default", label: "Default", w: { ...DEF_W } },
@@ -21,22 +21,31 @@
   let W = { ...DEF_W };
   let pop = idx.pop_sizes[BB.pop] ? BB.pop : "frontier";
   let asOf = idx.snapshots[idx.snapshots.length - 1];
-  let sortKey = "bb", sortDir = -1, q = "", cat = "", showAll = false;
+  let sortKey = "bb", sortDir = -1, q = "", cat = "", showAll = false, expanded = false;
+  const PHONE_ROWS = 25;
   let history = null;
 
   // ---------------- stat strip + findings
   const c = idx.counts;
   document.getElementById("stats").innerHTML = [
-    [c.benchmarks, "benchmarks tracked"],
+    [c.benchmarks, "benchmarks"],
     [c.models.toLocaleString(), "models"],
     [c.scores.toLocaleString(), "scores"],
     [c.sources, "sources"],
-    [BB.date(idx.data_through), "data through"],
-  ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  ].map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join("") + `<span>through <b>${BB.date(idx.data_through)}</b></span>`;
 
+  // Each finding is a <details>: always open on wide screens, a tap-to-open row on phones.
   if (findings && findings.cards) {
-    document.getElementById("findings").innerHTML = findings.cards.map((f, i) =>
-      `<div class="card${i === 0 ? " lead" : ""}"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div><p>${f.text}</p></div>`).join("");
+    const box = document.getElementById("findings");
+    box.innerHTML = findings.cards.map((f, i) =>
+      `<details class="card${i === 0 ? " lead" : ""}"><summary class="card-head"><h2>${BB.esc(f.title)}</h2><div class="big">${BB.esc(f.value)}</div>${BB.icons.chev}</summary><p>${f.text}</p></details>`).join("");
+    const sync = () => box.querySelectorAll("details").forEach((d) => {
+      d.open = !BB.phone.matches;
+      d.firstElementChild.tabIndex = BB.phone.matches ? 0 : -1;
+    });
+    box.addEventListener("click", (e) => { if (!BB.phone.matches && e.target.closest("summary")) e.preventDefault(); });
+    sync();
+    BB.phone.addEventListener("change", sync);
   }
 
   // ---------------- controls
@@ -55,7 +64,7 @@
 
   const cats = [...new Set(idx.benchmarks.map((b) => b.category).filter(Boolean))].sort();
   const catSel = document.getElementById("cat");
-  catSel.innerHTML = `<option value="">All categories</option>` +
+  catSel.innerHTML = `<option value="">All</option>` +
     cats.map((k) => `<option value="${k}">${BB.CAT_LABEL[k] || k}</option>`).join("");
   catSel.addEventListener("change", () => { cat = catSel.value; render(); });
 
@@ -69,6 +78,17 @@
     showAllWrap.classList.toggle("checked", showAll);
     render();
   });
+
+  // phone: the secondary controls sit behind one button
+  const fbtn = document.getElementById("fbtn"), filters = document.getElementById("filters");
+  fbtn.addEventListener("click", () => {
+    const open = filters.classList.toggle("open");
+    fbtn.classList.toggle("active", open);
+    fbtn.setAttribute("aria-expanded", open);
+  });
+  const moreBtn = document.getElementById("more");
+  moreBtn.addEventListener("click", () => { expanded = true; render(); });
+  BB.phone.addEventListener("change", () => render());
 
   // ---------------- weights drawer
   const drawer = document.getElementById("weights");
@@ -151,6 +171,8 @@
   const COLS = [
     { k: "rank", l: "#", cls: "rk" },
     { k: "name", l: "Benchmark", cls: "nm" },
+    { k: "cat", l: "Category", cls: "col-cat" },
+    { k: "rel", l: "Released", cls: "col-rel" },
     { k: "bb", l: "BB score", cls: "col-bb" },
     ...COMPS.map((cp) => ({
       k: "c_" + cp.key,
@@ -161,12 +183,12 @@
       cls: "col-comp",
     })),
     { k: "status", l: "Status", cls: "col-status" },
-    { k: "frontier", l: "Best score", cls: "col-num", title: "Best score by any model in this population" },
-    { k: "n", l: "Models", cls: "col-num" },
+    { k: "frontier", l: "Best score", cls: "col-num col-best", title: "Best score by any model in this population" },
+    { k: "n", l: "Models", cls: "col-num col-models" },
   ];
 
   head.innerHTML = COLS.map((col) =>
-    `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span>${col.l}</span><span class="arr"></span></span></th>`
+    `<th data-k="${col.k}" class="${col.cls || ""}" title="${BB.esc(col.title || "")}"><span class="th-in"><span class="lg">${col.l}</span>${col.short ? `<span class="sm">${col.short}</span>` : ""}<span class="arr"></span></span></th>`
   ).join("");
 
   const msort = document.getElementById("msort");
@@ -175,7 +197,7 @@
     msort.value = sortKey;
     msort.addEventListener("change", () => {
       sortKey = msort.value;
-      sortDir = sortKey === "name" ? 1 : -1;
+      sortDir = sortKey === "name" || sortKey === "cat" ? 1 : -1;
       render();
     });
   }
@@ -184,7 +206,7 @@
     const th = e.target.closest("th"); if (!th) return;
     const k = th.dataset.k;
     if (sortKey === k) sortDir *= -1;
-    else { sortKey = k; sortDir = k === "name" || k === "rank" ? 1 : -1; }
+    else { sortKey = k; sortDir = k === "name" || k === "rank" || k === "cat" ? 1 : -1; }
     if (msort && k !== "rank") msort.value = sortKey;
     render();
   });
@@ -218,6 +240,8 @@
 
     const val = (r) => {
       if (sortKey === "name") return r.b.name.toLowerCase();
+      if (sortKey === "cat") return BB.CAT_LABEL[r.b.category] || "zz";
+      if (sortKey === "rel") return r.b.release_date || "";
       if (sortKey === "rank") return r.rank ?? 1e9;
       if (sortKey === "bb") return r.bb ?? -1;
       if (sortKey.startsWith("c_")) return r.c[sortKey.slice(2)] ?? -1;
@@ -235,8 +259,14 @@
 
     const showRR = isDefault() && asOf === idx.snapshots[idx.snapshots.length - 1];
     const tbody = document.querySelector("#tbl tbody");
+    const total = rows.length;
+    const cut = BB.phone.matches && !expanded && !q && !cat && total > PHONE_ROWS + 5;
+    if (cut) rows = rows.slice(0, PHONE_ROWS);
+    moreBtn.hidden = !cut;
+    moreBtn.textContent = `Show all ${total}`;
+    fbtn.classList.toggle("custom", !!cat || showAll || !isDefault() || !showRR || sortKey !== "bb");
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="${COLS.length}" class="empty-cell muted" style="padding:28px 16px;text-align:center">No benchmarks match the current filters. <button type="button" class="btn" id="clear-filters" style="margin-left:8px;vertical-align:middle">Reset filters</button></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${COLS.length}" class="empty-cell">No benchmarks match the current filters. <button type="button" class="btn" id="clear-filters" style="margin-left:8px;vertical-align:middle">Reset filters</button></td></tr>`;
       const clr = document.getElementById("clear-filters");
       if (clr) clr.addEventListener("click", () => {
         q = ""; cat = ""; qInput.value = ""; catSel.value = ""; render();
@@ -250,23 +280,27 @@
         const rr = showRR && p.rank_range
           ? `<span class="rr" title="90% range of rank under weight and measurement uncertainty">${p.rank_range[0]}–${p.rank_range[1]}</span>`
           : "";
-        return `<tr data-id="${BB.esc(b.bench_id)}" tabindex="0">
+        const dot = `<span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span>`;
+        return `<tr data-id="${BB.esc(b.bench_id)}">
           <td class="rk">${r.rank ?? "–"}</td>
           <td class="nm">
-            <div class="nm-main">${r.rank != null ? `<span class="m-rank">#${r.rank}</span>` : ""}<a href="${BB.benchUrl(b.bench_id)}">${BB.esc(b.name)}</a></div>
-            <div class="nm-meta"><span class="cat-dot" style="background:${grp.color}" aria-hidden="true"></span><span>${BB.esc(catLabel)}</span>${yr ? `<span aria-hidden="true">·</span><span class="yr">${yr}</span>` : ""}</div>
+            <span class="m-rank">${r.rank ?? "–"}</span>
+            <div><a href="${BB.benchUrl(b.bench_id)}" title="${BB.esc(b.name)}">${BB.esc(b.name)}</a>
+            <div class="nm-meta">${dot}<span>${BB.esc(catLabel)}</span>${yr ? `<span aria-hidden="true">·</span><span>${yr}</span>` : ""}${p.status ? `<span class="m-status"><span aria-hidden="true">·</span>${BB.statusHtml(p.status)}</span>` : ""}</div></div>
           </td>
+          <td class="col-cat">${dot}${BB.esc(catLabel)}</td>
+          <td class="col-rel">${yr ?? `<span class="na">–</span>`}</td>
           <td class="col-bb">
             <div class="bbcell">
               <span class="v">${r.bb == null ? `<span class="na">–</span>` : Math.round(r.bb)}</span>
-              ${r.bb == null ? `<span class="na" style="font-size:11.5px">unscored</span>` : BB.meter(r.bb / 100, "primary")}
+              ${r.bb == null ? `<span class="na un">unscored</span>` : BB.meter(r.bb / 100, "primary")}
               ${rr}
             </div>
           </td>
           ${COMPS.map((cp) => {
             const cv = r.c[cp.key];
             const t = BB.tier(cv);
-            return `<td class="col-comp" data-short="${BB.esc(SHORT_LABEL[cp.key] || cp.label)}"><div class="compcell">
+            return `<td class="col-comp"><div class="compcell">
               <span class="v ${cv == null ? "na" : t}">${cv == null ? "–" : Math.round(100 * cv)}</span>
               ${BB.meter(cv, t)}
             </div></td>`;
@@ -278,7 +312,7 @@
       }).join("");
     }
 
-    const showing = (q || cat || showAll) ? `Showing <strong>${rows.length}</strong> of ${nRanked} ranked · ` : `<strong>${nRanked}</strong> ranked · `;
+    const showing = (q || cat || showAll) ? `Showing <strong>${total}</strong> of ${nRanked} ranked · ` : `<strong>${nRanked}</strong> ranked · `;
     document.getElementById("popnote").innerHTML =
       `${showing}${BB.esc(idx.populations[pop])} · <strong>${idx.pop_sizes[pop].toLocaleString()}</strong> models` +
       (asOf !== idx.snapshots[idx.snapshots.length - 1] ? ` · as known on ${BB.date(asOf)}` : "");
@@ -290,12 +324,5 @@
     const tr = e.target.closest("tr[data-id]");
     if (tr) location.href = BB.benchUrl(tr.dataset.id);
   });
-  tbodyEl.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("a, button")) return;
-    const tr = e.target.closest("tr[data-id]");
-    if (tr) { e.preventDefault(); location.href = BB.benchUrl(tr.dataset.id); }
-  });
-
   render();
 })();

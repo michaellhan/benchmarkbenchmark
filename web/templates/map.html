@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block main %}
-<section class="hero">
+<section class="split">
   <h1>The benchmark map</h1>
   <p class="lede">A benchmark that predicts later benchmarks well is mostly just measuring shared general ability, while a benchmark measuring something different (e.g. agentic skill or long-context retrieval) looks less predictive. This page plots those two things against each other. They aren't folded into one number.</p>
 </section>
 
-<div class="controls">
+<div class="toolbar">
   <div id="pop"></div>
-  <span class="ctl-group"><span class="ctl-label">X</span><div id="xk"></div></span>
-  <span class="ctl-group"><span class="ctl-label">Y</span><div id="yk"></div></span>
-  <div class="search-wrap" style="margin-left:auto">
+  <div class="ctl-group"><span class="ctl-label">X axis</span><div id="xk"></div></div>
+  <div class="ctl-group"><span class="ctl-label">Y axis</span><div id="yk"></div></div>
+  <div class="search-wrap" id="find-wrap">
     <svg class="search-ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>
-    <input type="search" id="find-bench" placeholder="Highlight benchmark…" aria-label="Highlight benchmark on map">
+    <input type="search" id="find-bench" placeholder="Highlight a benchmark" aria-label="Highlight benchmark on map">
   </div>
 </div>
 
@@ -21,11 +21,19 @@
   <p class="caption"><span id="count"></span>. Bigger markers mean more models scored. Click a benchmark to open its profile.</p>
 </div>
 
-<h2>How benchmarks cluster</h2>
-<p class="lede" style="margin-bottom:16px">These are Spearman correlations between benchmarks (computed over the models that were scored on both). Benchmarks are ordered by hierarchical clustering. Dark blue blocks indicate groups of benchmarks that rank the models almost in the same way (so usually you only need one benchmark from each block).</p>
-<div class="panel" style="overflow-x:auto">
-  <div class="legend" id="heat-legend"></div>
-  <div class="chart" id="heat"></div>
-</div>
+<section class="cluster">
+  <div>
+    <h2>How benchmarks cluster</h2>
+    <p class="lede">These are Spearman correlations between benchmarks (computed over the models that were scored on both). Benchmarks are ordered by hierarchical clustering. Dark blue blocks indicate groups of benchmarks that rank the models almost in the same way (so usually you only need one benchmark from each block).</p>
+    <div class="near">
+      <div class="near-pick"><label for="near-sel">Closest to</label><select id="near-sel"></select></div>
+      <div id="near"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="legend" id="heat-legend"></div>
+    <div class="chart" id="heat"></div>
+  </div>
+</section>
 {% endblock %}
 {% block scripts %}<script src="{{ base }}assets/map.js?v={{ ver }}"></script>{% endblock %}

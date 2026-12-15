@@ -4,7 +4,8 @@
   const names = Object.fromEntries(idx.benchmarks.map((b) => [b.bench_id, b.name]));
   const nm = (b) => names[b] || b;
   let pop = tj[BB.pop] ? BB.pop : Object.keys(tj)[0];
-  let sortKey = "release_date", sortDir = -1;
+  let sortKey = "release_date", sortDir = -1, expanded = false;
+  const ROWS = 20;
 
   BB.seg(document.getElementById("pop"), Object.keys(tj).map((p) => [p, BB.POP_LABEL[p]]), pop, (v) => {
     pop = v; BB.pop = v; draw();
@@ -18,12 +19,12 @@
 
   const TCOLS = [
     { k: "name", l: "Benchmark", cls: "nm" },
-    { k: "release_date", l: "Released" },
-    { k: "n", l: "Models", cls: "col-num" },
-    { k: "n_predictors", l: "Earlier benchmarks", cls: "col-num" },
+    { k: "release_date", l: "Released", cls: "opt" },
+    { k: "n", l: "Models", cls: "col-num opt" },
+    { k: "n_predictors", l: "Earlier benchmarks", cls: "col-num opt" },
     { k: "zero_shot", l: "General factor", cls: "col-num" },
     { k: "few_shot_5", l: "+5 models", cls: "col-num" },
-    { k: "few_shot_10", l: "+10 models", cls: "col-num" },
+    { k: "few_shot_10", l: "+10 models", cls: "col-num opt" },
     { k: "baseline_release_date", l: "Release-date baseline", cls: "col-num" },
   ];
   const theadRow = document.querySelector("#ttable thead tr");
@@ -64,21 +65,25 @@
       th.querySelector(".arr").innerHTML = on ? (sortDir > 0 ? BB.icons.arrowUp : BB.icons.arrowDown) : BB.icons.sortIdle;
     });
     document.getElementById("tcount").innerHTML = `<strong>${T.length}</strong> target benchmarks`;
-    document.querySelector("#ttable tbody").innerHTML = sorted.map((t) => {
+    const more = document.getElementById("more");
+    more.hidden = expanded || T.length <= ROWS + 5;
+    more.textContent = `Show all ${T.length}`;
+    document.querySelector("#ttable tbody").innerHTML = (more.hidden ? sorted : sorted.slice(0, ROWS)).map((t) => {
       const beats = t.few_shot_5 != null && t.baseline_release_date != null && t.few_shot_5 > t.baseline_release_date;
       return `<tr data-id="${BB.esc(t.bench_id)}">
-        <td class="nm"><a href="${BB.benchUrl(t.bench_id)}" style="font-weight:600;color:var(--ink)">${BB.esc(nm(t.bench_id))}</a></td>
-        <td class="num muted">${BB.date(t.release_date)}</td>
-        <td class="col-num">${t.n}</td>
-        <td class="col-num">${t.n_predictors}</td>
+        <td class="nm"><a href="${BB.benchUrl(t.bench_id)}" title="${BB.esc(nm(t.bench_id))}">${BB.esc(nm(t.bench_id))}</a><div class="nm-meta">${BB.date(t.release_date)} · ${t.n} models</div></td>
+        <td class="muted opt">${BB.date(t.release_date)}</td>
+        <td class="col-num opt">${t.n}</td>
+        <td class="col-num opt">${t.n_predictors}</td>
         <td class="col-num">${BB.f(t.zero_shot)}</td>
         <td class="col-num ${beats ? "delta-pos" : ""}">${BB.f(t.few_shot_5)}</td>
-        <td class="col-num">${BB.f(t.few_shot_10)}</td>
+        <td class="col-num opt">${BB.f(t.few_shot_10)}</td>
         <td class="col-num">${BB.f(t.baseline_release_date)}</td>
       </tr>`;
     }).join("");
   }
 
+  document.getElementById("more").addEventListener("click", () => { expanded = true; renderTable(); });
   document.querySelector("#ttable tbody").addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const tr = e.target.closest("tr[data-id]");
@@ -95,13 +100,13 @@
     const gain = boot(paired.map((t) => t.few_shot_5 - t.baseline_release_date));
     document.getElementById("summary").innerHTML =
       sm.map((s, i) => s.b ? `<div class="card${i === 0 ? " lead" : ""}">
-        <h2><span class="series-dot" style="background:${s.c}"></span>${s.l}</h2>
-        <div class="big">ρ = ${BB.f(s.b.mean)}</div>
+        <div class="card-head"><h2><span class="series-dot" style="background:${s.c}"></span>${s.l}</h2>
+        <div class="big">ρ = ${BB.f(s.b.mean)}</div></div>
         <p>95% CI ${BB.f(s.b.lo)}–${BB.f(s.b.hi)} across ${s.b.n} later benchmarks</p>
       </div>` : "").join("") +
       (gain ? `<div class="card">
-        <h2>Gain over the release-date baseline</h2>
-        <div class="big" style="color:${gain.mean >= 0 ? "var(--good-ink)" : "var(--serious-ink)"}">${gain.mean >= 0 ? "+" : "−"}${Math.abs(gain.mean).toFixed(2)}</div>
+        <div class="card-head"><h2>Gain over the release-date baseline</h2>
+        <div class="big" style="color:${gain.mean >= 0 ? "var(--good-ink)" : "var(--serious-ink)"}">${gain.mean >= 0 ? "+" : "−"}${Math.abs(gain.mean).toFixed(2)}</div></div>
         <p>95% CI ${BB.f(gain.lo)} to ${BB.f(gain.hi)}, paired over ${gain.n} benchmarks</p>
       </div>` : "");
 
@@ -111,7 +116,8 @@
     if (!T.length) {
       el.innerHTML = `<p class="muted">No targets for this population.</p>`;
     } else {
-      const W = BB.width(el), H = 370, mg = { l: 44, r: 16, t: 14, b: 32 };
+      const W = BB.width(el), H = innerWidth >= 1080 ? 600 : W < 520 ? 300 : 400, mg = { l: 38, r: 10, t: 10, b: 26 };
+      const dot = W < 520 ? 2.6 : 3.8;
       const dts = T.map((t) => new Date(t.release_date + "T00:00:00Z"));
       const x = d3.scaleUtc().domain(d3.extent(dts)).nice().range([mg.l, W - mg.r]);
       const ymin = Math.min(-0.2, d3.min(T, (t) => Math.min(...SER.map((s) => t[s.k] ?? 1))));
@@ -130,14 +136,14 @@
             .attr("d", d3.line().curve(d3.curveMonotoneX).x((p) => x(p.d)).y((p) => y(p.v)));
         }
         svg.append("g").selectAll("circle").data(pts).join("circle")
-          .attr("cx", (p) => x(p.d)).attr("cy", (p) => y(p.v)).attr("r", 3.8)
+          .attr("cx", (p) => x(p.d)).attr("cy", (p) => y(p.v)).attr("r", dot)
           .attr("fill", s.c).attr("fill-opacity", 0.62).attr("stroke", "var(--surface)").attr("stroke-width", 1.2)
           .style("cursor", "pointer")
           .on("mouseenter", function () { d3.select(this).attr("r", 6).attr("fill-opacity", 1); })
           .on("mousemove", (ev, p) => BB.showTip(
             `<b>${BB.esc(nm(p.t.bench_id))}</b><span class="tip-meta">Released ${BB.date(p.t.release_date)} · ${p.t.n} models · ${p.t.n_predictors} predictors</span>
              <div class="tip-row"><span>${s.l}</span><strong>ρ = ${BB.f(p.v)}</strong></div>`, ev))
-          .on("mouseleave", function () { d3.select(this).attr("r", 3.8).attr("fill-opacity", 0.62); BB.hideTip(); })
+          .on("mouseleave", function () { d3.select(this).attr("r", dot).attr("fill-opacity", 0.62); BB.hideTip(); })
           .on("click", (ev, p) => (location.href = BB.benchUrl(p.t.bench_id)));
       });
       document.getElementById("targets-legend").innerHTML =
@@ -153,14 +159,15 @@
       el2.innerHTML = `<p class="muted">Not enough targets to estimate incremental value.</p>`;
     } else {
       const show = imp.length > 30 ? [...imp.slice(0, 22), null, ...imp.slice(-6)] : imp;
-      const W = BB.width(el2), rowH = 22, mg = { l: Math.min(225, W * 0.42), r: 68, t: 24, b: 8 };
+      const W = BB.width(el2), narrow = W < 560, rowH = 22, mg = { l: Math.min(200, Math.round(W * 0.42)), r: 56, t: 24, b: 4 };
       const H = mg.t + mg.b + show.length * rowH;
       const vals = imp.flatMap((d) => [d.lo ?? d.delta, d.hi ?? d.delta]);
       const x = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0.001, d3.max(vals))]).nice().range([mg.l, W - mg.r]);
       const svg = d3.select(el2).append("svg").attr("width", W).attr("height", H);
-      svg.append("g").attr("class", "grid").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(5).tickSize(-(H - mg.t)).tickFormat(""));
-      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(5));
+      svg.append("g").attr("class", "grid").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5).tickSize(-(H - mg.t)).tickFormat(""));
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mg.t - 6})`).call(d3.axisTop(x).ticks(narrow ? 3 : 5));
       svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", mg.t - 6).attr("y2", H).attr("stroke", "var(--axis)").attr("stroke-width", 1.2);
+      svg.append("text").attr("x", W).attr("y", mg.t - 13).attr("text-anchor", "end").text("targets");
       show.forEach((d, i) => {
         const yy = mg.t + i * rowH + rowH / 2;
         if (!d) { svg.append("text").attr("x", mg.l - 10).attr("y", yy).attr("dy", "0.32em").attr("text-anchor", "end").text("⋯"); return; }
@@ -168,16 +175,16 @@
         const bg = g.append("rect").attr("x", 0).attr("y", -rowH / 2).attr("width", W).attr("height", rowH).attr("rx", 4).attr("fill", "transparent");
         g.append("text").attr("x", mg.l - 10).attr("dy", "0.32em").attr("text-anchor", "end")
           .style("fill", "var(--ink)").style("font-size", "11.5px")
-          .text(nm(d.bench_id).length > 30 ? nm(d.bench_id).slice(0, 29) + "…" : nm(d.bench_id));
+          .text(BB.fit(nm(d.bench_id), mg.l - 12, 6.3));
         if (d.lo != null) g.append("line").attr("x1", x(d.lo)).attr("x2", x(d.hi)).attr("stroke", "var(--seq-2)").attr("stroke-width", 2.2).attr("stroke-linecap", "round");
         const sig = d.lo != null && (d.lo > 0 || d.hi < 0);
         g.append("circle").attr("cx", x(d.delta)).attr("r", 4.5)
           .attr("fill", sig ? "var(--accent)" : "var(--surface)").attr("stroke", "var(--accent)").attr("stroke-width", 2);
-        g.append("text").attr("x", W - mg.r + 8).attr("dy", "0.32em").style("font-family", "var(--mono)").style("font-size", "10.5px").text(`${d.k} targets`);
+        g.append("text").attr("x", W).attr("text-anchor", "end").attr("dy", "0.32em").style("font-family", "var(--mono)").style("font-size", "10.5px").text(d.k);
         g.on("mouseenter", () => bg.attr("fill", "var(--wash)"))
           .on("mousemove", (ev) => BB.showTip(
             `<b>${BB.esc(nm(d.bench_id))}</b><span class="tip-meta">Evaluated across ${d.k} later benchmarks</span>
-             <div class="tip-row"><span>Δρ when removed</span><strong>${(-d.delta).toFixed(3)}</strong></div>
+             <div class="tip-row"><span>Δρ when removed</span><strong>${BB.f(-d.delta, 3)}</strong></div>
              <div class="tip-row"><span>95% CI</span><strong>${BB.f(d.lo, 3)} to ${BB.f(d.hi, 3)}</strong></div>`, ev))
           .on("mouseleave", () => { bg.attr("fill", "transparent"); BB.hideTip(); })
           .on("click", () => (location.href = BB.benchUrl(d.bench_id)));
@@ -188,6 +195,6 @@
   }
 
   draw();
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  BB.onResize(draw);
   addEventListener("bb-theme", draw);
 })();
