@@ -6,15 +6,18 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{itemsep=0.2em,topsep=0.3em}
 \input{generated}
 \makeatletter\let\inputrows\@@input\makeatother
 
-\title{\textbf{BenchmarkBenchmark}: Which AI Benchmarks Predict the Future?\\[0.3em]
-\large Ranking benchmarks by forward validity, frontier resolution, headroom, reliability, unique signal and contamination resistance}
+\title{\textbf{BenchmarkBenchmark}\\[0.3em]
+\Large Forward Validity, Resolution and Saturation of AI Benchmarks}
 \author{Michael Han\\\small\url{https://michael-han.com/bb/}}
 \date{Data through \bbDataThrough}
 
@@ -24,73 +27,124 @@
 \input{abstract}
 
 \section{Introduction}
-Benchmarks decide which models get built, funded and deployed, but they are rarely evaluated themselves.
-Leaderboards rank models, and there is no comparable public ranking of benchmarks. BenchmarkBenchmark, a
-meta-benchmark I update weekly, treats each AI benchmark as a measuring instrument and checks what
-psychometrics and forecasting check of any instrument: whether it predicts the outcome it stands in for,
-separates the things it measures and will keep doing so, gives the same answer twice, measures something the
-others miss, and resists cheating by the things it measures.
+Benchmark scores inform decisions about which AI models are developed, funded and deployed. The benchmarks
+themselves are evaluated far less often than the models, and critics have questioned both what they
+measure~\cite{raji2021everything,bean2025measuring} and how stable the resulting rankings
+are~\cite{dehghani2021lottery,singh2025illusion}. This paper treats each benchmark as a measuring instrument and
+estimates the properties by which instruments are ordinarily judged: predictive validity, resolution, range,
+reliability, redundancy with other instruments, and resistance to manipulation.
 
-A benchmark is most useful if a model's score on it today says how the model will do on \emph{benchmarks that
-have not been written yet}, because those encode the capabilities the field will care about next. I measure
-this as \emph{forward validity}, which is how well a benchmark ranks models on benchmarks released at least 90
-days later, after removing the shared time trend that makes every newer model look better at everything. I
-also run an origin-at-release forecasting experiment that predicts each new benchmark from only the
-benchmarks and scores public on the day it appeared.
+The emphasis is on predictive validity. Scores on a benchmark are rarely of interest in themselves. They are
+used as evidence about performance on tasks that have not yet been tested, and benchmarks released later are one
+observable sample of such tasks. I define the \emph{forward validity} of a benchmark as its rank correlation with
+benchmarks released at least 90 days later, conditional on model release date. The conditioning matters because
+newer models score higher on nearly everything, which induces a correlation between any two benchmarks. A
+complementary experiment forecasts the ordering of models on each new benchmark from the benchmarks that
+preceded it, and compares the forecast with an ordering by release date alone.
 
-The contributions are:
-(i) a harmonised dataset of \bbNScores{} scores of \bbNModels{} models on \bbNBenchmarks{} benchmarks from
-\bbNSources{} sources, with independent evaluations kept apart from developer-reported numbers and a source
-URL for every value;
-(ii) a validation design that recomputes every quantity as of past dates, so no estimate uses later
-information;
-(iii) six scored benchmark properties, plus several reported but unscored ones, all with uncertainty and
-computed separately for frontier, open-weights and all models;
-(iv) a composite score whose components are all reported, with rank intervals under weight uncertainty; and
-(v) an interactive public site and open data, refreshed weekly.
+The paper makes four contributions.
+\begin{enumerate}
+\item A harmonised dataset of \bbNScores{} scores of \bbNModels{} models on \bbNBenchmarks{} benchmarks from \bbNSources{}
+sources. Independent evaluations are kept apart from developer-reported results, and every value has a source URL
+(Section~\ref{sec:data}).
+\item Operational definitions of six benchmark properties, estimated separately for frontier, open-weights and all
+models and recomputed as of past dates from the scores visible at each date (Section~\ref{sec:methods}).
+\item Estimates of forward validity before and after conditioning on release date, and a forecasting experiment under three
+information sets (Sections~\ref{sec:res-forward} and~\ref{sec:forecast}).
+\item A composite ranking with intervals that reflect uncertainty in both the weights and the components
+(Section~\ref{sec:ranking}), published with all data and code and refreshed weekly.
+\end{enumerate}
 
 \section{Related work}
-\paragraph{Evaluating benchmarks.} BenchBench~\cite{perlitz2024benchbench} measures agreement between
-benchmarks and shows that agreement depends strongly on the model subset. Benchmark$^2$~\cite{qian2026benchmark2}
-scores benchmarks on cross-benchmark consistency, discriminability and capability alignment. Signal and
-Noise~\cite{heineman2025signal} shows that a benchmark's signal-to-noise ratio predicts whether small-scale
-decisions transfer. BetterBench~\cite{reuel2024betterbench} rates benchmark design against 46 best practices.
-Akhtar et al.~\cite{akhtar2026plateau} study saturation systematically. All of these measure benchmarks
-\emph{concurrently}. None of them tests whether a benchmark measured before some date predicted benchmarks
-created after it.
+\paragraph{Evaluation of benchmarks.} BenchBench~\cite{perlitz2024benchbench} measures agreement between benchmarks
+and shows that it depends strongly on the subset of models considered. Benchmark$^2$~\cite{qian2026benchmark2} scores
+benchmarks on cross-benchmark consistency, discriminability and alignment with capability, and the Benchmark Health
+Index~\cite{zhu2026bhi} proposes a related composite. Signal and Noise~\cite{heineman2025signal} relates a benchmark's
+signal-to-noise ratio to the transfer of small-scale decisions. BetterBench~\cite{reuel2024betterbench} rates benchmark
+design against 46 best practices, and Akhtar et al.~\cite{akhtar2026plateau} study saturation systematically. These
+studies assess benchmarks concurrently. To my knowledge none tests whether a benchmark predicts benchmarks that were
+created after it, which is the question addressed here.
 
-\paragraph{Predicting model performance.} Observational scaling laws~\cite{ruan2024observational} and the
-Rosetta Stone model~\cite{ho2025rosetta} embed models in a low-dimensional capability space and predict held-out
-models. Owen~\cite{owen2024predictable} predicts benchmark performance from compute. Zhang et
-al.~\cite{zhang2025fewer} show that such predictions degrade when extrapolating to stronger models, and
-Krakauer~\cite{krakauer2026g} shows that much of the general factor across benchmarks is a release-date trend.
-I apply the same tools to benchmarks and treat these warnings as design constraints.
+\paragraph{Prediction of model performance.} Factor analyses find that a small number of dimensions account for most
+variation between models~\cite{burnell2023revealing,ilic2024evidence,kipnis2024metabench}. Observational scaling
+laws~\cite{ruan2024observational} and the Rosetta Stone model~\cite{ho2025rosetta} place models in such a space to
+predict held-out scores, and Owen~\cite{owen2024predictable} predicts scores from training compute. Zhang et
+al.~\cite{zhang2025fewer} find that predictions of this kind degrade when extrapolated to stronger models.
+Krakauer~\cite{krakauer2026g} finds that much of the general factor across benchmarks is a trend in release date. The last
+two results motivate the design adopted here.
 
-\paragraph{Statistical practice.} I follow Miller~\cite{miller2024errorbars} on error bars,
-Kapoor and Narayanan~\cite{kapoor2022leakage} on leakage in temporal splits, and
-Dominguez-Olmedo et al.~\cite{dominguezolmedo2025testtask} on training on the test task as a confound.
+\paragraph{Statistical practice.} The treatment of sampling error follows Miller~\cite{miller2024errorbars}. The
+temporal design responds to the analysis of leakage by Kapoor and Narayanan~\cite{kapoor2022leakage}, and the
+pre-exposure analysis to evidence that training on the test task confounds comparisons between
+models~\cite{dominguezolmedo2025testtask}.
 
 \input{methods}
 
 \input{results}
 
-\section{Limitations}\label{sec:limitations}
-\textbf{Selection.} Which models get scored on which benchmarks is not random. Developers report the benchmarks on which
-they look good, and new hard benchmarks are run almost only on frontier models. My correlations use only
-models observed on both benchmarks, and the low-rank model assumes scores are missing at random given ability.
-\textbf{Heterogeneous settings.} Sources differ in shots, prompts, scaffolds and reasoning budgets, which
-adds noise that binomial standard errors miss. \textbf{Small populations.} Frontier statistics rest on tens
-of models, and many benchmark pairs share only a handful. I compute nothing from fewer than eight shared models.
-\textbf{Circularity.} Judging benchmarks by how well they predict other benchmarks rewards the consensus.
-Using later benchmarks as targets reduces this but does not remove it. \textbf{Contamination}
-is hard to measure. My overperformance test cannot separate leakage from targeted optimisation, and published
-evidence exists for only a minority of benchmarks. \textbf{Construct validity.} I do not score it. The
-properties here are necessary for a good benchmark but not sufficient. \textbf{Weights.} The composite weights
-are my choice, so I report every component, and readers can set their own on the site.
-
 \section{Conclusion}
 \input{conclusion}
 
+\section*{Data and code availability}
+All scores with their source URLs, the code that produces every estimate, table and figure in this paper, and an
+interactive site with per-benchmark evidence are available at \url{https://michael-han.com/bb/} and
+\url{https://github.com/michaellhan/benchmarkbenchmark}. The site is refreshed weekly. The estimates in this paper use data through
+\bbDataThrough{} and will differ from later versions of the site.
+
 \bibliographystyle{plainurl}
 \bibliography{refs}
+
+\clearpage
+\appendix
+\section{Constants}\label{app:constants}
+Table~\ref{tab:constants} lists the constants used in Section~\ref{sec:methods}. All were set by hand except the rank and
+penalty of the model used for unique signal, and no sensitivity analysis over them is reported.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Constants used in the estimators.}
+\label{tab:constants}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lll}
+\toprule
+Component & Constant & Value \\
+\midrule
+All & Minimum models per benchmark or pair & 8 \\
+Common scale & Clipping bound $\epsilon$ & 0.005 \\
+Ability model & General ability $g$: rank, $\lambda$ & 1, 3 \\
+ & Forecasting: rank, $\lambda$ & 2, 3 \\
+ & Unique signal: rank, $\lambda$ & chosen from $\{1,\dots,4\}$, $\{1,3,10\}$ \\
+Forward validity & Minimum gap between $r_B$ and $r_T$ & 90 days \\
+ & Start of reasoning era & 12 September 2024 \\
+Forecasting & Revealed models $K$; random draws & 5 and 10; 30 \\
+ & Minimum predictor scores per model & 2 \\
+ & Bootstrap resamples (paired differences; incremental value) & 4{,}000; 500 \\
+Resolution & Models compared; release window & at most 10, at least 4; 548 days \\
+ & Critical value & 1.96 \\
+Saturation & Threshold & $0.95L_b$ \\
+ & Minimum ceiling $L_b$ & 0.5 \\
+ & Minimum records; span & 3; 0.5 years \\
+ & Bootstrap resamples & 200 \\
+Reliability & Random splits & 100 \\
+Contamination & Exposure lag; imputed cut-off before release & 180 days; 182 days \\
+Composite & Dirichlet concentration; draws & $20w$; 2{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sources}\label{app:sources}
+Table~\ref{tab:sources} gives the number of scores contributed by each source. Developer reports are used only for pairs that no
+independent evaluator covers.
+\begin{table}[!ht]
+\centering\small
+\caption{Number of scores by source, before the selection of one primary score per pair.}
+\label{tab:sources}
+\begin{tabular}{lr}
+\toprule
+Source & Scores \\
+\midrule
+\inputrows{table_sources.tex}
+\bottomrule
+\end{tabular}
+\end{table}
 \end{document}

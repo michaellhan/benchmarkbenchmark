@@ -7,7 +7,9 @@ the mechanical ones on every site build.
 
 - **Site and README:** a dry, opinionated research blog. First person singular: I built this alone, so "I", never
   "we". State findings flat and stand behind them. A dry aside is fine now and then; jokes for their own sake aren't.
-- **Report (PDF):** technical. Still first person, still plain, no takes beyond what the results show.
+- **Report (PDF):** an academic paper. Formal and mostly impersonal (passive is fine here), with "I" only for a definition
+  or judgement that is mine, never "we". Define every quantity, give an interval with every estimate, keep interpretation in
+  the Discussion, and claim nothing beyond what the results show. Still no AI tells.
 - Short sentences, mixed with the occasional long one when the content needs it. Say what was done, then why, in
   that order. Concrete numbers and names beat adjectives.
 - If a sentence would sound odd said out loud to a smart friend, rewrite it.
@@ -16,7 +18,8 @@ the mechanical ones on every site build.
 
 1. GPQA Diamond and AIME are done. They can't separate frontier models anymore, so stop quoting them for that.
 2. Old benchmarks miss the frontier. For frontier models, release date predicts the ranking on a new benchmark
-   better than earlier benchmarks do.
+   better than earlier benchmarks do. This only holds when models released after the new benchmark are counted. Among
+   models already out, the two are about even, so always say which set is meant.
 3. Labs mostly report honestly. Their own numbers sit close to independent ones.
 4. Human-preference arenas are the best signal right now.
 

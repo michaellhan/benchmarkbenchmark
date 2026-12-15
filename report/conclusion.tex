@@ -1,14 +1,11 @@
-Testing benchmarks out of sample changes which ones look good. Much of their apparent predictive validity is
-the calendar, and at the frontier, release date forecasts how models will rank on the next benchmark better than
-the benchmark record does. Across all models, benchmarks still clearly beat both release date and compute.
-They fail at the frontier, where decisions are made, because the benchmarks with the most frontier coverage
-are the ones that have saturated.
+This paper estimated six measurement properties of \bbNBenchmarks{} AI benchmarks and tested their predictive validity out of
+sample. Three findings follow. Among frontier models, the correlation between a benchmark and later benchmarks falls by more than half once model release date
+is taken into account. Earlier benchmarks order frontier models on a new benchmark less accurately than release
+date does when models released after the new benchmark are included, but there is no evidence of a deficit when they are excluded.
+Many widely used benchmarks are saturated or cannot separate the leading models at the available sample sizes.
 
-The results support three recommendations. First, report forward validity net of release date instead of raw
-correlations with other benchmarks. Second, retire benchmarks on evidence. Saturation, resolution and headroom
-are cheap to compute, and the site updates them weekly. Third, favour benchmarks that measure something new.
-The largest incremental forward gains come from long-horizon, agentic and open-ended tasks, and harder versions
-of multiple-choice exams are not among them.
-
-BenchmarkBenchmark refreshes weekly from live leaderboards. All data, code and per-benchmark evidence are
-public, and readers can set their own weights.
+In the full population of models, earlier benchmarks predict performance on later ones better than either release
+date or training compute. The weakness is concentrated at the frontier, where release date is closely
+tied to ability and many widely used benchmarks are near their ceilings. Establishing how much each of these
+factors contributes, and whether forward validity extends from later benchmarks to performance in use, is left to
+future work.

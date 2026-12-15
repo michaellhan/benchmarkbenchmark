@@ -160,8 +160,13 @@ def _project(Zs, mask, V, lam):
 
 
 def forecast_target(ds, pop_rows, t, k=2, lam=3.0, drop=None, gap_days=GAP_DAYS, seed=0, min_n=MIN_N,
-                    with_baselines=False):
-    """Forecast target benchmark t frozen at its release date. Returns dict of accuracies or None."""
+                    with_baselines=False, info="any"):
+    """Forecast target benchmark t frozen at its release date. Returns dict of accuracies or None.
+
+    The benchmark set and the fitted loadings are always frozen at t's release. `info` sets which models are ranked
+    and which of their scores place them: "any" (the published forecasts) uses scores measured at any time, so
+    models released after t are ranked too; "prior_models" keeps only models released before t; "strict" uses only
+    scores visible before t's release, which is what a forecaster had on the day."""
     b = ds.benches
     t_rel = b["release_date"].values[t]
     if pd.isna(t_rel):
@@ -182,6 +187,10 @@ def forecast_target(ds, pop_rows, t, k=2, lam=3.0, drop=None, gap_days=GAP_DAYS,
     if keep.sum() < 2:
         return None
     preds, Z, mask, fit_mask = preds[keep], Z[:, keep], mask[:, keep], fit_mask[:, keep]
+    if info == "strict":
+        mask = fit_mask
+    elif info == "prior_models":
+        mask = mask & (ds.models["release_date"].values[rows] < t_rel)[:, None]
     Zs, mu, sd = factor.standardize(Z, fit_mask)
     Zs_all = np.where(mask, (Z - mu) / sd, 0.0)
     kk = min(k, max(1, int(keep.sum()) - 1))
@@ -219,6 +228,8 @@ def forecast_target(ds, pop_rows, t, k=2, lam=3.0, drop=None, gap_days=GAP_DAYS,
         ok = np.isfinite(tm)
         if ok.sum() >= min_n:
             res["baseline_release_date"] = float(stats.spearmanr(tm[ok], y[ok]).statistic)
+            # what the benchmark profile adds once release date is known
+            res["zero_shot_partial"] = partial_spearman(g[ok], y[ok], tm[ok])
         comp = ds.models.get("log_compute")
         if comp is not None:
             c = comp.values[rows][has]

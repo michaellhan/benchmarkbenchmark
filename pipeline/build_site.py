@@ -53,7 +53,7 @@ def findings(data: Path):
     if fz is not None and fd is not None:
         cards.append({"title": "Old benchmarks miss the frontier" if fd > fz else "Old benchmarks vs the calendar",
                       "value": f"ρ {fz:.2f} vs {fd:.2f}",
-                      "text": f"Across {n} new benchmarks, ranking frontier models by their scores on earlier benchmarks got a median ρ of {fz:.2f}. "
+                      "text": f"Across {n} new benchmarks, ranking frontier models (including ones released later) by their scores on earlier benchmarks got a median ρ of {fz:.2f}. "
                               f"Ranking them by release date alone got {fd:.2f}. "
                               + (f"Across all models the old benchmarks do better ({az:.2f} vs {ad:.2f}). " if az is not None and ad is not None else "")
                               + "<a href='forecast/'>Details</a>"})

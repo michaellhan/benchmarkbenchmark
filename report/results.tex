@@ -1,53 +1,68 @@
 \section{Results}\label{sec:results}
 
+\subsection{The dataset}
+The dataset contains \bbNScores{} scores, of which \bbNPrimaryScores{} are primary. The score matrix is sparse, and the
+missing entries are not random. Older benchmarks are densely observed among older and smaller models, while recent
+benchmarks are observed almost only for frontier models.
+
+Developer-reported and independent scores for the same models can be compared on \bbVendorN{} benchmarks. The median over benchmarks of the mean difference is \bbVendorGap{} percentage points in favour of
+the developer. The 10th and 90th percentiles are \bbVendorGapPTen{} and \bbVendorGapPNinety{} points and the extremes are
+\bbVendorGapMin{} and \bbVendorGapMax{}. There is thus little evidence of a general upward bias in
+developer reports, but the differences on individual benchmarks are large enough to justify keeping the two layers apart. These
+differences also include differences in evaluation settings.
+
+\subsection{Forward validity}\label{sec:res-forward}
 \begin{table}[t]
 \centering\small
-\caption{Scores by source (all scores, before choosing one primary score per cell). Developer reports are a
-separate, flagged layer used only where no independent evaluator covers a (model, benchmark) pair.}
-\label{tab:sources}
-\begin{tabular}{lr}
+\caption{Forward validity by population. $|\mathcal P|$ is the number of models, ``Bench.'' the number of benchmarks with at least
+one eligible target, and ``Targets'' the median number of targets per benchmark. Correlations are medians over benchmarks, with
+interquartile ranges in brackets. ``Lower $>0$'' is the share of benchmarks whose 95\% interval for the partial
+correlation lies above zero. The last two columns give the median raw correlation in the sensitivity analyses, with the number of benchmarks
+in parentheses.}
+\label{tab:fwd}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrllrrr}
 \toprule
-Source & Scores \\
+Population & $|\mathcal P|$ & Bench. & Targets & Raw $\hat\rho$ & Partial $\hat\rho$ & Lower $>0$ & Pre-exp. & Reas.\ era \\
 \midrule
-\inputrows{table_sources.tex}
+\inputrows{table_fwd.tex}
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Data}
-The harmonised dataset holds \bbNScores{} scores of \bbNModels{} models on \bbNBenchmarks{} benchmarks
-(Table~\ref{tab:sources}), \bbNPrimaryScores{} of them primary (one per model--benchmark cell). The matrix is
-extremely sparse, and its sparsity is structured. Older benchmarks are dense among older and smaller
-models, and new benchmarks are run almost only on frontier models. Where a developer-reported number and an
-independent evaluation exist for the same model and benchmark, the median gap across \bbVendorN{} benchmarks
-is \bbVendorGap{} points in the developer's favour. The gap is small on average but wide in both directions
-(10th to 90th percentile $-8$ to $+8$ points, maximum $+48$), so I keep developer numbers in a separate layer.
+Table~\ref{tab:fwd} reports forward validity. In the frontier population the median raw correlation between a benchmark
+and later benchmarks is \bbPVRawMedian{}. Conditioning on model release date reduces the median to
+\bbPVMedian{}, and the median reduction per benchmark is \bbPVDropMedian{}. The partial correlation remains distinguishable
+from zero for \bbPVExclZero{} benchmarks. In the open-weights and full populations the reduction is much smaller, from
+\bbPVOpenRaw{} to \bbPVOpenPartial{} and from \bbPVAllRaw{} to \bbPVAllPartial{}.
 
-\subsection{Forward validity is mostly the time trend}
-For \bbNWithPV{} benchmarks with enough later benchmarks and shared frontier models, I pool Spearman
-correlations with every benchmark released at least 90 days later. The raw pooled correlation has median
-\bbPVRawMedian{}. After partialling out model release date, the median falls to \bbPVMedian{}, a median drop of
-\bbPVDropMedian{}. Newer models are better at nearly everything, so any benchmark, even a saturated or noisy
-one, ``predicts'' later benchmarks by recording which models are newer. This echoes Krakauer's
-finding that much of the general factor across benchmarks is a release-date trend~\cite{krakauer2026g}. The BB score
-uses the partial correlation. I report the raw value next to it but do not score it.
+Much of the apparent predictive validity among frontier models is therefore shared with release date. A raw correlation with
+later benchmarks is weak evidence for the validity of a frontier benchmark, because any benchmark that orders models roughly by
+age will show one. The result agrees with the analysis of the general factor by Krakauer~\cite{krakauer2026g}.
 
-\subsection{Forecasting each new benchmark at its release}
+The raw correlations change little when models released after the target are removed (frontier median
+\bbPVPreMedian{}) or when only reasoning-era models are kept (\bbPVEraMedian{}). Neither training on the target after its
+release nor the pooling of models from before and after the introduction of reasoning models accounts for the raw
+correlations.
 
+\subsection{Forecasting new benchmarks}\label{sec:forecast}
 \begin{table}[t]
 \centering\small
-\caption{Origin-at-release forecasting: median Spearman $\rho$ between predicted and actual model rankings on
-each new benchmark, using only benchmarks and scores public before its release. ``Zero-shot'' projects models
-on the non-negative general factor; ``10-shot'' reveals ten models' scores on the target to calibrate a
-two-factor model. Differences are paired over targets, with bootstrap 95\% CIs.}
+\caption{Forecasting experiment, main design. Accuracy is the median over targets of the Spearman correlation between
+forecast and observed model order. Differences are means of paired differences over targets, with 95\%
+bootstrap intervals. Training compute is available for \bbFcFrontierComputeN{}, \bbFcOpenComputeN{} and \bbFcAllComputeN{} targets
+respectively, and its difference is computed on those targets only.}
 \label{tab:forecast}
-\begin{tabular}{lrrrrrl}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrll}
 \toprule
-Population & Targets & Zero-shot & 10-shot & Release date & Log compute & Zero-shot $-$ date \\
+ & & \multicolumn{3}{c}{Median accuracy} & \multicolumn{2}{c}{Zero-shot minus baseline} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Population & Targets & Zero-shot & Date & Compute & Date & Compute \\
 \midrule
-Frontier & \bbFcFrontierN & \bbFcFrontierZero & \bbFcFrontierTenShot & \bbFcFrontierBaseDate & \bbFcFrontierBaseCompute & \bbFcFrontierVsDate{} \bbFcFrontierVsDateCI \\
-Open-weights & \bbFcOpenN & \bbFcOpenZero & \bbFcOpenTenShot & \bbFcOpenBaseDate & \bbFcOpenBaseCompute & \bbFcOpenVsDate{} \bbFcOpenVsDateCI \\
-All models & \bbFcAllN & \bbFcAllZero & \bbFcAllTenShot & \bbFcAllBaseDate & \bbFcAllBaseCompute & \bbFcAllVsDate{} \bbFcAllVsDateCI \\
+Frontier & \bbFcFrontierN & \bbFcFrontierZero & \bbFcFrontierBaseDate & \bbFcFrontierBaseCompute & \bbFcFrontierVsDate{} \bbFcFrontierVsDateCI & \bbFcFrontierVsCompute{} \bbFcFrontierVsComputeCI \\
+Open-weights & \bbFcOpenN & \bbFcOpenZero & \bbFcOpenBaseDate & \bbFcOpenBaseCompute & \bbFcOpenVsDate{} \bbFcOpenVsDateCI & \bbFcOpenVsCompute{} \bbFcOpenVsComputeCI \\
+All models & \bbFcAllN & \bbFcAllZero & \bbFcAllBaseDate & \bbFcAllBaseCompute & \bbFcAllVsDate{} \bbFcAllVsDateCI & \bbFcAllVsCompute{} \bbFcAllVsComputeCI \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -55,110 +70,240 @@ All models & \bbFcAllN & \bbFcAllZero & \bbFcAllTenShot & \bbFcAllBaseDate & \bb
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_forecast}
-\caption{Frontier population: accuracy of forecasting each new benchmark from the benchmarks that existed at
-its release, against the release-date baseline.}
+\caption{Forecast accuracy for each target benchmark, frontier population, main design. Each target contributes one point per
+method.}
 \label{fig:forecast}
 \end{figure}
 
-Table~\ref{tab:forecast} gives the main experiment. Across all models, a model's position on the general
-factor estimated from earlier benchmarks predicts its rank on a new benchmark better than its release date
-(paired difference \bbFcAllVsDate{}, 95\% CI \bbFcAllVsDateCI{}; better on \bbFcAllVsDateWin{} targets) and much
-better than training compute (\bbFcAllVsCompute{}, CI \bbFcAllVsComputeCI{}). Among open-weights models
-the two are indistinguishable.
-
-Among frontier models the result reverses. Release date beats the benchmark profile on most targets, and the
-profile wins on only \bbFcFrontierVsDateWin{} (paired difference \bbFcFrontierVsDate{}, CI
-\bbFcFrontierVsDateCI{}). Calibrating on ten revealed models does not close the gap. I read this as a
-measurement failure. The benchmarks on which frontier models have the most scores are the older ones, and at
-the frontier these are compressed against their ceilings (Section~\ref{sec:sat}). Two frontier models a year
-apart can sit within noise of each other on MMLU and GPQA and still be far apart on the next agentic
-benchmark.
+\paragraph{Main design.} Table~\ref{tab:forecast} and Figure~\ref{fig:forecast} give the results when every model
+scored on the target is ranked. In the full population, general ability estimated from earlier benchmarks orders models on a new
+benchmark more accurately than release date (mean paired difference \bbFcAllVsDate{}, 95\% CI
+\bbFcAllVsDateCI{}, higher accuracy on \bbFcAllVsDateWin{} targets) and more accurately than training compute
+(\bbFcAllVsCompute{}, \bbFcAllVsComputeCI{}). Among open-weights models the difference from release date is not
+distinguishable from zero. Among frontier models the sign is reversed. Release date is the more accurate predictor by
+a wide margin (\bbFcFrontierVsDate{}, \bbFcFrontierVsDateCI{}), and the benchmark profile is more accurate on only
+\bbFcFrontierVsDateWin{} targets.
 
 \begin{table}[t]
 \centering\small
-\caption{Incremental forward value (frontier): mean gain in forecast $\rho$ on later targets when the benchmark
-is included among predictors, versus leaving it out. $k$ = number of later targets it could inform. Only
-benchmarks with $k\ge 3$ are shown.}
+\caption{Few-shot forecasts in the main design, compared with the zero-shot forecast and release date on the same targets.
+Accuracy of the few-shot forecast is measured on the models that were not revealed. ``Wins'' is the number of targets
+on which the few-shot forecast is more accurate than release date.}
+\label{tab:fewshot}
+\begin{tabular}{lrrrrrlr}
+\toprule
+Population & $K$ & Targets & Few-shot & Zero-shot & Date & Few-shot minus date & Wins \\
+\midrule
+\inputrows{table_fewshot.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Revealing some of the scores on the target does not change this conclusion (Table~\ref{tab:fewshot}). Among frontier
+models the few-shot forecast is less accurate than the zero-shot forecast, which suggests that five or ten observations are too few
+to estimate the target's loadings.
+
+\begin{table}[t]
+\centering\small
+\caption{Zero-shot forecasts under three information sets. ``Models'' is the median number of models per target, ``Difference'' the mean
+paired difference between the zero-shot forecast and release date with a 95\% bootstrap interval, and ``Partial'' the median
+partial correlation between forecast and outcome given release date. The set of eligible targets differs
+between designs.}
+\label{tab:info}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrlrr}
+\toprule
+Population & Models ranked & Targets & Models & Zero-shot & Date & Difference & Wins & Partial \\
+\midrule
+\inputrows{table_info.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Restricted information sets.} Table~\ref{tab:info} shows that the frontier result depends on which models
+are ranked. When only models released before the target are ranked, the difference between the zero-shot forecast and
+release date is \bbInfoFrontierPriorDiff{} (95\% CI \bbInfoFrontierPriorCI{}) on the \bbInfoFrontierPriorN{} targets with at
+least eight such models. The strict design gives \bbInfoFrontierStrictDiff{} (\bbInfoFrontierStrictCI{}). The change
+of sign is not explained by the smaller set of targets, since the main design gives \bbInfoFrontierAnySameDiff{}
+(\bbInfoFrontierAnySameCI{}) on the same \bbInfoFrontierAnySameN{}. It is also not explained by later scores of the earlier models,
+since the two restricted designs agree.
+
+The advantage of release date at the frontier is therefore specific to orderings that include models released after the target. For
+models that already exist when a benchmark appears, the point estimates favour the benchmark profile, but the intervals
+include zero and the sample is small. In the open-weights and full populations the benchmark profile is more accurate than release
+date in both restricted designs.
+
+\paragraph{Information beyond release date.} Accuracy below that of release date does not imply that the benchmark profile is
+uninformative. In the main design the median partial correlation between the zero-shot forecast and the outcome, given release
+date, is \bbInfoFrontierAnyPartial{} among frontier models and is positive for \bbInfoFrontierAnyPartialPos{} of targets. The
+corresponding medians are \bbInfoOpenAnyPartial{} for open-weights and \bbInfoAllAnyPartial{} for all models.
+
+\subsection{Incremental forward value}
+\begin{table}[t]
+\centering\small
+\caption{Incremental forward value in the frontier population: the ten largest of \bbImpN{} estimates with $k_B\ge 3$, where $k_B$ is the
+number of targets that the benchmark could inform. Intervals are 95\% bootstrap intervals over targets, not adjusted for the selection of the
+largest estimates.}
 \label{tab:importance}
 \begin{tabular}{lrlr}
 \toprule
-Benchmark & $\Delta\rho$ & 95\% CI & $k$ \\
+Benchmark & Value & 95\% CI & $k_B$ \\
 \midrule
 \inputrows{table_importance.tex}
 \bottomrule
 \end{tabular}
 \end{table}
+Table~\ref{tab:importance} lists the benchmarks whose removal reduces forecast accuracy most. Most values are close
+to zero. The median over \bbImpN{} benchmarks is \bbImpMedian{}, \bbImpPos{} have an interval entirely above zero and
+\bbImpNeg{} have one entirely below. Individual benchmarks are thus largely substitutable as predictors. Several of the
+largest values belong to long-horizon, agentic or open-ended tasks (ALE-Bench, ARC-AGI-2, ForecastBench, Vending-Bench~2). MMLU and GPQA
+also appear, which is consistent with their role in linking models that share few other benchmarks. Because the table reports the
+largest of many noisy estimates, its values are biased upwards, and those with small $k_B$ should be regarded as provisional.
 
-\paragraph{Incremental forward value.} Leave-one-out importance (Table~\ref{tab:importance}) measures how
-much each benchmark improves forecasts of later benchmarks once all others are available. The
-gains are small, because most benchmarks are close substitutes. The largest are for long-horizon and
-open-ended tasks (ALE-Bench, FrontierMath Tier 4, ARC-AGI-2, ForecastBench, Vending-Bench 2), which measure
-something the knowledge-and-reasoning cluster does not. Old broad benchmarks such as MMLU and GPQA still add a
-little through their coverage, since they are the only common scale linking many models.
-
-\subsection{Redundancy and forward validity are different axes}
+\subsection{Relations between components}
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\linewidth]{fig_map}
-\caption{Unique signal against forward validity (frontier). Benchmarks in the upper right are both
-predictive of later benchmarks and not substitutable by existing ones.}
+\caption{Unique signal and forward validity, frontier population (\bbMapN{} benchmarks). Marker area increases with the number of
+models.}
 \label{fig:map}
 \end{figure}
-A benchmark that predicts later benchmarks well is usually measuring the shared general factor, which makes
-it partly redundant. A benchmark that measures something distinct will look less predictive by construction.
-Across frontier benchmarks the rank correlation between unique signal and forward validity is \bbMapCorr{}
-(Figure~\ref{fig:map}). The relationship is weak, so the two can be traded off, and the site plots them on two
-separate axes. The six components are nearly orthogonal (Table~\ref{tab:compcorr}). Only resolution and
-reliability are clearly related, since both depend on sample size. Collapsing them into one number would discard
-information, so I report every component.
-
 \begin{table}[t]
 \centering\small
-\caption{Spearman correlations between BB score components across frontier benchmarks.}
+\caption{Spearman correlations between the components of the BB score, frontier population, over the benchmarks for which both
+components are available.}
 \label{tab:compcorr}
 \begin{tabular}{lrrrrrr}
 \toprule
- & Pred. & Res. & Head. & Rel. & Uniq. & Cont. \\
+ & Fwd. & Res. & Head. & Rel. & Uniq. & Cont. \\
 \midrule
 \inputrows{table_compcorr.tex}
 \bottomrule
 \end{tabular}
 \end{table}
+A benchmark that measures mainly the factor shared by all benchmarks should predict later benchmarks well and carry
+little unique signal. The two properties might therefore be expected to trade off. The rank correlation between them is only
+\bbMapCorr{} (Figure~\ref{fig:map}). Correlations between the other components are mostly weak
+(Table~\ref{tab:compcorr}). The largest is between resolution and reliability, both of which increase with the number of items.
+Moderate correlations also involve unique signal (with resolution, positive, and with contamination resistance, negative) and
+reliability (with contamination resistance, positive). No component is redundant, and for this reason all six are reported beside the
+composite.
 
 \subsection{Saturation and resolution}\label{sec:sat}
+\begin{table}[t]
+\centering\small
+\caption{Saturation of selected benchmarks, frontier population. ``Best'' is the highest chance-corrected score and $L_b$ the ceiling, both
+in percent. ``Projected'' is the date at which the fitted curve
+reaches $0.95L_b$, with a 90\% interval. For saturated benchmarks it can differ from the date on which the threshold was crossed. ``Tiers''
+is the number of statistically distinct tiers among the best recent models (Section~\ref{sec:methods}), where at least four
+have been evaluated.}
+\label{tab:sat}
+\begin{tabular}{llrrllr}
+\toprule
+Benchmark & Released & Best & $L_b$ & Status & Projected & Tiers \\
+\midrule
+\inputrows{table_sat.tex}
+\bottomrule
+\end{tabular}
+\end{table}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_saturation}
-\caption{Best score so far on widely used benchmarks.}
+\caption{Highest recorded score on widely used benchmarks by model release date (raw scale).}
 \label{fig:sat}
 \end{figure}
-Of \bbNWithStatus{} benchmarks with a frontier record, \bbNSaturated{} have a best score within 5\% of their
-ceiling after accounting for estimated label error (Figure~\ref{fig:sat}). By December 2026 these include
-GPQA-Diamond, SWE-bench Verified (above its estimated label-error ceiling), AIME 2026 and ARC-AGI-2. Of the
-\bbNWithTiers{} benchmarks run on at least four recent frontier models, \bbNTwoTier{} split the ten best into at
-most two statistically distinct tiers. Benchmark lifetimes are short. Of the 54 benchmarks released in 2025 that
-have a frontier record, 40 are already saturated or projected to saturate within a year.
+Of \bbNWithStatus{} benchmarks with a record of frontier scores, \bbNSaturated{} are saturated. Table~\ref{tab:sat} and
+Figure~\ref{fig:sat} show selected cases. Saturation now occurs quickly. Of the \bbSatYearN{} benchmarks released in \bbSatYear{} with a
+frontier record, \bbSatYearSaturated{} are saturated and \bbSatYearDone{} are either saturated or projected to saturate within a
+year. A best score can exceed $L_b$, as it does for SWE-bench Verified, which indicates that the estimated label-error rate is
+too high for the current version of the benchmark or that items with erroneous labels can still be passed.
 
-\subsection{Rankings}
+Resolution is limited even where saturation is not. Of the \bbNWithTiers{} benchmarks on which at least four recent
+frontier models have been evaluated, \bbNTwoTier{} separate the best of them into at most two statistically
+distinct tiers.
+
+\subsection{Composite ranking}\label{sec:ranking}
 \begin{table}[t]
 \centering\small
-\caption{Top 20 benchmarks by BB score (frontier). Rank range: 90\% interval under Dirichlet weight
-perturbation and component uncertainty. Components are 0--100; ``--'' = not measurable.}
+\caption{The 20 highest-ranked benchmarks by BB score, frontier population. ``Interval'' is the 90\% rank interval under perturbation of
+weights and components. Components are scaled to 0--100, and ``--'' denotes a component that could not be
+estimated.}
 \label{tab:top}
 \begin{tabular}{rlrr rrrrrr}
 \toprule
-\# & Benchmark & Range & BB & Pred. & Res. & Head. & Rel. & Uniq. & Cont. \\
+Rank & Benchmark & Interval & BB & Fwd. & Res. & Head. & Rel. & Uniq. & Cont. \\
 \midrule
 \inputrows{table_top.tex}
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:top} lists the top of the default ranking. I rank \bbNRanked{} frontier benchmarks. The rest
-lack frontier resolution because current leading models are not run on them. Live preference arenas rank high.
-Their ratings are relative, so they cannot saturate, and their large vote counts make them reliable. Where
-measurable, though, they predict later benchmarks poorly once release date is removed, so their forward
-validity is low. Newer specialised benchmarks (HealthBench, SuperGPQA, LongBench v2) combine moderate
-forward validity with high resolution and unique signal. The most widely reported benchmarks of 2024 and 2025
-(GPQA-Diamond, AIME, SWE-bench Verified) rank near the bottom because they are saturated and no longer separate
-the leaders. Rank intervals are wide, typically ten or more places, so adjacent ranks should not be
-over-read.
+Table~\ref{tab:top} gives the top of the ranking of \bbNRanked{} frontier benchmarks. The remaining benchmarks are unranked
+because too few current frontier models have been evaluated on them for resolution to be estimated. Three patterns are visible.
+
+First, arenas based on human preference rank highly. Headroom is set to its maximum for Elo ratings, which have no
+ceiling, and their large numbers of votes yield high reliability. Where it can be estimated, their forward validity is
+low. Their position therefore depends on the headroom convention and on the weights given to reliability and headroom.
+
+Second, several recent specialised benchmarks, among them HealthBench, SuperGPQA and LongBench~v2, combine high or moderate forward validity with
+high or moderate resolution.
+
+Third, the benchmarks most often reported in 2024 and 2025 (GPQA Diamond, AIME and SWE-bench Verified) rank in the lower part of the list,
+because they are saturated or no longer separate the leading models.
+
+The intervals are wide. The median 90\% interval over ranked benchmarks spans \bbRankWidth{} positions, so the ranking supports
+coarse distinctions only, and differences between neighbouring ranks should not be interpreted.
+
+\section{Discussion}\label{sec:discussion}
+\paragraph{Interpretation of the frontier results.} Two mechanisms may explain why release date is so strong a
+predictor among frontier models. The first is selection. Membership of the frontier requires high ability relative to
+contemporaries, so ability and release date are closely tied within it by construction. Their Spearman correlation is
+\bbDateGFrontier{} among frontier models, compared with \bbDateGOpen{} for open-weights and \bbDateGAll{} for all models. Release date is
+then a strong baseline, and conditioning on it removes much of the variance that a benchmark could explain. Ranking models
+released after the target widens the range of dates and strengthens the baseline further. On the \bbInfoFrontierAnySameN{} targets common
+to all three designs, the median accuracy of release date is \bbInfoFrontierAnySameDate{} when later models are included and
+\bbInfoFrontierPriorDate{} when they are not.
+
+The second mechanism is compression. Of the quarter of benchmarks on which the most frontier models have been evaluated,
+\bbCovSatTop{} are saturated, compared with \bbCovSatRest{} of the remainder. The best-covered predictors may therefore fail to register
+differences between recent models. The estimates are consistent with this explanation but do not test it. A direct test would repeat the
+forecasts with saturated predictors removed.
+
+\paragraph{Raw and conditional validity.} The raw and partial correlations answer different questions. The raw correlation describes
+how well a benchmark orders models on later benchmarks, whatever the source of the agreement. The partial correlation describes what
+the benchmark adds for a user who already knows the release dates. The second is the relevant quantity when the
+alternative to consulting a benchmark is to choose the newest model. It understates validity where release date is a
+proxy for the ability being measured.
+
+\paragraph{Implications for practice.} The results support three recommendations. Correlations with other benchmarks should be reported
+together with their value after conditioning on release date. Scores should be accompanied by estimates of
+saturation and resolution, which require only published scores, item counts and release dates. New
+benchmarks should be assessed by what they add to existing ones. On present evidence the largest additions come
+mainly from long-horizon, agentic and open-ended tasks, although the number of targets behind several of these estimates is
+small.
+
+\section{Threats to validity}\label{sec:limitations}
+\paragraph{Selection of evaluations.} Which models are evaluated on which benchmarks is not random. Developers tend to report
+favourable results, and difficult new benchmarks are run almost only on frontier models. Pairwise correlations use only
+models observed on both benchmarks, and the low-rank model is unbiased only if scores are missing at random given ability.
+
+\paragraph{Small and dependent samples.} Frontier estimates rest on \bbPopFrontier{} models, and many pairs of benchmarks
+share barely more than the required eight. Targets share both models and predictors, so the pooled intervals and the
+bootstrap over targets understate uncertainty. The restricted forecasting designs retain only \bbInfoFrontierPriorN{}
+frontier targets. Normal approximations are also unreliable for benchmarks with few items~\cite{bowyer2025clt}.
+
+\paragraph{Criterion validity.} Later benchmarks are an imperfect criterion. Judging benchmarks by their agreement with other benchmarks
+rewards conformity with prevailing practice and cannot detect a flaw that all of them share. Testing against
+later benchmarks reduces this circularity without removing it.
+
+\paragraph{Construct validity.} Whether a benchmark measures the capability it names is not assessed~\cite{bean2025measuring}. The six
+properties are neither exhaustive nor sufficient for a benchmark to be useful.
+
+\paragraph{Heterogeneous evaluation settings.} Sources differ in prompts, number of examples, scaffolds and reasoning budgets. The resulting
+variation is not included in the standard errors.
+
+\paragraph{Contamination.} The overperformance test cannot separate contamination from legitimate optimisation, and published
+estimates exist for a minority of benchmarks. For many benchmarks the component rests on the design rubric alone.
+
+\paragraph{Analytical choices.} The study was not preregistered. The constants in Table~\ref{tab:constants} and the composite weights were set by
+judgement, and many benchmarks are compared without adjustment for multiplicity. The components are published separately,
+and the site recomputes the ranking under any weights supplied by the reader.

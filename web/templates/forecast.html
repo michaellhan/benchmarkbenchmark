@@ -5,7 +5,7 @@
     <h1>Forecasting new benchmarks from old ones</h1>
     <div id="pop"></div>
   </div>
-  <p class="lede">For each benchmark I go back to the day the benchmark came out and use only information which was public at the time (earlier benchmarks, and any scores that were published before that day), to predict how the models rank on the new benchmark. Then I compare those predictions with how the models actually ranked on the benchmark. No information about the new benchmark or any scores released after that day is used. For all the models, the old benchmarks are doing ok. But for the frontier models, the old benchmarks now lose to a much simpler predictor: release date.</p>
+  <p class="lede">For each benchmark I go back to the day it came out, take the benchmarks that already existed, and fit my model using only scores published before that day. Then I place every model using its scores on those older benchmarks, and compare the predicted ranking with how the models actually ranked on the new one. Some of those models came out later, so this isn't a real-time forecast. For all the models, the old benchmarks are doing ok. But for the frontier models, the old benchmarks now lose to a much simpler predictor: release date. That loss comes from the models released after the new benchmark. When I ranked only the models that were already out, the two were about even (the <a href="{{ base }}report.pdf">report</a> has the numbers).</p>
 </section>
 
 <div class="cards row4" id="summary"></div>

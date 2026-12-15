@@ -50,8 +50,10 @@ release-date-adjusted correlation score, with the raw score displayed alongside 
 
 I do not correct for saturation. A maxed-out benchmark doesn't show much difference between models, so I end up making
 its score go down. My test was: for each new benchmark I go back to its release day, and forecast model ranking using
-only the benchmarks that existed then, and their scores. Baselines are ranking by release date and by training
-compute. Old benchmarks win for all models (for frontier models they currently lose to release date). The
+only the benchmarks that existed then. I fit the model on scores published before that day, but I place each model using
+all its scores on those benchmarks, including later ones. Baselines are ranking by release date and by training compute.
+Old benchmarks win for all models. For frontier models they currently lose to release date, but only because of models
+released after the new benchmark. Among models that were already out, the two are about even. The
 [Forecasting](../forecast/) page has the details.
 
 ## Telling the top models apart
